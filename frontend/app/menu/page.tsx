@@ -5,7 +5,17 @@ import Link from "next/link";
 import { API } from "../lib/api";
 import { useMeja } from "../components/WajibScan";
 import { useKeranjang } from "../components/Keranjang";
-import { ikonMenu, kirimReaksi, reaksiSaya, rupiah, type Menu } from "../lib/menu";
+import {
+  ambilMenuMirip,
+  ambilRekomendasiPersonal,
+  ikonMenu,
+  kirimReaksi,
+  reaksiSaya,
+  rupiah,
+  type HasilPersonal,
+  type Menu,
+  type MenuMirip,
+} from "../lib/menu";
 import { judul, teks } from "../lib/fonts";
 
 const KATEGORI = [
@@ -53,6 +63,7 @@ export default function HalamanMenu() {
   const [pesan, setPesan] = useState("");
   const [harga, setHarga] = useState("semua");
   const [rek, setRek] = useState<Rekomendasi | null>(null);
+  const [personal, setPersonal] = useState<HasilPersonal | null>(null);
   const kodeMeja = sesi?.kode ?? "";
 
   // Muat menu, lalu perbarui diam-diam tiap 60 detik / saat tab dibuka lagi,
@@ -98,6 +109,27 @@ export default function HalamanMenu() {
     const t = setInterval(muat, 10 * 60_000);
     return () => clearInterval(t);
   }, [kodeMeja]);
+
+  // PLG-07: "Mungkin kamu suka", dimuat ulang setiap kali like/dislike atau isi keranjang berubah
+  const idKeranjang = useMemo(
+    () => [...new Set(keranjang.items.map((i) => i.menuId))].sort((a, b) => a - b).join(","),
+    [keranjang.items]
+  );
+  const jejakReaksi = useMemo(
+    () => Object.entries(reaksi).map(([id, n]) => `${id}:${n}`).sort().join(","),
+    [reaksi]
+  );
+  useEffect(() => {
+    if (!kodeMeja) return;
+    let batal = false;
+    const ids = idKeranjang ? idKeranjang.split(",").map(Number) : [];
+    ambilRekomendasiPersonal(kodeMeja, ids)
+      .then((d) => !batal && setPersonal(d))
+      .catch(() => {});
+    return () => {
+      batal = true;
+    };
+  }, [kodeMeja, idKeranjang, jejakReaksi]);
 
   // Dibuka dari chat: /menu?buka=12 langsung membuka detail menu itu
   useEffect(() => {
@@ -169,6 +201,13 @@ export default function HalamanMenu() {
 
   // Pakai data dari daftar menu (jumlah like ikut ter-update), alasan dari mesin rekomendasi
   const rekMenu = (rek?.menu ?? [])
+    .map((r) => {
+      const m = menu.find((x) => x.id === r.id);
+      return m && m.tersedia ? { m, alasan: r.alasan } : null;
+    })
+    .filter((x): x is { m: Menu; alasan: string } => x !== null);
+
+  const personalMenu = (personal?.menu ?? [])
     .map((r) => {
       const m = menu.find((x) => x.id === r.id);
       return m && m.tersedia ? { m, alasan: r.alasan } : null;
@@ -266,6 +305,27 @@ export default function HalamanMenu() {
           </section>
         )}
 
+        {!cari && personalMenu.length > 0 && (
+          <section className="mb-10">
+            <h2 className={`${judul.className} mb-1 text-2xl font-extrabold text-[#5B3A26]`}>Mungkin kamu suka</h2>
+            <p className="mb-4 text-sm text-[#7A5236]">Dipilih dari menu yang kamu sukai dan isi keranjangmu.</p>
+            <div className="-mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-8 pt-2 sm:-mx-6 sm:px-6">
+              {personalMenu.map(({ m, alasan }) => (
+                <div key={m.id} className="flex w-[230px] shrink-0 snap-start flex-col gap-2">
+                  <p className="min-h-[2.5em] text-xs leading-snug text-[#7A5236]">{alasan}</p>
+                  <KartuMenu m={m} {...propsKartu} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!cari && personal?.cold_start && (
+          <p className="mb-10 rounded-2xl border-2 border-dashed border-[#5B3A26]/25 px-4 py-3 text-sm text-[#7A5236]">
+            Beri 👍 pada {personal.minimal ?? 2} menu atau masukkan ke keranjang, nanti kami carikan menu yang sesuai seleramu.
+          </p>
+        )}
+
         {!cari && favorit.length > 0 && (
           <section className="mb-10">
             <h2 className={`${judul.className} mb-1 text-2xl font-extrabold text-[#5B3A26]`}>Paling disukai pengunjung</h2>
@@ -320,11 +380,13 @@ export default function HalamanMenu() {
 
       {dibuka && (
         <DetailMenu
+          key={dibuka.id}
           m={dibuka}
           reaksiSaya={reaksi[dibuka.id]}
           sibuk={sibuk === dibuka.id}
           onReaksi={(p) => beriReaksi(dibuka, p)}
           onTutup={tutupDetail}
+          onBukaLain={(id) => setDibukaId(id)}
           onTambah={(varian, harga, jumlah, catatan) => {
             keranjang.tambah({ menuId: dibuka.id, nama: dibuka.nama, varian, harga, jumlah, catatan, foto: dibuka.foto });
             setPesan(`${dibuka.nama} masuk keranjang`);
@@ -477,6 +539,7 @@ function DetailMenu(p: {
   sibuk: boolean;
   onReaksi: (pilih: 1 | -1) => void;
   onTutup: () => void;
+  onBukaLain: (id: number) => void;
   onTambah: (varian: string | null, harga: number, jumlah: number, catatan: string) => void;
 }) {
   const { m } = p;
@@ -486,6 +549,18 @@ function DetailMenu(p: {
   const harga = m.varian.find((v) => v.nama === varian)?.harga ?? m.harga;
   const tutup = useRef<HTMLButtonElement>(null);
   const { onTutup } = p;
+  const [mirip, setMirip] = useState<MenuMirip[] | null>(null);
+
+  // PLG-06: menu yang mirip dengan menu ini (content-based filtering)
+  useEffect(() => {
+    let batal = false;
+    ambilMenuMirip(m.id)
+      .then((d) => !batal && setMirip(d))
+      .catch(() => !batal && setMirip([]));
+    return () => {
+      batal = true;
+    };
+  }, [m.id]);
 
   useEffect(() => {
     tutup.current?.focus();
@@ -583,6 +658,31 @@ function DetailMenu(p: {
               <span>{rupiah(harga * jumlah)}</span>
             </button>
           </div>
+
+          {mirip && mirip.length > 0 && (
+            <section className="border-t border-[#E2D4B2] pt-4">
+              <h3 className={`${judul.className} mb-3 text-lg font-extrabold text-[#3B2618]`}>Mirip dengan menu ini</h3>
+              <ul className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-1">
+                {mirip.map((x) => (
+                  <li key={x.id} className="w-[132px] shrink-0 snap-start">
+                    <button
+                      type="button"
+                      onClick={() => p.onBukaLain(x.id)}
+                      className="w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F7D62]"
+                    >
+                      <span className="block aspect-square overflow-hidden rounded-2xl bg-[#5B3A26]">
+                        <Foto m={x} />
+                      </span>
+                      <span className="mt-1.5 line-clamp-2 block text-sm font-semibold leading-tight">{x.nama}</span>
+                      <span className="block text-xs text-[#7A5236]">
+                        {rupiah(x.harga)} · {Math.round(x.kemiripan * 100)}% mirip
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </div>
