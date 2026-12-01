@@ -32,3 +32,5 @@ Thumbs.db
 
 # ===== File backup =====
 *.zip
+# Data reaksi asli pelanggan hasil ekspor (tidak di-commit)
+backend/evaluasi/data/reaksi_asli.csv

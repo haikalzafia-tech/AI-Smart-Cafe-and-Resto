@@ -1,6 +1,7 @@
 import re
 from datetime import timedelta
 
+from django.conf import settings
 from django.core.cache import cache
 from django.db.models import Avg, Count, Q
 from django.db.models.functions import TruncDate, TruncWeek
@@ -14,9 +15,10 @@ from meja.models import Meja
 from menu.models import Menu, Reaksi
 from menu.serializers import MenuSerializer
 
+from . import cbf
 from . import chat as chatbot
 from .cuaca import KUNCI_CACHE, LABEL_WAKTU, cuaca_terkini, periode_waktu
-from .mesin import judul_rekomendasi, rekomendasikan
+from .mesin import judul_rekomendasi, rekomendasikan, skor_aturan_semua
 from .models import (
     KONDISI_CUACA, PERIODE_WAKTU, AturanRekomendasi, KonfigurasiAI, KonfigurasiCuaca, LogRekomendasi, Ulasan,
 )
@@ -92,6 +94,90 @@ def rekomendasi(request):
         catat_log([m for m, _ in hasil], c["kondisi"], waktu, meja.nomor, "otomatis")
 
     return Response({"judul": judul_rekomendasi(c["kondisi"], waktu), "cuaca": c, **info_waktu(), "menu": menu})
+
+
+def _angka_list(teks, maks=30):
+    """'3,7,12' -> [3, 7, 12]. Nilai yang bukan angka diabaikan."""
+    hasil = []
+    for x in str(teks or "").split(",")[:maks]:
+        x = x.strip()
+        if x.isdigit():
+            hasil.append(int(x))
+    return hasil
+
+
+def _jumlah(request, bawah=3, atas=5, bawaan=4):
+    try:
+        return min(max(int(request.GET.get("jumlah", bawaan)), bawah), atas)
+    except ValueError:
+        return bawaan
+
+
+@api_view(["GET"])
+@publik
+def menu_mirip(request, pk):
+    """PLG-06: 3–5 menu yang paling mirip dengan menu `pk` (content-based filtering)."""
+    model = cbf.model_terkini()
+    boleh = cbf.menu_boleh()
+    hasil = model.mirip(pk, jumlah=_jumlah(request), boleh=boleh)
+    peta = {m.id: m for m in Menu.objects.filter(id__in=[i for i, _ in hasil])}
+    menu = []
+    for mid, skor in hasil:
+        d = MenuSerializer(peta[mid], context={"request": request}).data
+        d["kemiripan"] = round(skor, 3)
+        menu.append(d)
+    return Response({"menu_id": pk, "metode": "content-based filtering (TF-IDF + cosine similarity)", "menu": menu})
+
+
+@api_view(["GET"])
+@publik
+def rekomendasi_personal(request):
+    """PLG-07: "Mungkin kamu suka" dari like/dislike + keranjang, digabung dengan skor waktu & cuaca (hybrid).
+
+    Parameter: pemilih (ID anonim browser), keranjang (id menu dipisah koma), kode (QR meja), jumlah.
+    Kalau riwayat pelanggan belum cukup (cold start), `cold_start` = true dan daftar menu kosong.
+    """
+    pemilih = str(request.GET.get("pemilih", "")).strip()[:64]
+    suka, tidak = cbf.riwayat_pelanggan(pemilih, _angka_list(request.GET.get("keranjang")))
+    if len(suka) < cbf.MIN_RIWAYAT:
+        return Response({"cold_start": True, "minimal": cbf.MIN_RIWAYAT, "jumlah_riwayat": len(suka), "menu": []})
+
+    model = cbf.model_terkini()
+    c = cuaca_terkini()
+    sekarang = timezone.localtime()
+    waktu = periode_waktu(sekarang)
+    peta_menu, skor_aturan, _ = skor_aturan_semua(c["kondisi"], waktu, sekarang.hour)
+
+    sudah = set(suka) | set(tidak)
+    kandidat = set(peta_menu) - sudah
+    skor_cbf = {k: v for k, v in model.skor_profil(suka, tidak).items() if k in kandidat}
+    bobot = getattr(settings, "CBF_BOBOT", 0.6)
+    akhir = cbf.gabung_skor(skor_cbf, {k: v for k, v in skor_aturan.items() if k in kandidat}, bobot)
+
+    terpilih, per_sub = [], {}
+    for mid in sorted(akhir, key=lambda k: (-akhir[k], k)):
+        m = peta_menu[mid]
+        if per_sub.get(m.subkategori, 0) >= 2:  # variasi: maks 2 menu per subkategori
+            continue
+        terpilih.append(m)
+        per_sub[m.subkategori] = per_sub.get(m.subkategori, 0) + 1
+        if len(terpilih) == _jumlah(request, bawaan=5):
+            break
+
+    nama = dict(Menu.objects.filter(id__in=suka).values_list("id", "nama"))
+    menu = []
+    for m in terpilih:
+        d = MenuSerializer(m, context={"request": request}).data
+        mirip_dengan = model.penjelas(m.id, suka)
+        d["alasan"] = f"Mirip dengan {nama[mirip_dengan]} yang kamu suka" if mirip_dengan in nama else "Sesuai selera kamu"
+        d["skor"] = {"cbf": round(skor_cbf.get(m.id, 0), 3), "akhir": round(akhir[m.id], 3)}
+        menu.append(d)
+
+    meja = meja_dari_kode(request.GET.get("kode"))
+    if meja and terpilih and cache.add(f"logcbf:{pemilih}:{sekarang:%Y%m%d%H}", 1, 3600):
+        catat_log(terpilih, c["kondisi"], waktu, meja.nomor, "cbf")
+
+    return Response({"cold_start": False, "bobot_cbf": bobot, "menu": menu})
 
 
 @api_view(["POST"])
@@ -336,6 +422,7 @@ def statistik_menu(request):
         "ringkasan": {
             "rekomendasi": log.count(),
             "rekomendasi_chat": rek_sumber.get("chat", 0),
+            "rekomendasi_cbf": rek_sumber.get("cbf", 0),
             "suka": reaksi.filter(nilai=1).count(),
             "tidak_suka": reaksi.filter(nilai=-1).count(),
             "ulasan": ulasan.count(),

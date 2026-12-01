@@ -3,3 +3,5 @@ segno>=1.6
 djangorestframework
 django-cors-headers
 Pillow
+scikit-learn>=1.5
+numpy
