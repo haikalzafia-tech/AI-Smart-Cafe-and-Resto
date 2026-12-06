@@ -1,0 +1,1396 @@
+pemilih,persona,menu,nilai,cuaca,periode,meja
+dummy-0001,suka_nongkrong+pecinta_pedas,Blueberry Twilight,1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Chicken Salted Egg Rice Bowl,-1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Fresh Garden Salad,-1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Nasi Goreng Sambal with Sosis,1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Scallop Aglio Olio,-1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Sweet and Sour Anchovy,1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Sweet and Sour Chicken Rice Bowl,1,hujan,siang,1
+dummy-0001,suka_nongkrong+pecinta_pedas,Vanilla Blend,-1,hujan,siang,1
+dummy-0002,pecinta_pedas+pecinta_seafood,Basque Cheesecake,1,hujan,siang,10
+dummy-0002,pecinta_pedas+pecinta_seafood,Chicken Salted Egg Rice Bowl,1,hujan,siang,10
+dummy-0002,pecinta_pedas+pecinta_seafood,Chicken Skin,1,hujan,siang,10
+dummy-0002,pecinta_pedas+pecinta_seafood,Green Tea,-1,hujan,siang,10
+dummy-0002,pecinta_pedas+pecinta_seafood,Licious Chicken Steak,1,hujan,siang,10
+dummy-0002,pecinta_pedas+pecinta_seafood,Scallop Aglio Olio,1,hujan,siang,10
+dummy-0003,pecinta_pedas+pecinta_kopi,Berry Coffee Latte,1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Chicken Salted Egg Rice Bowl,1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Kelapa Pandan,-1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Licious Chicken Steak,1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Mongolia Chicken Rice Bowl,-1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Nasi Goreng Ayam Cabai Hijau,1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Strawberry Lava Cake,-1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Treehouse Signature,-1,hujan,malam,2
+dummy-0003,pecinta_pedas+pecinta_kopi,Watermelon Juice,-1,hujan,malam,2
+dummy-0004,pecinta_pedas+pecinta_manis,Apple Cooler,1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Beef Creamy Carbonara,-1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Beef Ginger Onion Rice Bowl,-1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Club Sandwich,1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Coca Cola,1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Coffee Latte,1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Kungpao Beef Rice Bowl,1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Pepperoni Pizza,1,berawan,pagi,17
+dummy-0004,pecinta_pedas+pecinta_manis,Royal Sirloin Steak,-1,berawan,pagi,17
+dummy-0005,suka_nongkrong+pecinta_manis,Bebek Goreng Tree House,-1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Butterscotch Latte,-1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Charcoal Grilled Claypot Seafood Rice,1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Chicken Skin,1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Licious Chicken Steak,-1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Oxtail Soup,1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Red Bull,-1,panas,pagi,15
+dummy-0005,suka_nongkrong+pecinta_manis,Tree House Beef Curry Udon,-1,panas,pagi,15
+dummy-0006,pecinta_pedas+pecinta_kopi,Ayam Kampung Tree House,1,berawan,malam,7
+dummy-0006,pecinta_pedas+pecinta_kopi,Beef Ginger Onion Rice Bowl,1,berawan,malam,7
+dummy-0006,pecinta_pedas+pecinta_kopi,Cappuccino,-1,berawan,malam,7
+dummy-0006,pecinta_pedas+pecinta_kopi,Charcoal Grilled Claypot Chicken Rice,1,berawan,malam,7
+dummy-0006,pecinta_pedas+pecinta_kopi,Mango Juice,-1,berawan,malam,7
+dummy-0006,pecinta_pedas+pecinta_kopi,Mongolia Chicken Rice Bowl,-1,berawan,malam,7
+dummy-0006,pecinta_pedas+pecinta_kopi,Vanilla Latte,1,berawan,malam,7
+dummy-0007,pecinta_manis+pecinta_kopi,Beef Ginger Onion Rice Bowl,-1,cerah,sore,2
+dummy-0007,pecinta_manis+pecinta_kopi,Soda Water,-1,cerah,sore,2
+dummy-0007,pecinta_manis+pecinta_kopi,Sweet and Sour Anchovy,1,cerah,sore,2
+dummy-0007,pecinta_manis+pecinta_kopi,Sweet and Sour Prawn Rice Bowl,1,cerah,sore,2
+dummy-0007,pecinta_manis+pecinta_kopi,Vanilla Blend,1,cerah,sore,2
+dummy-0008,pecinta_manis+pecinta_kopi,Chicken Salad Hawaiian,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Classic Caesar Salad with Crispy Calamari,-1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Coconut Coffee Milk,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Coffee Pandan,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Coffee Regal Latte,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Nasi Goreng Ayam Cabai Hijau,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Singkong Goreng,-1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Snow Ice Strawberry,-1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Sweet and Sour Prawn Rice Bowl,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Taro Blend,1,berawan,sore,11
+dummy-0008,pecinta_manis+pecinta_kopi,Tonic Water,-1,berawan,sore,11
+dummy-0009,pecinta_manis+pecinta_kopi,Almond Coffee Latte,1,panas,pagi,15
+dummy-0009,pecinta_manis+pecinta_kopi,Chicken Floss Pizza,1,panas,pagi,15
+dummy-0009,pecinta_manis+pecinta_kopi,Hawaiian Veggie Pizza,-1,panas,pagi,15
+dummy-0009,pecinta_manis+pecinta_kopi,Licious Chicken Steak,1,panas,pagi,15
+dummy-0009,pecinta_manis+pecinta_kopi,Mango Juice,-1,panas,pagi,15
+dummy-0009,pecinta_manis+pecinta_kopi,Matcha Blend,1,panas,pagi,15
+dummy-0010,pecinta_kopi+sehat_segar,Edamame,1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Ginger Honey Tea,-1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Iga Bakar Tree House,-1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Japanese,1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Matcha Lava Cake,-1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Prawn Salted Egg Rice Bowl,-1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Snow Ice Passion Fruit Milk,-1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Strawberry Blend,1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Tree House Platter,-1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Treehouse Signature,1,berawan,sore,1
+dummy-0010,pecinta_kopi+sehat_segar,Vanilla Blend,1,berawan,sore,1
+dummy-0011,pecinta_kopi+pecinta_manis,Biscoff Latte,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Butterscotch Latte,1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Chicken Wing,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Club Sandwich,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Coffee Latte,1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Coffee Pandan,1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Green Tea,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Mango Juice,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Matcha Blend,1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Prawn Salted Egg Rice Bowl,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Red Velvet Blend,-1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Soursop Juice,1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Tiramisu,1,cerah,sore,14
+dummy-0011,pecinta_kopi+pecinta_manis,Treehouse Signature,1,cerah,sore,14
+dummy-0012,pecinta_manis+sehat_segar,Butterscotch Latte,1,panas,malam,20
+dummy-0012,pecinta_manis+sehat_segar,Coconut Coffee Milk,1,panas,malam,20
+dummy-0012,pecinta_manis+sehat_segar,Mongolia Chicken Rice Bowl,-1,panas,malam,20
+dummy-0012,pecinta_manis+sehat_segar,Passion Fruit Juice,1,panas,malam,20
+dummy-0012,pecinta_manis+sehat_segar,Pisang Goreng,-1,panas,malam,20
+dummy-0012,pecinta_manis+sehat_segar,Sweet and Sour Anchovy,1,panas,malam,20
+dummy-0012,pecinta_manis+sehat_segar,Treehouse Signature,1,panas,malam,20
+dummy-0013,sehat_segar+suka_nongkrong,Apple Cooler,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Avocado Juice,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Blue Sunset,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Broccoli Cream Soup,-1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Coca Cola,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Passion Fruit Juice,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Pisang Goreng,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Red Bull,-1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Snow Ice Mango,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Sunset Strawberry Soda,1,hujan,sore,1
+dummy-0013,sehat_segar+suka_nongkrong,Virgin Mango Lychee,1,hujan,sore,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Basque Cheesecake,-1,berawan,siang,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Coconut Coffee Milk,1,berawan,siang,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Fresh Garden Salad,-1,berawan,siang,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Japanese,-1,berawan,siang,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Matcha Blend,1,berawan,siang,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Ramen by Tree House,-1,berawan,siang,1
+dummy-0014,pecinta_kopi+suka_nongkrong,Treehouse Signature,1,berawan,siang,1
+dummy-0015,pecinta_pedas+pecinta_manis,Butterfly Pea Fizz,-1,panas,sore,18
+dummy-0015,pecinta_pedas+pecinta_manis,Cappuccino,-1,panas,sore,18
+dummy-0015,pecinta_pedas+pecinta_manis,Caramel Latte,-1,panas,sore,18
+dummy-0015,pecinta_pedas+pecinta_manis,Matcha Blend,-1,panas,sore,18
+dummy-0015,pecinta_pedas+pecinta_manis,Nasi Goreng Ayam Cabai Hijau,1,panas,sore,18
+dummy-0015,pecinta_pedas+pecinta_manis,Prawn Salted Egg Rice Bowl,1,panas,sore,18
+dummy-0016,sehat_segar+pecinta_seafood,Chicken Sandwich,1,panas,sore,20
+dummy-0016,sehat_segar+pecinta_seafood,French Fries,-1,panas,sore,20
+dummy-0016,sehat_segar+pecinta_seafood,Japanese,1,panas,sore,20
+dummy-0016,sehat_segar+pecinta_seafood,Lemon Tea,1,panas,sore,20
+dummy-0016,sehat_segar+pecinta_seafood,Pisang Goreng,1,panas,sore,20
+dummy-0017,pecinta_manis+pecinta_kopi,Basque Cheesecake,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Beef Burger,-1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Biscoff Latte,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Brown Sugar Latte,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Butterscotch Caramel Crumble,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Coconut Coffee Milk,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Kelapa Pandan,-1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Licious Chicken Steak,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Mango Juice,-1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Matcha Lava Cake,1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Ramen by Tree House,-1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Sunset Strawberry Soda,-1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,Tonic Water,-1,berawan,sore,13
+dummy-0017,pecinta_manis+pecinta_kopi,V60,1,berawan,sore,13
+dummy-0018,pecinta_seafood+pecinta_pedas,Ayam Kampung Tree House,-1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Classic Caesar Salad with Crispy Calamari,1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Club Sandwich,-1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Mongolia Chicken Rice Bowl,-1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Nasi Goreng Sambal with Sosis,1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Scallop Aglio Olio,1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Soursop Juice,-1,cerah,siang,20
+dummy-0018,pecinta_seafood+pecinta_pedas,Tahu Cabe Garam,-1,cerah,siang,20
+dummy-0019,suka_nongkrong+sehat_segar,Avocado Juice,-1,panas,malam,9
+dummy-0019,suka_nongkrong+sehat_segar,Chicken Skin,1,panas,malam,9
+dummy-0019,suka_nongkrong+sehat_segar,Crema Gelato,-1,panas,malam,9
+dummy-0019,suka_nongkrong+sehat_segar,Green Apple Juice,-1,panas,malam,9
+dummy-0019,suka_nongkrong+sehat_segar,Sprite,1,panas,malam,9
+dummy-0019,suka_nongkrong+sehat_segar,Virgin Mango Lychee,1,panas,malam,9
+dummy-0020,pecinta_manis+suka_nongkrong,Apple Cooler,-1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Biscoff Latte,1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Blueberry Twilight,1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Chicken Skin,1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Passion Fruit Juice,1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Peanut,-1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Snow Ice Passion Fruit Milk,1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Strawberry Lava Cake,1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Tonic Water,-1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Tree House Beef Curry Udon,-1,berawan,sore,4
+dummy-0020,pecinta_manis+suka_nongkrong,Truffle Bianca Pizza,1,berawan,sore,4
+dummy-0021,pecinta_seafood+pecinta_kopi,Butterscotch Latte,-1,berawan,siang,13
+dummy-0021,pecinta_seafood+pecinta_kopi,Caramel Latte,-1,berawan,siang,13
+dummy-0021,pecinta_seafood+pecinta_kopi,Chocolate Blend,1,berawan,siang,13
+dummy-0021,pecinta_seafood+pecinta_kopi,Kelapa Pandan,-1,berawan,siang,13
+dummy-0021,pecinta_seafood+pecinta_kopi,Lemon Butter Salmon Deck,1,berawan,siang,13
+dummy-0021,pecinta_seafood+pecinta_kopi,Sweet and Sour Chicken Rice Bowl,1,berawan,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Beef Black Pepper Pizza,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Blueberry Twilight,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Caramel Latte,-1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Coca Cola,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Lemon Tea,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Singkong Goreng,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Sotong Salted Egg Rice Bowl,-1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Soursop Juice,-1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Taro Blend,-1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Tree House Platter,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Truffle Bianca Pizza,1,panas,siang,13
+dummy-0022,suka_nongkrong+sehat_segar,Vanilla Latte,1,panas,siang,13
+dummy-0023,sehat_segar+pecinta_seafood,Berry Peach,1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Charcoal Grilled Claypot Chicken Rice,-1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Seafood Sambal Noodle,-1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Snow Ice Mango,1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Sprite,-1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Sweet and Sour Prawn Rice Bowl,1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Truffle Bianca Pizza,-1,panas,siang,8
+dummy-0023,sehat_segar+pecinta_seafood,Ubi Goreng Madu,-1,panas,siang,8
+dummy-0024,pecinta_kopi+pecinta_seafood,Berry Crush Butterfly,-1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Biscoff Latte,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Brown Sugar Latte,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Butterscotch Latte,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Cappuccino,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Caramel Latte,-1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Chocolate Blend,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Club Sandwich,-1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Ginger Honey Tea,-1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Red Velvet Blend,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Snow Ice Mango,-1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Snow Ice Passion Fruit Milk,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Sotong Salted Egg Rice Bowl,1,berawan,siang,12
+dummy-0024,pecinta_kopi+pecinta_seafood,Sweet and Sour Fish Rice Bowl,1,berawan,siang,12
+dummy-0025,pecinta_pedas+pecinta_kopi,3 House Musketeers Burger,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Bebek Goreng Tree House,1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Beef Creamy Carbonara,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Beef Ginger Onion Rice Bowl,1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Berry Crush Butterfly,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,French Fries,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Ginger Honey Tea,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Gyu Curry Rice,1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Matcha Blend,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Strawberry Blend,1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Thai Beef Salad,-1,berawan,malam,18
+dummy-0025,pecinta_pedas+pecinta_kopi,Tiramisu,-1,berawan,malam,18
+dummy-0026,pecinta_pedas+suka_nongkrong,Charcoal Grilled Claypot Chicken Rice,1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Charcoal Grilled Claypot Seafood Rice,1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Pisang Goreng,1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Royal Sirloin Steak,1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Snow Ice Strawberry,-1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Strawberry Tea,-1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Tom Yam Goong,1,cerah,sore,5
+dummy-0026,pecinta_pedas+suka_nongkrong,Tree House Beef Curry Udon,1,cerah,sore,5
+dummy-0027,pecinta_manis+sehat_segar,Apple Cooler,1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Berry Coffee Latte,1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Butterfly Pea Fizz,-1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Lemon Butter Salmon Deck,-1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Passion Fruit Juice,1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Pesto Egg Pizza,-1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Red Velvet Blend,1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Singkong Goreng,-1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Snow Ice Mango,-1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Sotong Salted Egg Rice Bowl,1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Strawberry Blend,-1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Sunny Side Egg Toast,1,hujan,malam,20
+dummy-0027,pecinta_manis+sehat_segar,Sweet and Sour Fish Rice Bowl,-1,hujan,malam,20
+dummy-0028,pecinta_manis+suka_nongkrong,Broccoli Cream Soup,1,cerah,siang,12
+dummy-0028,pecinta_manis+suka_nongkrong,Coconut Coffee Milk,1,cerah,siang,12
+dummy-0028,pecinta_manis+suka_nongkrong,Snow Ice Passion Fruit Milk,1,cerah,siang,12
+dummy-0028,pecinta_manis+suka_nongkrong,Strawberry Lava Cake,1,cerah,siang,12
+dummy-0028,pecinta_manis+suka_nongkrong,Sweet and Sour Fish Rice Bowl,1,cerah,siang,12
+dummy-0028,pecinta_manis+suka_nongkrong,Ubi Goreng Madu,1,cerah,siang,12
+dummy-0028,pecinta_manis+suka_nongkrong,Virgin Mojito,-1,cerah,siang,12
+dummy-0029,suka_nongkrong+pecinta_manis,Basque Cheesecake,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Bebek Goreng Tree House,-1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Berry Peach,-1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Butterscotch Caramel Crumble,-1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Cappuccino,-1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Chicken Salad Hawaiian,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Chicken Skin,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Ginger Honey Tea,-1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Hawaiian Veggie Pizza,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Mongolia Chicken Rice Bowl,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Paru Cabai Garam,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Pisang Goreng,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Prawn Salted Egg Rice Bowl,1,berawan,malam,2
+dummy-0029,suka_nongkrong+pecinta_manis,Strawberry Blend,-1,berawan,malam,2
+dummy-0030,pecinta_seafood+sehat_segar,Beef Creamy Carbonara,-1,hujan,sore,19
+dummy-0030,pecinta_seafood+sehat_segar,Classic Caesar Salad with Crispy Calamari,-1,hujan,sore,19
+dummy-0030,pecinta_seafood+sehat_segar,Honeydew Juice,1,hujan,sore,19
+dummy-0030,pecinta_seafood+sehat_segar,Mineral Water,1,hujan,sore,19
+dummy-0030,pecinta_seafood+sehat_segar,Pesto Egg Pizza,-1,hujan,sore,19
+dummy-0030,pecinta_seafood+sehat_segar,Prawn Salted Egg Rice Bowl,1,hujan,sore,19
+dummy-0030,pecinta_seafood+sehat_segar,Watermelon Juice,-1,hujan,sore,19
+dummy-0031,pecinta_manis+pecinta_pedas,Almond Coffee Latte,1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Apple Cooler,-1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Chocolate Blend,1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Hawaiian Veggie Pizza,1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Pisang Goreng,1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Tom Yam Goong,-1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Treehouse Signature,1,berawan,pagi,17
+dummy-0031,pecinta_manis+pecinta_pedas,Yakult Flavour,-1,berawan,pagi,17
+dummy-0032,pecinta_kopi+pecinta_seafood,Beef Ginger Onion Rice Bowl,-1,panas,sore,3
+dummy-0032,pecinta_kopi+pecinta_seafood,Biscoff Latte,1,panas,sore,3
+dummy-0032,pecinta_kopi+pecinta_seafood,Pesto Egg Pizza,-1,panas,sore,3
+dummy-0032,pecinta_kopi+pecinta_seafood,Red Bull,-1,panas,sore,3
+dummy-0032,pecinta_kopi+pecinta_seafood,Seafood Sambal Noodle,-1,panas,sore,3
+dummy-0033,pecinta_kopi+sehat_segar,Almond Coffee Latte,1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Butterscotch Latte,1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Edamame,1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Ginger Honey Tea,-1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Mango Juice,1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Red Velvet Blend,1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Soursop Juice,1,panas,sore,2
+dummy-0033,pecinta_kopi+sehat_segar,Treehouse Signature,1,panas,sore,2
+dummy-0034,pecinta_kopi+sehat_segar,Almond Coffee Latte,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Biscoff Latte,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Butterscotch Caramel Crumble,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Butterscotch Latte,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Chicken Salad Hawaiian,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Honeydew Juice,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Orange Juice,-1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Red Velvet Blend,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Snow Ice Mango,1,berawan,malam,3
+dummy-0034,pecinta_kopi+sehat_segar,Sweet and Sour Prawn Rice Bowl,1,berawan,malam,3
+dummy-0035,pecinta_manis+pecinta_kopi,Almond Coffee Latte,1,panas,siang,19
+dummy-0035,pecinta_manis+pecinta_kopi,Blue Sunset,-1,panas,siang,19
+dummy-0035,pecinta_manis+pecinta_kopi,Coca Cola,-1,panas,siang,19
+dummy-0035,pecinta_manis+pecinta_kopi,Coffee Pandan,1,panas,siang,19
+dummy-0035,pecinta_manis+pecinta_kopi,Matcha Lava Cake,1,panas,siang,19
+dummy-0035,pecinta_manis+pecinta_kopi,Sweet and Sour Anchovy,1,panas,siang,19
+dummy-0036,suka_nongkrong+sehat_segar,Chicken Burger,1,berawan,siang,16
+dummy-0036,suka_nongkrong+sehat_segar,Chicken Wing,1,berawan,siang,16
+dummy-0036,suka_nongkrong+sehat_segar,Mineral Water,-1,berawan,siang,16
+dummy-0036,suka_nongkrong+sehat_segar,Singkong Goreng,-1,berawan,siang,16
+dummy-0036,suka_nongkrong+sehat_segar,Soursop Juice,1,berawan,siang,16
+dummy-0036,suka_nongkrong+sehat_segar,Tree House Platter,1,berawan,siang,16
+dummy-0037,pecinta_seafood+pecinta_manis,Apple Cooler,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Basque Cheesecake,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Biscoff Latte,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Chicken Salted Egg Rice Bowl,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Japanese,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Matcha Blend,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Passion Fruit Juice,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Sotong Salted Egg Rice Bowl,1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Sweet and Sour Fish Rice Bowl,1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Thai Beef Salad,-1,panas,pagi,3
+dummy-0037,pecinta_seafood+pecinta_manis,Treehouse Signature,1,panas,pagi,3
+dummy-0038,pecinta_pedas+suka_nongkrong,3 House Musketeers Burger,1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Basque Cheesecake,1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Blueberry Twilight,-1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Brown Sugar Latte,-1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Chicken Skin,1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Iga Bakar Tree House,-1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Kungpao Beef Rice Bowl,1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Oxtail Soup,-1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Peanut,1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Sweet and Sour Chicken Rice Bowl,1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Tiramisu,-1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Tom Yam Goong,-1,panas,malam,6
+dummy-0038,pecinta_pedas+suka_nongkrong,Treehouse Signature,-1,panas,malam,6
+dummy-0039,sehat_segar+pecinta_seafood,Apple Cooler,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Broccoli Cream Soup,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Coffee Latte,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Coffee Regal Latte,-1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Fresh Garden Salad,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Japanese,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Pesto Egg Pizza,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Snow Ice Passion Fruit Milk,1,cerah,siang,2
+dummy-0039,sehat_segar+pecinta_seafood,Sweet and Sour Chicken Rice Bowl,-1,cerah,siang,2
+dummy-0040,pecinta_manis+sehat_segar,Classic Creme Brulee,-1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Club Sandwich,-1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Green Apple Juice,1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Iga Bakar Tree House,-1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Nasi Goreng Ayam Cabai Hijau,-1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Pisang Goreng,1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Strawberry Blend,1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Sunset Strawberry Soda,1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Sweet and Sour Chicken Rice Bowl,1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Tonic Water,-1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Treehouse Signature,1,panas,sore,8
+dummy-0040,pecinta_manis+sehat_segar,Watermelon Juice,1,panas,sore,8
+dummy-0041,pecinta_pedas+sehat_segar,Avocado Juice,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Ayam Kampung Tree House,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Butterscotch Caramel Crumble,-1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Charcoal Grilled Claypot Chicken Rice,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Chicken Salad Hawaiian,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Coffee Pandan,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Ginger Ale,-1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Nasi Goreng Yong Chow,-1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Prawn Salted Egg Rice Bowl,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Seafood Sambal Noodle,1,hujan,sore,5
+dummy-0041,pecinta_pedas+sehat_segar,Tom Yam Goong,1,hujan,sore,5
+dummy-0042,suka_nongkrong+pecinta_pedas,Bebek Goreng Tree House,1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Berry Coffee Latte,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Charcoal Grilled Claypot Beef Rice,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Coca Cola,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Edamame,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Mongolia Chicken Rice Bowl,1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Pesto Egg Pizza,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Pisang Goreng,1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Rosemary Garlic Lamb Rack,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Singkong Goreng,1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Sweet and Sour Anchovy,-1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Tree House Platter,1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Truffle Bianca Pizza,1,panas,sore,20
+dummy-0042,suka_nongkrong+pecinta_pedas,Vanilla Blend,-1,panas,sore,20
+dummy-0043,pecinta_kopi+pecinta_manis,Americano,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Bebek Goreng Tree House,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Chicken Wing,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Classic Creme Brulee,1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Edamame,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Paru Cabai Garam,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Pesto Egg Pizza,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Taro Blend,1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Truffle Bianca Pizza,-1,hujan,pagi,2
+dummy-0043,pecinta_kopi+pecinta_manis,Vanilla Latte,1,hujan,pagi,2
+dummy-0044,suka_nongkrong+pecinta_manis,Charcoal Grilled Claypot Beef Rice,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Chicken Floss Pizza,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Chicken Sandwich,-1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Chicken Wing,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Edamame,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Paru Cabai Garam,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Pesto Egg Pizza,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Pisang Goreng,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Ramen by Tree House,-1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Snow Ice Mango,-1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Snow Ice Strawberry,-1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Strawberry Blend,1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Tree House Platter,-1,cerah,sore,2
+dummy-0044,suka_nongkrong+pecinta_manis,Ubi Goreng Madu,-1,cerah,sore,2
+dummy-0045,pecinta_manis+sehat_segar,Almond Coffee Latte,1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Caramel Latte,1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Hawaiian Veggie Pizza,1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Matcha Blend,1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Paru Cabai Garam,-1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Strawberry Lava Cake,1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Sweet and Sour Chicken Rice Bowl,1,panas,siang,18
+dummy-0045,pecinta_manis+sehat_segar,Taro Blend,1,panas,siang,18
+dummy-0046,sehat_segar+pecinta_manis,Avocado Juice,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Basque Cheesecake,-1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Charcoal Grilled Claypot Seafood Rice,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Crema Gelato,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Ginger Ale,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Mineral Water,-1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Passion Fruit Juice,-1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Snow Ice Strawberry,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Soursop Juice,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Tree House Chicken Curry Udon,-1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Virgin Mango Lychee,1,cerah,pagi,3
+dummy-0046,sehat_segar+pecinta_manis,Watermelon Juice,1,cerah,pagi,3
+dummy-0047,pecinta_pedas+pecinta_kopi,3 House Musketeers Burger,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Beef Black Pepper Pizza,-1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Beef Burger,-1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Blueberry Twilight,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Brown Sugar Latte,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Chicken Wing,-1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Coffee Regal Latte,-1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Green Tea,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Gyu Curry Rice,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Lemon Butter Salmon Deck,-1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Nasi Goreng Iga,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Red Velvet Blend,-1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Sotong Salted Egg Rice Bowl,1,hujan,siang,17
+dummy-0047,pecinta_pedas+pecinta_kopi,Thai Beef Salad,-1,hujan,siang,17
+dummy-0048,pecinta_pedas+pecinta_kopi,Beef Ginger Onion Rice Bowl,1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Chicken Salted Egg Rice Bowl,1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Gyu Curry Rice,1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Nasi Goreng Sambal with Sosis,1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Paru Cabai Garam,1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Sotong Salted Egg Rice Bowl,1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Sweet and Sour Anchovy,-1,cerah,malam,7
+dummy-0048,pecinta_pedas+pecinta_kopi,Tiramisu,-1,cerah,malam,7
+dummy-0049,pecinta_manis+suka_nongkrong,Classic Creme Brulee,1,panas,malam,16
+dummy-0049,pecinta_manis+suka_nongkrong,Green Apple Juice,1,panas,malam,16
+dummy-0049,pecinta_manis+suka_nongkrong,Iga Bakar Tree House,-1,panas,malam,16
+dummy-0049,pecinta_manis+suka_nongkrong,Lemon Butter Salmon Deck,-1,panas,malam,16
+dummy-0049,pecinta_manis+suka_nongkrong,Paru Cabai Garam,-1,panas,malam,16
+dummy-0049,pecinta_manis+suka_nongkrong,Strawberry Lava Cake,1,panas,malam,16
+dummy-0049,pecinta_manis+suka_nongkrong,Yakult Flavour,-1,panas,malam,16
+dummy-0050,pecinta_manis+pecinta_seafood,Beef Creamy Carbonara,-1,cerah,malam,10
+dummy-0050,pecinta_manis+pecinta_seafood,Chicken Wing,-1,cerah,malam,10
+dummy-0050,pecinta_manis+pecinta_seafood,Orange Juice,1,cerah,malam,10
+dummy-0050,pecinta_manis+pecinta_seafood,Passion Fruit Juice,-1,cerah,malam,10
+dummy-0050,pecinta_manis+pecinta_seafood,Scallop Aglio Olio,1,cerah,malam,10
+dummy-0050,pecinta_manis+pecinta_seafood,Sotong Salted Egg Rice Bowl,-1,cerah,malam,10
+dummy-0050,pecinta_manis+pecinta_seafood,Truffle Bianca Pizza,-1,cerah,malam,10
+dummy-0051,pecinta_pedas+pecinta_seafood,3 House Musketeers Burger,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Beef Creamy Carbonara,-1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Beef Ginger Onion Rice Bowl,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Berry Coffee Latte,-1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Charcoal Grilled Claypot Chicken Rice,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Classic Caesar Salad with Crispy Calamari,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,French Fries,-1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Nasi Goreng Ayam Cabai Hijau,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Nasi Goreng Sambal with Sosis,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Paru Cabai Garam,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Scallop Aglio Olio,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Snow Ice Chocolate Milk,-1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Sweet and Sour Chicken Rice Bowl,1,berawan,siang,2
+dummy-0051,pecinta_pedas+pecinta_seafood,Sweet and Sour Fish Rice Bowl,1,berawan,siang,2
+dummy-0052,pecinta_manis+sehat_segar,Basque Cheesecake,1,hujan,pagi,12
+dummy-0052,pecinta_manis+sehat_segar,Berry Coffee Latte,1,hujan,pagi,12
+dummy-0052,pecinta_manis+sehat_segar,Chicken Salad Hawaiian,1,hujan,pagi,12
+dummy-0052,pecinta_manis+sehat_segar,Driftwood Chocolate Parfait,1,hujan,pagi,12
+dummy-0052,pecinta_manis+sehat_segar,Strawberry Blend,1,hujan,pagi,12
+dummy-0052,pecinta_manis+sehat_segar,Sweet and Sour Fish Rice Bowl,1,hujan,pagi,12
+dummy-0052,pecinta_manis+sehat_segar,Sweet and Sour Prawn Rice Bowl,1,hujan,pagi,12
+dummy-0053,pecinta_pedas+pecinta_manis,Berry Coffee Latte,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Butterfly Pea Fizz,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Butterscotch Caramel Crumble,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Charcoal Grilled Claypot Beef Rice,1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Chicken Floss Pizza,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Chocolate Blend,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Coconut Coffee Milk,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Kungpao Beef Rice Bowl,1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Lemon Butter Salmon Deck,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Orange Juice,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Prawn Salted Egg Rice Bowl,1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Royal Sirloin Steak,1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Sweet and Sour Fish Rice Bowl,-1,berawan,malam,9
+dummy-0053,pecinta_pedas+pecinta_manis,Tree House Beef Curry Udon,1,berawan,malam,9
+dummy-0054,pecinta_manis+pecinta_seafood,Almond Coffee Latte,1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Apple Cooler,1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Classic Creme Brulee,1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Crema Gelato,1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Oxtail Soup,-1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Pisang Goreng,1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Tiramisu,1,cerah,pagi,20
+dummy-0054,pecinta_manis+pecinta_seafood,Vanilla Latte,1,cerah,pagi,20
+dummy-0055,pecinta_manis+pecinta_pedas,Berry Coffee Latte,1,cerah,pagi,10
+dummy-0055,pecinta_manis+pecinta_pedas,Chicken Floss Pizza,1,cerah,pagi,10
+dummy-0055,pecinta_manis+pecinta_pedas,Sotong Salted Egg Rice Bowl,-1,cerah,pagi,10
+dummy-0055,pecinta_manis+pecinta_pedas,Tiramisu,1,cerah,pagi,10
+dummy-0055,pecinta_manis+pecinta_pedas,Truffle Bianca Pizza,1,cerah,pagi,10
+dummy-0056,pecinta_kopi+suka_nongkrong,Apple Cooler,-1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Beef Black Pepper Pizza,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Beef Creamy Carbonara,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Butterscotch Caramel Crumble,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Butterscotch Latte,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Cappuccino,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Coffee Regal Latte,-1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Driftwood Chocolate Parfait,-1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Nasi Goreng Yong Chow,-1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Red Velvet Blend,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Tree House Chicken Curry Udon,-1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Tree House Platter,1,cerah,pagi,9
+dummy-0056,pecinta_kopi+suka_nongkrong,Vanilla Latte,1,cerah,pagi,9
+dummy-0057,pecinta_kopi+sehat_segar,Berry Crush Butterfly,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Butterscotch Latte,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Cappuccino,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Coffee Regal Latte,1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Driftwood Chocolate Parfait,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Kelapa Pandan,1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Mango Juice,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Orange Juice,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Passion Fruit Juice,1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Snow Ice Passion Fruit Milk,-1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Treehouse Signature,1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,V60,1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Vanilla Blend,1,panas,pagi,19
+dummy-0057,pecinta_kopi+sehat_segar,Vanilla Latte,1,panas,pagi,19
+dummy-0058,pecinta_manis+sehat_segar,Coffee Pandan,-1,hujan,pagi,16
+dummy-0058,pecinta_manis+sehat_segar,Driftwood Chocolate Parfait,1,hujan,pagi,16
+dummy-0058,pecinta_manis+sehat_segar,Orange Juice,1,hujan,pagi,16
+dummy-0058,pecinta_manis+sehat_segar,Red Velvet Blend,1,hujan,pagi,16
+dummy-0058,pecinta_manis+sehat_segar,Snow Ice Mango,1,hujan,pagi,16
+dummy-0058,pecinta_manis+sehat_segar,Strawberry Lava Cake,1,hujan,pagi,16
+dummy-0059,sehat_segar+pecinta_pedas,Butterfly Pea Fizz,1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Chicken Wing,-1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Club Sandwich,1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,French Fries,1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Kungpao Beef Rice Bowl,-1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Nasi Goreng Ayam Cabai Hijau,1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Snow Ice Passion Fruit Milk,1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Soda Water,-1,berawan,siang,14
+dummy-0059,sehat_segar+pecinta_pedas,Watermelon Juice,1,berawan,siang,14
+dummy-0060,pecinta_pedas+pecinta_seafood,Ayam Kampung Tree House,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Chicken Burger,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Chicken Salted Egg Rice Bowl,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Coffee Regal Latte,-1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Iga Bakar Tree House,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Japanese,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Kungpao Beef Rice Bowl,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Nasi Goreng Ayam Cabai Hijau,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Prawn Salted Egg Rice Bowl,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Snow Ice Passion Fruit Milk,-1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Sweet and Sour Fish Rice Bowl,1,cerah,siang,19
+dummy-0060,pecinta_pedas+pecinta_seafood,Watermelon Juice,-1,cerah,siang,19
+dummy-0061,pecinta_seafood+pecinta_pedas,Gyu Curry Rice,1,hujan,siang,1
+dummy-0061,pecinta_seafood+pecinta_pedas,Nasi Goreng Yong Chow,1,hujan,siang,1
+dummy-0061,pecinta_seafood+pecinta_pedas,Strawberry Blend,-1,hujan,siang,1
+dummy-0061,pecinta_seafood+pecinta_pedas,Sweet and Sour Chicken Rice Bowl,1,hujan,siang,1
+dummy-0061,pecinta_seafood+pecinta_pedas,Ubi Goreng Madu,-1,hujan,siang,1
+dummy-0062,suka_nongkrong+pecinta_pedas,Americano,-1,panas,siang,10
+dummy-0062,suka_nongkrong+pecinta_pedas,Ayam Kampung Tree House,1,panas,siang,10
+dummy-0062,suka_nongkrong+pecinta_pedas,Chocolate Blend,1,panas,siang,10
+dummy-0062,suka_nongkrong+pecinta_pedas,Edamame,1,panas,siang,10
+dummy-0062,suka_nongkrong+pecinta_pedas,Tahu Cabe Garam,1,panas,siang,10
+dummy-0063,pecinta_manis+pecinta_seafood,Basque Cheesecake,1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Beef Creamy Carbonara,-1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Charcoal Grilled Claypot Seafood Rice,1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Chocolate Blend,-1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Coca Cola,-1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Coffee Regal Latte,-1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Matcha Lava Cake,1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Nasi Goreng Yong Chow,1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Paru Cabai Garam,-1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Taro Blend,1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Thai Beef Salad,-1,hujan,pagi,3
+dummy-0063,pecinta_manis+pecinta_seafood,Tom Yam Goong,-1,hujan,pagi,3
+dummy-0064,pecinta_seafood+pecinta_kopi,Americano,1,cerah,malam,5
+dummy-0064,pecinta_seafood+pecinta_kopi,Blueberry Twilight,-1,cerah,malam,5
+dummy-0064,pecinta_seafood+pecinta_kopi,Coconut Coffee Milk,1,cerah,malam,5
+dummy-0064,pecinta_seafood+pecinta_kopi,Coffee Pandan,1,cerah,malam,5
+dummy-0064,pecinta_seafood+pecinta_kopi,Vanilla Latte,-1,cerah,malam,5
+dummy-0065,pecinta_seafood+sehat_segar,Almond Coffee Latte,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Broccoli Cream Soup,-1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Classic Caesar Salad with Crispy Calamari,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Coffee Regal Latte,-1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Honeydew Juice,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Kungpao Beef Rice Bowl,-1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Lychee Tea,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Nasi Goreng Yong Chow,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Oxtail Soup,-1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Seafood Sambal Noodle,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Sotong Salted Egg Rice Bowl,-1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Tom Yam Goong,1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Tonic Water,-1,panas,pagi,12
+dummy-0065,pecinta_seafood+sehat_segar,Tree House Chicken Curry Udon,-1,panas,pagi,12
+dummy-0066,pecinta_seafood+suka_nongkrong,Fresh Garden Salad,1,cerah,pagi,9
+dummy-0066,pecinta_seafood+suka_nongkrong,Matcha Blend,-1,cerah,pagi,9
+dummy-0066,pecinta_seafood+suka_nongkrong,Mineral Water,-1,cerah,pagi,9
+dummy-0066,pecinta_seafood+suka_nongkrong,Prawn Salted Egg Rice Bowl,1,cerah,pagi,9
+dummy-0066,pecinta_seafood+suka_nongkrong,Snow Ice Passion Fruit Milk,-1,cerah,pagi,9
+dummy-0066,pecinta_seafood+suka_nongkrong,Strawberry Blend,-1,cerah,pagi,9
+dummy-0067,pecinta_seafood+sehat_segar,Beef Black Pepper Pizza,-1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Blue Sunset,1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Butterscotch Caramel Crumble,-1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Charcoal Grilled Claypot Beef Rice,-1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Classic Caesar Salad with Crispy Calamari,-1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Lychee Tea,-1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Seafood Sambal Noodle,1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Sweet and Sour Anchovy,1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Sweet and Sour Fish Rice Bowl,1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Tree House Platter,-1,cerah,sore,2
+dummy-0067,pecinta_seafood+sehat_segar,Watermelon Juice,-1,cerah,sore,2
+dummy-0068,pecinta_kopi+pecinta_seafood,Chicken Floss Pizza,-1,panas,sore,7
+dummy-0068,pecinta_kopi+pecinta_seafood,Coffee Latte,1,panas,sore,7
+dummy-0068,pecinta_kopi+pecinta_seafood,Driftwood Chocolate Parfait,-1,panas,sore,7
+dummy-0068,pecinta_kopi+pecinta_seafood,Gyu Curry Rice,-1,panas,sore,7
+dummy-0068,pecinta_kopi+pecinta_seafood,Pisang Goreng,-1,panas,sore,7
+dummy-0068,pecinta_kopi+pecinta_seafood,Soda Water,1,panas,sore,7
+dummy-0068,pecinta_kopi+pecinta_seafood,Tree House Platter,1,panas,sore,7
+dummy-0069,sehat_segar+suka_nongkrong,Avocado Juice,1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Berry Peach,-1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Chicken Floss Pizza,1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Green Apple Juice,1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Hawaiian Veggie Pizza,1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Kelapa Pandan,1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Soursop Juice,1,berawan,sore,11
+dummy-0069,sehat_segar+suka_nongkrong,Watermelon Juice,1,berawan,sore,11
+dummy-0070,pecinta_pedas+suka_nongkrong,Bebek Goreng Tree House,1,panas,malam,13
+dummy-0070,pecinta_pedas+suka_nongkrong,Beef Black Pepper Pizza,1,panas,malam,13
+dummy-0070,pecinta_pedas+suka_nongkrong,Chicken Salad Hawaiian,-1,panas,malam,13
+dummy-0070,pecinta_pedas+suka_nongkrong,Chicken Skin,1,panas,malam,13
+dummy-0070,pecinta_pedas+suka_nongkrong,Nasi Goreng Sambal with Sosis,1,panas,malam,13
+dummy-0070,pecinta_pedas+suka_nongkrong,Pepperoni Pizza,1,panas,malam,13
+dummy-0070,pecinta_pedas+suka_nongkrong,Soda Water,1,panas,malam,13
+dummy-0071,sehat_segar+pecinta_kopi,Club Sandwich,1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Coca Cola,1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Fresh Garden Salad,1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Licious Chicken Steak,-1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Snow Ice Mango,1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Sweet and Sour Fish Rice Bowl,1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Virgin Mango Lychee,1,cerah,sore,2
+dummy-0071,sehat_segar+pecinta_kopi,Virgin Mojito,1,cerah,sore,2
+dummy-0072,sehat_segar+pecinta_manis,Americano,-1,hujan,pagi,8
+dummy-0072,sehat_segar+pecinta_manis,Beef Sandwich,-1,hujan,pagi,8
+dummy-0072,sehat_segar+pecinta_manis,Blue Sunset,-1,hujan,pagi,8
+dummy-0072,sehat_segar+pecinta_manis,Broccoli Cream Soup,1,hujan,pagi,8
+dummy-0072,sehat_segar+pecinta_manis,Lychee Tea,-1,hujan,pagi,8
+dummy-0072,sehat_segar+pecinta_manis,Snow Ice Strawberry,-1,hujan,pagi,8
+dummy-0072,sehat_segar+pecinta_manis,Strawberry Tea,1,hujan,pagi,8
+dummy-0073,pecinta_kopi+pecinta_pedas,Almond Coffee Latte,1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Berry Coffee Latte,1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Biscoff Latte,1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Blue Sunset,-1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Charcoal Grilled Claypot Beef Rice,-1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Chocolate Blend,-1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Coffee Pandan,1,cerah,malam,14
+dummy-0073,pecinta_kopi+pecinta_pedas,Hawaiian Veggie Pizza,-1,cerah,malam,14
+dummy-0074,sehat_segar+pecinta_pedas,Blue Sunset,-1,hujan,malam,6
+dummy-0074,sehat_segar+pecinta_pedas,Coffee Regal Latte,-1,hujan,malam,6
+dummy-0074,sehat_segar+pecinta_pedas,Green Tea,-1,hujan,malam,6
+dummy-0074,sehat_segar+pecinta_pedas,Mineral Water,1,hujan,malam,6
+dummy-0074,sehat_segar+pecinta_pedas,Pisang Goreng,1,hujan,malam,6
+dummy-0074,sehat_segar+pecinta_pedas,Vanilla Blend,-1,hujan,malam,6
+dummy-0074,sehat_segar+pecinta_pedas,Virgin Mojito,1,hujan,malam,6
+dummy-0075,pecinta_seafood+pecinta_manis,Ayam Kampung Tree House,1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Chocolate Blend,1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Kungpao Beef Rice Bowl,-1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Nasi Goreng Yong Chow,1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Oxtail Soup,-1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Pesto Herb Pasta,-1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Sweet and Sour Fish Rice Bowl,1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Tom Yam Goong,-1,berawan,pagi,2
+dummy-0075,pecinta_seafood+pecinta_manis,Tree House Platter,-1,berawan,pagi,2
+dummy-0076,suka_nongkrong+pecinta_kopi,Almond Coffee Latte,1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Berry Crush Butterfly,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Blue Sunset,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Butterscotch Caramel Crumble,1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Charcoal Grilled Claypot Chicken Rice,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Chicken Wing,1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Coffee Pandan,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Coffee Regal Latte,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Matcha Lava Cake,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Nasi Goreng Yong Chow,-1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Prawn Salted Egg Rice Bowl,1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Singkong Goreng,1,hujan,malam,7
+dummy-0076,suka_nongkrong+pecinta_kopi,Sotong Salted Egg Rice Bowl,-1,hujan,malam,7
+dummy-0077,pecinta_kopi+pecinta_seafood,Brown Sugar Latte,1,hujan,sore,16
+dummy-0077,pecinta_kopi+pecinta_seafood,Cappuccino,1,hujan,sore,16
+dummy-0077,pecinta_kopi+pecinta_seafood,Chicken Wing,1,hujan,sore,16
+dummy-0077,pecinta_kopi+pecinta_seafood,Coconut Coffee Milk,1,hujan,sore,16
+dummy-0077,pecinta_kopi+pecinta_seafood,Matcha Blend,1,hujan,sore,16
+dummy-0077,pecinta_kopi+pecinta_seafood,Red Velvet Blend,1,hujan,sore,16
+dummy-0077,pecinta_kopi+pecinta_seafood,Sotong Salted Egg Rice Bowl,-1,hujan,sore,16
+dummy-0078,pecinta_seafood+pecinta_pedas,Japanese,-1,hujan,malam,13
+dummy-0078,pecinta_seafood+pecinta_pedas,Licious Chicken Steak,1,hujan,malam,13
+dummy-0078,pecinta_seafood+pecinta_pedas,Sweet and Sour Prawn Rice Bowl,1,hujan,malam,13
+dummy-0078,pecinta_seafood+pecinta_pedas,Tom Yam Goong,1,hujan,malam,13
+dummy-0078,pecinta_seafood+pecinta_pedas,Vanilla Latte,-1,hujan,malam,13
+dummy-0079,pecinta_seafood+sehat_segar,Apple Cooler,1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Beef Ginger Onion Rice Bowl,1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Charcoal Grilled Claypot Beef Rice,-1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Charcoal Grilled Claypot Chicken Rice,-1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Licious Chicken Steak,-1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Prawn Salted Egg Rice Bowl,1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Sunny Side Egg Toast,1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Sweet and Sour Anchovy,1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Sweet and Sour Chicken Rice Bowl,-1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Sweet and Sour Fish Rice Bowl,1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Vanilla Blend,-1,panas,malam,14
+dummy-0079,pecinta_seafood+sehat_segar,Virgin Mojito,-1,panas,malam,14
+dummy-0080,suka_nongkrong+pecinta_pedas,Ayam Kampung Tree House,1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Charcoal Grilled Claypot Chicken Rice,-1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Chicken Skin,1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Hawaiian Veggie Pizza,1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Iga Bakar Tree House,1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Lemon Butter Salmon Deck,-1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Nasi Goreng Ayam Cabai Hijau,-1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Pisang Goreng,1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Ramen by Tree House,-1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,Tahu Cabe Garam,-1,cerah,pagi,1
+dummy-0080,suka_nongkrong+pecinta_pedas,V60,-1,cerah,pagi,1
+dummy-0081,pecinta_pedas+suka_nongkrong,Avocado Juice,-1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Beef Burger,1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Beef Ginger Onion Rice Bowl,-1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Charcoal Grilled Claypot Chicken Rice,1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,French Fries,1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Honeydew Juice,-1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Kungpao Beef Rice Bowl,1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Oxtail Soup,1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Sweet and Sour Chicken Rice Bowl,-1,cerah,sore,6
+dummy-0081,pecinta_pedas+suka_nongkrong,Virgin Mango Lychee,-1,cerah,sore,6
+dummy-0082,pecinta_kopi+sehat_segar,Almond Coffee Latte,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Berry Peach,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Brown Sugar Latte,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Butterscotch Caramel Crumble,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Butterscotch Latte,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Classic Caesar Salad with Crispy Calamari,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Coconut Coffee Milk,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Coffee Pandan,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Rosemary Garlic Lamb Rack,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Tiramisu,1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Truffle Bianca Pizza,-1,cerah,malam,16
+dummy-0082,pecinta_kopi+sehat_segar,Virgin Mango Lychee,-1,cerah,malam,16
+dummy-0083,pecinta_seafood+pecinta_manis,3 House Musketeers Burger,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Caramel Latte,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Classic Caesar Salad with Crispy Calamari,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Coffee Regal Latte,1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Japanese,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Lemon Tea,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Pesto Egg Pizza,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Pisang Goreng,1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Thai Beef Salad,-1,berawan,malam,17
+dummy-0083,pecinta_seafood+pecinta_manis,Tree House Chicken Curry Udon,-1,berawan,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Americano,-1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Avocado Juice,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Berry Crush Butterfly,-1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Blue Sunset,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Coffee Pandan,-1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Honeydew Juice,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Lychee Tea,-1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Orange Juice,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Seafood Sambal Noodle,-1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Snow Ice Strawberry,-1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Sunny Side Egg Toast,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Sunset Strawberry Soda,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Sweet and Sour Prawn Rice Bowl,1,cerah,malam,17
+dummy-0084,sehat_segar+pecinta_pedas,Tree House Chicken Curry Udon,-1,cerah,malam,17
+dummy-0085,pecinta_manis+suka_nongkrong,Berry Crush Butterfly,1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,Broccoli Cream Soup,1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,Caramel Latte,-1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,French Fries,-1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,Ginger Honey Tea,1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,Sotong Salted Egg Rice Bowl,-1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,Tiramisu,1,cerah,sore,5
+dummy-0085,pecinta_manis+suka_nongkrong,Watermelon Juice,-1,cerah,sore,5
+dummy-0086,pecinta_manis+sehat_segar,Berry Peach,-1,cerah,siang,6
+dummy-0086,pecinta_manis+sehat_segar,Caramel Latte,1,cerah,siang,6
+dummy-0086,pecinta_manis+sehat_segar,Pepperoni Pizza,1,cerah,siang,6
+dummy-0086,pecinta_manis+sehat_segar,Pisang Goreng,-1,cerah,siang,6
+dummy-0086,pecinta_manis+sehat_segar,Prawn Salted Egg Rice Bowl,-1,cerah,siang,6
+dummy-0086,pecinta_manis+sehat_segar,Snow Ice Chocolate Milk,1,cerah,siang,6
+dummy-0086,pecinta_manis+sehat_segar,Sotong Salted Egg Rice Bowl,1,cerah,siang,6
+dummy-0087,pecinta_manis+pecinta_kopi,Almond Coffee Latte,1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Biscoff Latte,1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Blueberry Twilight,-1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Matcha Blend,1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Prawn Salted Egg Rice Bowl,1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Royal Sirloin Steak,-1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Strawberry Tea,-1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Tahu Cabe Garam,1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Taro Blend,1,hujan,sore,7
+dummy-0087,pecinta_manis+pecinta_kopi,Tiramisu,1,hujan,sore,7
+dummy-0088,pecinta_pedas+pecinta_kopi,Beef Sandwich,-1,panas,pagi,18
+dummy-0088,pecinta_pedas+pecinta_kopi,Caramel Latte,-1,panas,pagi,18
+dummy-0088,pecinta_pedas+pecinta_kopi,Classic Creme Brulee,1,panas,pagi,18
+dummy-0088,pecinta_pedas+pecinta_kopi,Kungpao Beef Rice Bowl,1,panas,pagi,18
+dummy-0088,pecinta_pedas+pecinta_kopi,Nasi Goreng Sambal with Sosis,1,panas,pagi,18
+dummy-0088,pecinta_pedas+pecinta_kopi,Sweet and Sour Chicken Rice Bowl,-1,panas,pagi,18
+dummy-0088,pecinta_pedas+pecinta_kopi,Tiramisu,-1,panas,pagi,18
+dummy-0089,pecinta_manis+sehat_segar,Americano,-1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Beef Black Pepper Pizza,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Brown Sugar Latte,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Charcoal Grilled Claypot Beef Rice,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Chocolate Blend,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Mineral Water,-1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Pisang Goreng,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Red Velvet Blend,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Snow Ice Passion Fruit Milk,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Strawberry Blend,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Sweet and Sour Prawn Rice Bowl,1,panas,pagi,13
+dummy-0089,pecinta_manis+sehat_segar,Watermelon Juice,1,panas,pagi,13
+dummy-0090,pecinta_manis+pecinta_seafood,Almond Coffee Latte,-1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Basque Cheesecake,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Bebek Goreng Tree House,-1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Berry Coffee Latte,-1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Brown Sugar Latte,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Crema Gelato,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Driftwood Chocolate Parfait,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Snow Ice Strawberry,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Sweet and Sour Prawn Rice Bowl,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Ubi Goreng Madu,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Vanilla Latte,1,berawan,sore,3
+dummy-0090,pecinta_manis+pecinta_seafood,Virgin Mojito,-1,berawan,sore,3
+dummy-0091,pecinta_kopi+sehat_segar,3 House Musketeers Burger,-1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Broccoli Cream Soup,1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Butterfly Pea Fizz,-1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Chicken Floss Pizza,-1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Coconut Coffee Milk,1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Coffee Regal Latte,1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Green Apple Juice,-1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Licious Chicken Steak,-1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,Scallop Aglio Olio,-1,cerah,malam,17
+dummy-0091,pecinta_kopi+sehat_segar,V60,1,cerah,malam,17
+dummy-0092,sehat_segar+pecinta_manis,Avocado Juice,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Chicken Salad Hawaiian,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Chicken Skin,-1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Fresh Garden Salad,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Hawaiian Veggie Pizza,-1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Nasi Goreng Sambal with Sosis,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Peanut,-1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Pesto Egg Pizza,-1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Pisang Goreng,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Snow Ice Chocolate Milk,-1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Soda Water,-1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Sunny Side Egg Toast,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Sunset Strawberry Soda,1,panas,malam,12
+dummy-0092,sehat_segar+pecinta_manis,Truffle Bianca Pizza,-1,panas,malam,12
+dummy-0093,pecinta_seafood+sehat_segar,Americano,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Charcoal Grilled Claypot Seafood Rice,1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Coconut Coffee Milk,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Edamame,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Fresh Garden Salad,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Matcha Blend,1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Mineral Water,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Nasi Goreng Yong Chow,1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Orange Juice,1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Passion Fruit Juice,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Sunny Side Egg Toast,-1,cerah,siang,5
+dummy-0093,pecinta_seafood+sehat_segar,Virgin Mojito,-1,cerah,siang,5
+dummy-0094,pecinta_seafood+pecinta_manis,Apple Cooler,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Avocado Juice,1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Biscoff Latte,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Butterscotch Caramel Crumble,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Butterscotch Latte,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Classic Caesar Salad with Crispy Calamari,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Coffee Pandan,1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Matcha Lava Cake,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Scallop Aglio Olio,1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Singkong Goreng,-1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Sotong Salted Egg Rice Bowl,1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Sweet and Sour Anchovy,1,berawan,malam,13
+dummy-0094,pecinta_seafood+pecinta_manis,Tiramisu,-1,berawan,malam,13
+dummy-0095,suka_nongkrong+pecinta_pedas,Beef Burger,-1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Charcoal Grilled Claypot Seafood Rice,1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Chicken Floss Pizza,1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Chicken Salted Egg Rice Bowl,1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Fresh Garden Salad,-1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Paru Cabai Garam,1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Pepperoni Pizza,1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Ramen by Tree House,-1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Singkong Goreng,1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Snow Ice Strawberry,-1,cerah,sore,6
+dummy-0095,suka_nongkrong+pecinta_pedas,Tree House Platter,1,cerah,sore,6
+dummy-0096,suka_nongkrong+pecinta_kopi,3 House Musketeers Burger,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Beef Ginger Onion Rice Bowl,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Berry Coffee Latte,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Berry Peach,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Blue Sunset,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Brown Sugar Latte,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Chocolate Blend,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Hawaiian Veggie Pizza,1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Honeydew Juice,1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Peanut,1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Sunset Strawberry Soda,-1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Tree House Platter,1,panas,sore,11
+dummy-0096,suka_nongkrong+pecinta_kopi,Vanilla Latte,-1,panas,sore,11
+dummy-0097,suka_nongkrong+pecinta_seafood,Butterfly Pea Fizz,1,hujan,pagi,15
+dummy-0097,suka_nongkrong+pecinta_seafood,Chicken Wing,1,hujan,pagi,15
+dummy-0097,suka_nongkrong+pecinta_seafood,Nasi Goreng Yong Chow,1,hujan,pagi,15
+dummy-0097,suka_nongkrong+pecinta_seafood,Tree House Chicken Curry Udon,1,hujan,pagi,15
+dummy-0097,suka_nongkrong+pecinta_seafood,Truffle Bianca Pizza,1,hujan,pagi,15
+dummy-0098,pecinta_seafood+pecinta_kopi,Basque Cheesecake,-1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Charcoal Grilled Claypot Seafood Rice,1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Hawaiian Veggie Pizza,-1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Nasi Goreng Ayam Cabai Hijau,-1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Prawn Salted Egg Rice Bowl,1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Ramen by Tree House,1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Royal Sirloin Steak,-1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Scallop Aglio Olio,-1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Sotong Salted Egg Rice Bowl,1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Sweet and Sour Prawn Rice Bowl,1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Thai Beef Salad,-1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Tiramisu,1,hujan,siang,4
+dummy-0098,pecinta_seafood+pecinta_kopi,Ubi Goreng Madu,-1,hujan,siang,4
+dummy-0099,suka_nongkrong+pecinta_manis,Beef Black Pepper Pizza,1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Beef Creamy Carbonara,1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Berry Coffee Latte,-1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Chicken Salted Egg Rice Bowl,-1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Chicken Skin,1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Chocolate Blend,-1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Classic Creme Brulee,-1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Kelapa Pandan,-1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Orange Juice,-1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Pepperoni Pizza,1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Sweet and Sour Anchovy,1,panas,sore,20
+dummy-0099,suka_nongkrong+pecinta_manis,Sweet and Sour Chicken Rice Bowl,-1,panas,sore,20
+dummy-0100,sehat_segar+pecinta_seafood,Apple Cooler,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Butterfly Pea Fizz,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Chocolate Blend,-1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Edamame,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Green Apple Juice,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Snow Ice Mango,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Strawberry Blend,-1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Sunny Side Egg Toast,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Sweet and Sour Fish Rice Bowl,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Tahu Cabe Garam,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Tree House Chicken Curry Udon,1,hujan,sore,18
+dummy-0100,sehat_segar+pecinta_seafood,Yakult Flavour,1,hujan,sore,18
+dummy-0101,pecinta_pedas+pecinta_manis,Coffee Regal Latte,1,berawan,malam,9
+dummy-0101,pecinta_pedas+pecinta_manis,Hawaiian Veggie Pizza,1,berawan,malam,9
+dummy-0101,pecinta_pedas+pecinta_manis,Kelapa Pandan,-1,berawan,malam,9
+dummy-0101,pecinta_pedas+pecinta_manis,Sweet and Sour Chicken Rice Bowl,1,berawan,malam,9
+dummy-0101,pecinta_pedas+pecinta_manis,Ubi Goreng Madu,-1,berawan,malam,9
+dummy-0102,sehat_segar+pecinta_pedas,Beef Sandwich,-1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Blueberry Twilight,1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Chocolate Blend,-1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Classic Caesar Salad with Crispy Calamari,1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Ginger Ale,1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Kungpao Beef Rice Bowl,1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Oxtail Soup,-1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Rosemary Garlic Lamb Rack,-1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Seafood Sambal Noodle,-1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Snow Ice Mango,1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Sotong Salted Egg Rice Bowl,-1,berawan,malam,4
+dummy-0102,sehat_segar+pecinta_pedas,Virgin Mojito,1,berawan,malam,4
+dummy-0103,pecinta_manis+sehat_segar,Basque Cheesecake,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Butterscotch Caramel Crumble,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Coconut Coffee Milk,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Coffee Regal Latte,-1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Mango Juice,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Pepperoni Pizza,-1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Pisang Goreng,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Snow Ice Mango,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Strawberry Blend,1,cerah,malam,7
+dummy-0103,pecinta_manis+sehat_segar,Taro Blend,1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Biscoff Latte,1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Blue Sunset,-1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Chocolate Blend,1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Coconut Coffee Milk,1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,French Fries,1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Hawaiian Veggie Pizza,-1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Snow Ice Passion Fruit Milk,1,cerah,malam,7
+dummy-0104,pecinta_kopi+pecinta_pedas,Ubi Goreng Madu,1,cerah,malam,7
+dummy-0105,suka_nongkrong+pecinta_kopi,Berry Coffee Latte,1,berawan,malam,19
+dummy-0105,suka_nongkrong+pecinta_kopi,Classic Creme Brulee,-1,berawan,malam,19
+dummy-0105,suka_nongkrong+pecinta_kopi,Coffee Pandan,-1,berawan,malam,19
+dummy-0105,suka_nongkrong+pecinta_kopi,Edamame,-1,berawan,malam,19
+dummy-0105,suka_nongkrong+pecinta_kopi,Prawn Salted Egg Rice Bowl,-1,berawan,malam,19
+dummy-0105,suka_nongkrong+pecinta_kopi,Tiramisu,1,berawan,malam,19
+dummy-0106,pecinta_seafood+pecinta_manis,Beef Sandwich,1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Berry Coffee Latte,1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Classic Creme Brulee,-1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Driftwood Chocolate Parfait,-1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Ginger Ale,-1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Ginger Honey Tea,-1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Lemon Butter Salmon Deck,1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Oxtail Soup,-1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Snow Ice Passion Fruit Milk,1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Sotong Salted Egg Rice Bowl,1,panas,malam,12
+dummy-0106,pecinta_seafood+pecinta_manis,Sweet and Sour Anchovy,1,panas,malam,12
+dummy-0107,pecinta_pedas+pecinta_kopi,Charcoal Grilled Claypot Chicken Rice,1,cerah,malam,20
+dummy-0107,pecinta_pedas+pecinta_kopi,Gyu Curry Rice,1,cerah,malam,20
+dummy-0107,pecinta_pedas+pecinta_kopi,Rosemary Garlic Lamb Rack,1,cerah,malam,20
+dummy-0107,pecinta_pedas+pecinta_kopi,Snow Ice Mango,-1,cerah,malam,20
+dummy-0107,pecinta_pedas+pecinta_kopi,Watermelon Juice,-1,cerah,malam,20
+dummy-0108,pecinta_manis+pecinta_pedas,Biscoff Latte,1,panas,siang,13
+dummy-0108,pecinta_manis+pecinta_pedas,Chicken Floss Pizza,1,panas,siang,13
+dummy-0108,pecinta_manis+pecinta_pedas,Chicken Wing,-1,panas,siang,13
+dummy-0108,pecinta_manis+pecinta_pedas,Honeydew Juice,-1,panas,siang,13
+dummy-0108,pecinta_manis+pecinta_pedas,Kelapa Pandan,-1,panas,siang,13
+dummy-0108,pecinta_manis+pecinta_pedas,Ramen by Tree House,1,panas,siang,13
+dummy-0108,pecinta_manis+pecinta_pedas,Tiramisu,-1,panas,siang,13
+dummy-0109,pecinta_pedas+suka_nongkrong,Chicken Skin,-1,berawan,sore,8
+dummy-0109,pecinta_pedas+suka_nongkrong,Club Sandwich,1,berawan,sore,8
+dummy-0109,pecinta_pedas+suka_nongkrong,French Fries,-1,berawan,sore,8
+dummy-0109,pecinta_pedas+suka_nongkrong,Nasi Goreng Ayam Cabai Hijau,1,berawan,sore,8
+dummy-0109,pecinta_pedas+suka_nongkrong,Tiramisu,-1,berawan,sore,8
+dummy-0110,suka_nongkrong+pecinta_seafood,Blueberry Twilight,-1,cerah,malam,9
+dummy-0110,suka_nongkrong+pecinta_seafood,Crema Gelato,-1,cerah,malam,9
+dummy-0110,suka_nongkrong+pecinta_seafood,Lemon Butter Salmon Deck,1,cerah,malam,9
+dummy-0110,suka_nongkrong+pecinta_seafood,Sprite,-1,cerah,malam,9
+dummy-0110,suka_nongkrong+pecinta_seafood,Virgin Mojito,1,cerah,malam,9
+dummy-0111,pecinta_seafood+pecinta_manis,Classic Caesar Salad with Crispy Calamari,1,panas,malam,11
+dummy-0111,pecinta_seafood+pecinta_manis,Japanese,-1,panas,malam,11
+dummy-0111,pecinta_seafood+pecinta_manis,Matcha Blend,-1,panas,malam,11
+dummy-0111,pecinta_seafood+pecinta_manis,Red Bull,-1,panas,malam,11
+dummy-0111,pecinta_seafood+pecinta_manis,Seafood Sambal Noodle,-1,panas,malam,11
+dummy-0111,pecinta_seafood+pecinta_manis,Sotong Salted Egg Rice Bowl,1,panas,malam,11
+dummy-0111,pecinta_seafood+pecinta_manis,Sprite,-1,panas,malam,11
+dummy-0112,pecinta_seafood+pecinta_manis,Coffee Pandan,1,berawan,siang,15
+dummy-0112,pecinta_seafood+pecinta_manis,Licious Chicken Steak,-1,berawan,siang,15
+dummy-0112,pecinta_seafood+pecinta_manis,Mineral Water,-1,berawan,siang,15
+dummy-0112,pecinta_seafood+pecinta_manis,Pesto Egg Pizza,-1,berawan,siang,15
+dummy-0112,pecinta_seafood+pecinta_manis,Sweet and Sour Anchovy,-1,berawan,siang,15
+dummy-0112,pecinta_seafood+pecinta_manis,Treehouse Signature,-1,berawan,siang,15
+dummy-0112,pecinta_seafood+pecinta_manis,Truffle Bianca Pizza,-1,berawan,siang,15
+dummy-0113,pecinta_pedas+pecinta_kopi,Caramel Latte,1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Chicken Floss Pizza,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Chicken Salad Hawaiian,1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Classic Creme Brulee,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Coca Cola,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Fresh Garden Salad,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Gyu Curry Rice,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Licious Chicken Steak,1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Matcha Blend,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Oxtail Soup,1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Strawberry Blend,1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Tahu Cabe Garam,1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Tree House Chicken Curry Udon,-1,cerah,sore,6
+dummy-0113,pecinta_pedas+pecinta_kopi,Tree House Platter,-1,cerah,sore,6
+dummy-0114,pecinta_manis+suka_nongkrong,Cappuccino,-1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Iga Bakar Tree House,1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Matcha Blend,1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Nasi Goreng Ayam Cabai Hijau,-1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Pesto Egg Pizza,-1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Prawn Salted Egg Rice Bowl,1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Snow Ice Passion Fruit Milk,1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Sweet and Sour Chicken Rice Bowl,1,berawan,malam,15
+dummy-0114,pecinta_manis+suka_nongkrong,Tree House Platter,-1,berawan,malam,15
+dummy-0115,pecinta_kopi+suka_nongkrong,Brown Sugar Latte,1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Butterscotch Caramel Crumble,1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Charcoal Grilled Claypot Chicken Rice,-1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Charcoal Grilled Claypot Seafood Rice,-1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Chicken Burger,1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Coconut Coffee Milk,1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Coffee Pandan,1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Pisang Goreng,1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Snow Ice Chocolate Milk,-1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Tree House Beef Curry Udon,-1,berawan,pagi,5
+dummy-0115,pecinta_kopi+suka_nongkrong,Treehouse Signature,1,berawan,pagi,5
+dummy-0116,pecinta_manis+suka_nongkrong,Ayam Kampung Tree House,-1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Beef Sandwich,-1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Berry Coffee Latte,1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Butterscotch Latte,1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Chicken Salted Egg Rice Bowl,-1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Classic Creme Brulee,1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Driftwood Chocolate Parfait,1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Soda Water,-1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Sweet and Sour Fish Rice Bowl,1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Sweet and Sour Prawn Rice Bowl,-1,panas,pagi,12
+dummy-0116,pecinta_manis+suka_nongkrong,Treehouse Signature,1,panas,pagi,12
+dummy-0117,pecinta_kopi+pecinta_manis,Almond Coffee Latte,1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Berry Coffee Latte,1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Caramel Latte,1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Matcha Lava Cake,-1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Oxtail Soup,-1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Taro Blend,1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Tree House Chicken Curry Udon,-1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,V60,1,cerah,sore,9
+dummy-0117,pecinta_kopi+pecinta_manis,Vanilla Latte,1,cerah,sore,9
+dummy-0118,pecinta_kopi+pecinta_seafood,Almond Coffee Latte,1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Americano,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Apple Cooler,1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Biscoff Latte,1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Coffee Regal Latte,1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Green Apple Juice,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Honeydew Juice,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Pisang Goreng,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Prawn Salted Egg Rice Bowl,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Sweet and Sour Anchovy,1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Tonic Water,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Tree House Beef Curry Udon,-1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,Treehouse Signature,1,panas,siang,20
+dummy-0118,pecinta_kopi+pecinta_seafood,V60,1,panas,siang,20
+dummy-0119,pecinta_pedas+pecinta_kopi,Ayam Kampung Tree House,1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Charcoal Grilled Claypot Chicken Rice,1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Japanese,-1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Lemon Butter Salmon Deck,1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Rosemary Garlic Lamb Rack,-1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Snow Ice Strawberry,-1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Strawberry Tea,-1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Sweet and Sour Chicken Rice Bowl,1,hujan,sore,18
+dummy-0119,pecinta_pedas+pecinta_kopi,Watermelon Juice,-1,hujan,sore,18
+dummy-0120,pecinta_seafood+pecinta_manis,Ayam Kampung Tree House,1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Basque Cheesecake,-1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Charcoal Grilled Claypot Beef Rice,-1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Chicken Salted Egg Rice Bowl,-1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Chicken Skin,-1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Coffee Regal Latte,1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Kungpao Beef Rice Bowl,1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Nasi Goreng Iga,-1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Ubi Goreng Madu,-1,panas,siang,12
+dummy-0120,pecinta_seafood+pecinta_manis,Vanilla Blend,1,panas,siang,12
+dummy-0121,sehat_segar+pecinta_pedas,Beef Creamy Carbonara,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Berry Peach,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Butterscotch Caramel Crumble,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Charcoal Grilled Claypot Seafood Rice,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Coca Cola,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Hawaiian Veggie Pizza,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Honeydew Juice,-1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Mineral Water,1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Peanut,1,cerah,malam,20
+dummy-0121,sehat_segar+pecinta_pedas,Pesto Egg Pizza,-1,cerah,malam,20
+dummy-0122,suka_nongkrong+pecinta_manis,Biscoff Latte,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Chicken Floss Pizza,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Chocolate Blend,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Coffee Pandan,1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Green Apple Juice,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Kungpao Beef Rice Bowl,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Nasi Goreng Sambal with Sosis,1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Pesto Egg Pizza,1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Ramen by Tree House,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Strawberry Blend,-1,panas,malam,13
+dummy-0122,suka_nongkrong+pecinta_manis,Treehouse Signature,1,panas,malam,13
+dummy-0123,pecinta_manis+sehat_segar,Beef Ginger Onion Rice Bowl,1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Broccoli Cream Soup,1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Coffee Regal Latte,1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Driftwood Chocolate Parfait,1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Honeydew Juice,1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Soursop Juice,1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Sprite,-1,cerah,pagi,17
+dummy-0123,pecinta_manis+sehat_segar,Watermelon Juice,1,cerah,pagi,17
+dummy-0124,pecinta_manis+suka_nongkrong,Apple Cooler,1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Caramel Latte,1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Chocolate Blend,1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,French Fries,1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Hawaiian Veggie Pizza,1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Oxtail Soup,-1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Pepperoni Pizza,-1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Seafood Sambal Noodle,-1,hujan,sore,5
+dummy-0124,pecinta_manis+suka_nongkrong,Sweet and Sour Fish Rice Bowl,1,hujan,sore,5
+dummy-0125,suka_nongkrong+sehat_segar,3 House Musketeers Burger,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Beef Burger,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Charcoal Grilled Claypot Beef Rice,1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Charcoal Grilled Claypot Chicken Rice,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Chicken Salted Egg Rice Bowl,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Coffee Pandan,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Green Tea,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Pisang Goreng,1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Soursop Juice,-1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Thai Beef Salad,1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Truffle Bianca Pizza,1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Virgin Mango Lychee,1,hujan,siang,16
+dummy-0125,suka_nongkrong+sehat_segar,Watermelon Juice,-1,hujan,siang,16
+dummy-0126,sehat_segar+pecinta_manis,Avocado Juice,1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Blueberry Twilight,1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Coffee Latte,-1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Crema Gelato,1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Fresh Garden Salad,1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Ramen by Tree House,-1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Singkong Goreng,-1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Strawberry Blend,-1,berawan,pagi,9
+dummy-0126,sehat_segar+pecinta_manis,Yakult Flavour,1,berawan,pagi,9
+dummy-0127,sehat_segar+suka_nongkrong,Berry Crush Butterfly,1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Brown Sugar Latte,-1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Edamame,1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,French Fries,1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Ginger Honey Tea,-1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Mango Juice,1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Peanut,-1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Red Bull,-1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Royal Sirloin Steak,-1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Tahu Cabe Garam,1,berawan,pagi,3
+dummy-0127,sehat_segar+suka_nongkrong,Virgin Mojito,1,berawan,pagi,3
+dummy-0128,suka_nongkrong+pecinta_seafood,Beef Black Pepper Pizza,1,berawan,siang,15
+dummy-0128,suka_nongkrong+pecinta_seafood,Charcoal Grilled Claypot Seafood Rice,1,berawan,siang,15
+dummy-0128,suka_nongkrong+pecinta_seafood,Chicken Wing,-1,berawan,siang,15
+dummy-0128,suka_nongkrong+pecinta_seafood,Lemon Butter Salmon Deck,-1,berawan,siang,15
+dummy-0128,suka_nongkrong+pecinta_seafood,Tree House Beef Curry Udon,1,berawan,siang,15
+dummy-0128,suka_nongkrong+pecinta_seafood,Virgin Mango Lychee,-1,berawan,siang,15
+dummy-0129,suka_nongkrong+sehat_segar,Blueberry Twilight,1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Charcoal Grilled Claypot Beef Rice,-1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Charcoal Grilled Claypot Seafood Rice,1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Green Apple Juice,-1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Pisang Goreng,1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Sotong Salted Egg Rice Bowl,-1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Sunset Strawberry Soda,-1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Thai Beef Salad,1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Tiramisu,-1,cerah,siang,11
+dummy-0129,suka_nongkrong+sehat_segar,Virgin Mojito,1,cerah,siang,11
+dummy-0130,pecinta_manis+sehat_segar,Butterscotch Latte,1,berawan,siang,1
+dummy-0130,pecinta_manis+sehat_segar,Coffee Regal Latte,1,berawan,siang,1
+dummy-0130,pecinta_manis+sehat_segar,Hawaiian Veggie Pizza,1,berawan,siang,1
+dummy-0130,pecinta_manis+sehat_segar,Rosemary Garlic Lamb Rack,1,berawan,siang,1
+dummy-0130,pecinta_manis+sehat_segar,Strawberry Blend,1,berawan,siang,1
+dummy-0130,pecinta_manis+sehat_segar,Tonic Water,-1,berawan,siang,1
+dummy-0131,pecinta_pedas+suka_nongkrong,Cappuccino,1,berawan,siang,2
+dummy-0131,pecinta_pedas+suka_nongkrong,Paru Cabai Garam,1,berawan,siang,2
+dummy-0131,pecinta_pedas+suka_nongkrong,Seafood Sambal Noodle,1,berawan,siang,2
+dummy-0131,pecinta_pedas+suka_nongkrong,Sweet and Sour Fish Rice Bowl,-1,berawan,siang,2
+dummy-0131,pecinta_pedas+suka_nongkrong,Tom Yam Goong,-1,berawan,siang,2
+dummy-0132,pecinta_kopi+suka_nongkrong,3 House Musketeers Burger,-1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Berry Coffee Latte,1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Chicken Burger,1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Chicken Salted Egg Rice Bowl,1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Chicken Sandwich,-1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Crema Gelato,1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Hawaiian Veggie Pizza,-1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Iga Bakar Tree House,-1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Matcha Blend,-1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Treehouse Signature,1,panas,siang,20
+dummy-0132,pecinta_kopi+suka_nongkrong,Virgin Mango Lychee,-1,panas,siang,20
+dummy-0133,suka_nongkrong+pecinta_pedas,Almond Coffee Latte,-1,panas,siang,15
+dummy-0133,suka_nongkrong+pecinta_pedas,Biscoff Latte,-1,panas,siang,15
+dummy-0133,suka_nongkrong+pecinta_pedas,Charcoal Grilled Claypot Seafood Rice,-1,panas,siang,15
+dummy-0133,suka_nongkrong+pecinta_pedas,Ginger Honey Tea,-1,panas,siang,15
+dummy-0133,suka_nongkrong+pecinta_pedas,Honeydew Juice,-1,panas,siang,15
+dummy-0133,suka_nongkrong+pecinta_pedas,Sweet and Sour Chicken Rice Bowl,-1,panas,siang,15
+dummy-0134,pecinta_pedas+sehat_segar,3 House Musketeers Burger,-1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Beef Ginger Onion Rice Bowl,1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Chicken Salted Egg Rice Bowl,-1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Classic Caesar Salad with Crispy Calamari,-1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Iga Bakar Tree House,1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Rosemary Garlic Lamb Rack,1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Sotong Salted Egg Rice Bowl,1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Sunny Side Egg Toast,1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Tahu Cabe Garam,1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Truffle Bianca Pizza,-1,cerah,sore,11
+dummy-0134,pecinta_pedas+sehat_segar,Virgin Mojito,-1,cerah,sore,11
+dummy-0135,pecinta_seafood+pecinta_manis,Chicken Floss Pizza,-1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Chicken Sandwich,-1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Ginger Honey Tea,1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Green Apple Juice,-1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Lychee Tea,-1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Pesto Egg Pizza,1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Snow Ice Passion Fruit Milk,-1,hujan,pagi,15
+dummy-0135,pecinta_seafood+pecinta_manis,Strawberry Lava Cake,-1,hujan,pagi,15
+dummy-0136,suka_nongkrong+pecinta_seafood,Apple Cooler,-1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Berry Peach,-1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Coconut Coffee Milk,-1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Japanese,-1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Pepperoni Pizza,1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Snow Ice Chocolate Milk,-1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Sotong Salted Egg Rice Bowl,1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Strawberry Blend,1,panas,malam,18
+dummy-0136,suka_nongkrong+pecinta_seafood,Sweet and Sour Fish Rice Bowl,-1,panas,malam,18
+dummy-0137,pecinta_manis+pecinta_kopi,Avocado Juice,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Beef Burger,-1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Chicken Salted Egg Rice Bowl,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Classic Creme Brulee,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Ginger Honey Tea,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Kelapa Pandan,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Licious Chicken Steak,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Pisang Goreng,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Prawn Salted Egg Rice Bowl,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Sweet and Sour Chicken Rice Bowl,-1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Taro Blend,1,hujan,sore,1
+dummy-0137,pecinta_manis+pecinta_kopi,Ubi Goreng Madu,-1,hujan,sore,1
+dummy-0138,sehat_segar+pecinta_manis,Apple Cooler,1,panas,malam,6
+dummy-0138,sehat_segar+pecinta_manis,Coffee Regal Latte,-1,panas,malam,6
+dummy-0138,sehat_segar+pecinta_manis,Fresh Garden Salad,1,panas,malam,6
+dummy-0138,sehat_segar+pecinta_manis,Honeydew Juice,1,panas,malam,6
+dummy-0138,sehat_segar+pecinta_manis,Lychee Tea,-1,panas,malam,6
+dummy-0138,sehat_segar+pecinta_manis,Soursop Juice,1,panas,malam,6
+dummy-0138,sehat_segar+pecinta_manis,Ubi Goreng Madu,1,panas,malam,6
+dummy-0139,pecinta_kopi+pecinta_pedas,Basque Cheesecake,-1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Butterscotch Caramel Crumble,1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Cappuccino,1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Coconut Coffee Milk,1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Hawaiian Veggie Pizza,-1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Nasi Goreng Iga,1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Snow Ice Strawberry,-1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Treehouse Signature,-1,berawan,sore,1
+dummy-0139,pecinta_kopi+pecinta_pedas,Watermelon Juice,-1,berawan,sore,1
+dummy-0140,pecinta_pedas+pecinta_seafood,Charcoal Grilled Claypot Seafood Rice,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Chicken Sandwich,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Chicken Skin,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Club Sandwich,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,French Fries,-1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Gyu Curry Rice,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Japanese,-1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Mongolia Chicken Rice Bowl,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Nasi Goreng Ayam Cabai Hijau,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Oxtail Soup,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Pisang Goreng,-1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Sotong Salted Egg Rice Bowl,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Sweet and Sour Prawn Rice Bowl,1,berawan,pagi,7
+dummy-0140,pecinta_pedas+pecinta_seafood,Tahu Cabe Garam,1,berawan,pagi,7
+dummy-0141,pecinta_pedas+pecinta_seafood,Charcoal Grilled Claypot Beef Rice,1,cerah,malam,19
+dummy-0141,pecinta_pedas+pecinta_seafood,Charcoal Grilled Claypot Seafood Rice,1,cerah,malam,19
+dummy-0141,pecinta_pedas+pecinta_seafood,Chicken Salad Hawaiian,1,cerah,malam,19
+dummy-0141,pecinta_pedas+pecinta_seafood,Lemon Butter Salmon Deck,1,cerah,malam,19
+dummy-0141,pecinta_pedas+pecinta_seafood,Nasi Goreng Ayam Cabai Hijau,1,cerah,malam,19
+dummy-0141,pecinta_pedas+pecinta_seafood,Rosemary Garlic Lamb Rack,1,cerah,malam,19
+dummy-0142,pecinta_kopi+suka_nongkrong,Beef Creamy Carbonara,1,berawan,pagi,10
+dummy-0142,pecinta_kopi+suka_nongkrong,Biscoff Latte,1,berawan,pagi,10
+dummy-0142,pecinta_kopi+suka_nongkrong,Chicken Salted Egg Rice Bowl,-1,berawan,pagi,10
+dummy-0142,pecinta_kopi+suka_nongkrong,Chocolate Blend,1,berawan,pagi,10
+dummy-0142,pecinta_kopi+suka_nongkrong,Coffee Regal Latte,1,berawan,pagi,10
+dummy-0142,pecinta_kopi+suka_nongkrong,Ginger Honey Tea,1,berawan,pagi,10
+dummy-0143,sehat_segar+pecinta_seafood,3 House Musketeers Burger,-1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Apple Cooler,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Avocado Juice,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Green Apple Juice,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Kelapa Pandan,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Lemon Butter Salmon Deck,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Lychee Tea,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Orange Juice,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Peanut,-1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Pesto Herb Pasta,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Tahu Cabe Garam,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Watermelon Juice,1,panas,siang,10
+dummy-0143,sehat_segar+pecinta_seafood,Yakult Flavour,-1,panas,siang,10
+dummy-0144,pecinta_kopi+pecinta_manis,Almond Coffee Latte,1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Beef Creamy Carbonara,-1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Classic Creme Brulee,1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Coffee Regal Latte,1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Kelapa Pandan,-1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Licious Chicken Steak,1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Matcha Blend,1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Nasi Goreng Sambal with Sosis,-1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Orange Juice,-1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Red Velvet Blend,1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Strawberry Blend,-1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Sunset Strawberry Soda,-1,cerah,pagi,20
+dummy-0144,pecinta_kopi+pecinta_manis,Tiramisu,1,cerah,pagi,20
+dummy-0145,pecinta_manis+pecinta_seafood,Almond Coffee Latte,1,cerah,sore,3
+dummy-0145,pecinta_manis+pecinta_seafood,Beef Burger,-1,cerah,sore,3
+dummy-0145,pecinta_manis+pecinta_seafood,Chicken Salad Hawaiian,-1,cerah,sore,3
+dummy-0145,pecinta_manis+pecinta_seafood,Coffee Regal Latte,1,cerah,sore,3
+dummy-0145,pecinta_manis+pecinta_seafood,Snow Ice Chocolate Milk,1,cerah,sore,3
+dummy-0145,pecinta_manis+pecinta_seafood,Tiramisu,1,cerah,sore,3
+dummy-0146,sehat_segar+pecinta_pedas,Apple Cooler,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Avocado Juice,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Berry Crush Butterfly,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Berry Peach,-1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Edamame,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Fresh Garden Salad,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Snow Ice Strawberry,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Virgin Mango Lychee,1,berawan,sore,18
+dummy-0146,sehat_segar+pecinta_pedas,Watermelon Juice,1,berawan,sore,18
+dummy-0147,sehat_segar+pecinta_seafood,Basque Cheesecake,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Chicken Sandwich,-1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Coca Cola,-1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Hawaiian Veggie Pizza,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Kelapa Pandan,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Peanut,-1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Soursop Juice,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Sprite,-1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Strawberry Tea,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Sunny Side Egg Toast,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Sweet and Sour Anchovy,1,berawan,sore,2
+dummy-0147,sehat_segar+pecinta_seafood,Tom Yam Goong,-1,berawan,sore,2
+dummy-0148,pecinta_seafood+pecinta_pedas,3 House Musketeers Burger,1,hujan,malam,17
+dummy-0148,pecinta_seafood+pecinta_pedas,Mongolia Chicken Rice Bowl,-1,hujan,malam,17
+dummy-0148,pecinta_seafood+pecinta_pedas,Nasi Goreng Ayam Cabai Hijau,-1,hujan,malam,17
+dummy-0148,pecinta_seafood+pecinta_pedas,Rosemary Garlic Lamb Rack,-1,hujan,malam,17
+dummy-0148,pecinta_seafood+pecinta_pedas,Singkong Goreng,-1,hujan,malam,17
+dummy-0148,pecinta_seafood+pecinta_pedas,Tree House Platter,-1,hujan,malam,17
+dummy-0149,pecinta_kopi+pecinta_manis,Chocolate Blend,1,hujan,sore,16
+dummy-0149,pecinta_kopi+pecinta_manis,Matcha Blend,1,hujan,sore,16
+dummy-0149,pecinta_kopi+pecinta_manis,Rosemary Garlic Lamb Rack,-1,hujan,sore,16
+dummy-0149,pecinta_kopi+pecinta_manis,Virgin Mojito,-1,hujan,sore,16
+dummy-0149,pecinta_kopi+pecinta_manis,Watermelon Juice,1,hujan,sore,16
+dummy-0150,pecinta_kopi+pecinta_manis,Broccoli Cream Soup,-1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Cappuccino,1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Coconut Coffee Milk,1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Coffee Regal Latte,1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Japanese,1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Royal Sirloin Steak,-1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Strawberry Blend,1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Sunny Side Egg Toast,-1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Sunset Strawberry Soda,-1,berawan,malam,7
+dummy-0150,pecinta_kopi+pecinta_manis,Vanilla Blend,1,berawan,malam,7

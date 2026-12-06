@@ -161,8 +161,8 @@ def judul_rekomendasi(kondisi, waktu):
     }[waktu]
 
 
-def rekomendasikan(kondisi, waktu, jumlah=JUMLAH_DEFAULT, jam=0):
-    """Versi yang membaca database. Mengembalikan list (Menu, alasan)."""
+def _kandidat(kondisi, waktu, jam=0):
+    """Hitung skor aturan untuk semua menu yang boleh direkomendasikan. Mengembalikan (peta_menu, kandidat)."""
     from django.db.models import Count, IntegerField, Q, Value
 
     from menu.models import Menu
@@ -202,4 +202,16 @@ def rekomendasikan(kondisi, waktu, jumlah=JUMLAH_DEFAULT, jam=0):
         )
         for m in peta_menu.values()
     ]
+    return peta_menu, kandidat
+
+
+def rekomendasikan(kondisi, waktu, jumlah=JUMLAH_DEFAULT, jam=0):
+    """Versi yang membaca database. Mengembalikan list (Menu, alasan)."""
+    peta_menu, kandidat = _kandidat(kondisi, waktu, jam)
     return [(peta_menu[k.id], k.alasan_utama) for k in pilih(kandidat, jumlah)]
+
+
+def skor_aturan_semua(kondisi, waktu, jam=0):
+    """PLG-07: skor aturan waktu/cuaca setiap menu, dipakai untuk rekomendasi hybrid."""
+    peta_menu, kandidat = _kandidat(kondisi, waktu, jam)
+    return peta_menu, {k.id: k.skor for k in kandidat}, {k.id: k.alasan_utama for k in kandidat}

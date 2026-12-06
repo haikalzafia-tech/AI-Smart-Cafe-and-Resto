@@ -9,6 +9,8 @@ router.register("admin/aturan", views.AturanViewSet, basename="aturan")
 urlpatterns = [
     path("cuaca/", views.cuaca),
     path("rekomendasi/", views.rekomendasi),
+    path("rekomendasi/personal/", views.rekomendasi_personal),
+    path("menu/<int:pk>/mirip/", views.menu_mirip),
     path("chat/", views.chat),
     path("ulasan/", views.kirim_ulasan),
     path("admin/rekomendasi/simulasi/", views.simulasi),

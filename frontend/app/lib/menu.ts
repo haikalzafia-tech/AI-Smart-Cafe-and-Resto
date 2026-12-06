@@ -62,6 +62,27 @@ export async function kirimReaksi(menuId: number, nilai: 1 | -1 | 0, kodeMeja: s
   return d as { id: number; suka: number; tidak_suka: number };
 }
 
+/* ---------- PLG-06 & PLG-07: content-based filtering ---------- */
+
+export type MenuMirip = Menu & { kemiripan: number };
+export type MenuPersonal = Menu & { alasan: string };
+export type HasilPersonal = { cold_start: boolean; minimal?: number; jumlah_riwayat?: number; menu: MenuPersonal[] };
+
+/* Menu yang paling mirip dengan menu `id` (dipakai di detail menu). */
+export async function ambilMenuMirip(id: number, jumlah = 4): Promise<MenuMirip[]> {
+  const r = await fetch(`${API}/api/menu/${id}/mirip/?jumlah=${jumlah}`);
+  if (!r.ok) return [];
+  const d = await r.json();
+  return d.menu ?? [];
+}
+
+/* "Mungkin kamu suka": dari like/dislike browser ini + isi keranjang, digabung dengan cuaca & waktu. */
+export async function ambilRekomendasiPersonal(kodeMeja: string, keranjangIds: number[]): Promise<HasilPersonal | null> {
+  const q = new URLSearchParams({ pemilih: idPemilih(), kode: kodeMeja, keranjang: keranjangIds.join(",") });
+  const r = await fetch(`${API}/api/rekomendasi/personal/?${q}`);
+  return r.ok ? r.json() : null;
+}
+
 /* Gambar pengganti kalau menu belum punya foto */
 const IKON_SUB: Record<string, string> = {
   "Signature Rettecoffee": "☕",
