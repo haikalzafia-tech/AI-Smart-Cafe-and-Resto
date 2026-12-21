@@ -23,7 +23,7 @@ export default function HalamanScan() {
       .then(async (r) => {
         const d = await r.json();
         if (!r.ok) throw new Error(d.detail ?? "QR code tidak valid.");
-        simpanSesi(d.nomor, d.kode);
+        simpanSesi(d.nomor, d.kode, d.berlaku_detik);
         router.replace("/");
       })
       .catch((e: Error) =>

@@ -2,10 +2,13 @@ import { KUNCI_MEJA } from "./api";
 
 export type SesiMeja = { nomor: number; kode: string; sampai: number };
 
-const DURASI_MS = 1 * 60 * 60 * 1000; // sesi berlaku 1 jam setelah scan
+const DURASI_BAWAAN_MS = 1 * 60 * 60 * 1000;
 
-export function simpanSesi(nomor: number, kode: string) {
-  const sesi: SesiMeja = { nomor, kode, sampai: Date.now() + DURASI_MS };
+/** `kode` = token sesi dari server (bukan kode QR). Masa berlakunya mengikuti server. */
+export function simpanSesi(nomor: number, kode: string, berlakuDetik?: number) {
+  // dipotong 1 menit supaya browser menganggap sesi habis sedikit lebih dulu daripada server
+  const durasi = berlakuDetik ? Math.max(berlakuDetik - 60, 60) * 1000 : DURASI_BAWAAN_MS;
+  const sesi: SesiMeja = { nomor, kode, sampai: Date.now() + durasi };
   try {
     localStorage.setItem(KUNCI_MEJA, JSON.stringify(sesi));
   } catch {}

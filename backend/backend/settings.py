@@ -15,6 +15,7 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 import os
+import sys
 from dotenv import load_dotenv
 load_dotenv(BASE_DIR / ".env")
 
@@ -149,9 +150,28 @@ CORS_ALLOWED_ORIGINS = [
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.TokenAuthentication",
+        # Token admin kedaluwarsa setelah ADMIN_TOKEN_JAM (lihat analytics/auth.py)
+        "analytics.auth.TokenKedaluwarsaAuthentication",
     ],
 }
+
+# Cache dipakai untuk rate limit, cache cuaca, dan versi model CBF, jadi harus
+# BERSAMA untuk semua worker. Bawaan Django (memori lokal) terpisah per proses.
+# - REDIS_URL diisi  -> Redis (disarankan untuk server)
+# - kosong           -> file di backend/.cache (cukup untuk 1 server tanpa Redis)
+if os.environ.get("REDIS_URL"):
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": os.environ["REDIS_URL"]}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.filebased.FileBasedCache", "LOCATION": BASE_DIR / ".cache"}}
+if len(sys.argv) > 1 and sys.argv[1] == "test":  # test selalu mulai dengan cache kosong
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
+# Sesi meja setelah scan QR (menit). Setelah habis, pelanggan harus scan ulang.
+SESI_MEJA_MENIT = int(os.environ.get("SESI_MEJA_MENIT", "120"))
+# Masa berlaku token login admin (jam).
+ADMIN_TOKEN_JAM = int(os.environ.get("ADMIN_TOKEN_JAM", "12"))
+# True kalau Django di belakang reverse proxy (nginx dll.), supaya IP asli dibaca dari X-Forwarded-For.
+PAKAI_PROXY = os.environ.get("PAKAI_PROXY", "False") == "True"
 
 FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:3001')
 

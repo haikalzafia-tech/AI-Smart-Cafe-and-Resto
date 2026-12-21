@@ -27,7 +27,7 @@ export default function WajibScan({ children }: { children: ReactNode }) {
   if (!sesi) return <LayarScan />;
   return (
     <KonteksMeja.Provider value={sesi}>
-      <KeranjangProvider key={sesi.kode} kodeMeja={sesi.kode}>
+      <KeranjangProvider key={sesi.nomor} kodeMeja={`meja-${sesi.nomor}`}>
         {children}
         {pathname !== "/keranjang" && <ChatBox sesi={sesi} />}
       </KeranjangProvider>

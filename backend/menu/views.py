@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import SAFE_METHODS, AllowAny, BasePermission
 from rest_framework.response import Response
 
-from meja.models import Meja
+from meja.sesi import batasi, ip_klien, meja_dari_token
 
 from .models import Menu, Reaksi
 from .serializers import MenuSerializer
@@ -44,9 +44,12 @@ class MenuViewSet(viewsets.ModelViewSet):
     def reaksi(self, request, pk=None):
         """PUBLIK: pelanggan memberi like (1), dislike (-1), atau membatalkan (0).
         Wajib membawa kode QR meja yang valid, jadi orang luar tidak bisa ikut menilai."""
-        meja = Meja.objects.filter(kode=str(request.data.get("kode", "")), aktif=True).first()
+        meja = meja_dari_token(request.data.get("kode"))
         if meja is None:
-            return Response({"detail": "Scan QR meja dulu untuk memberi penilaian."}, status=403)
+            return Response({"detail": "Sesi meja berakhir. Scan QR meja dulu untuk memberi penilaian."}, status=403)
+        # Batasi spam like/dislike: per meja dan per IP
+        if not (batasi(f"reaksi:meja:{meja.nomor}", 120, 600) and batasi(f"reaksi:ip:{ip_klien(request)}", 60, 600)):
+            return Response({"detail": "Terlalu banyak penilaian. Coba lagi beberapa menit lagi."}, status=429)
 
         pemilih = str(request.data.get("pemilih", "")).strip()
         if not 8 <= len(pemilih) <= 64:
