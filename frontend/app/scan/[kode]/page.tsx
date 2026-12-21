@@ -32,18 +32,18 @@ export default function HalamanScan() {
   }, [kode, router]);
 
   return (
-    <div className="grid min-h-screen place-items-center bg-[#f6faf7] p-6 text-center">
-      <div className="max-w-sm rounded-2xl border border-[#cfe7db] bg-white p-8 shadow-sm">
+    <div className="grid min-h-screen place-items-center bg-krem p-6 text-center">
+      <div className="kartu max-w-sm p-8 shadow-sm">
         {error ? (
           <>
-            <h1 className="mb-2 text-xl font-bold text-red-600">QR Code Tidak Valid</h1>
-            <p className="text-sm text-[#4f6358]">{error}</p>
-            <p className="mt-2 text-sm text-[#4f6358]">Silakan scan ulang QR di meja atau hubungi pelayan.</p>
+            <h1 className="mb-2 font-judul text-2xl font-bold text-error">QR Code Tidak Valid</h1>
+            <p className="text-sm text-teks-lemah">{error}</p>
+            <p className="mt-2 text-sm text-teks-lemah">Silakan scan ulang QR di meja atau hubungi pelayan.</p>
           </>
         ) : (
           <>
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#cfe7db] border-t-[#2f7d62]" />
-            <p className="text-sm text-[#4f6358]">Memeriksa meja Anda...</p>
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-garis-muda border-t-primary" />
+            <p className="text-sm text-teks-lemah">Memeriksa meja Anda...</p>
           </>
         )}
       </div>

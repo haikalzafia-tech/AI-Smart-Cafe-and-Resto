@@ -112,19 +112,19 @@ export default function KelolaMenu() {
             <option value="habis">Habis</option>
           </select>
         </label>
-        <p className="w-full text-xs text-[#4f6358]">
+        <p className="w-full text-xs text-teks-lemah">
           {menu.length} menu, {jumlahHabis} sedang habis. Status tersedia/habis langsung terlihat di halaman pelanggan dalam satu menit.
         </p>
       </section>
 
-      {error && <p className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
-      {memuat && <p className="text-sm text-[#4f6358]">Memuat menu...</p>}
-      {!memuat && tersaring.length === 0 && <p className="text-sm text-[#4f6358]">Tidak ada menu yang cocok dengan filter ini.</p>}
+      {error && <p className="pesan-error">{error}</p>}
+      {memuat && <p className="text-sm text-teks-lemah">Memuat menu...</p>}
+      {!memuat && tersaring.length === 0 && <p className="text-sm text-teks-lemah">Tidak ada menu yang cocok dengan filter ini.</p>}
 
       {tersaring.length > 0 && (
-        <section className="overflow-x-auto rounded-2xl border border-[#cfe7db] bg-white">
+        <section className="kartu overflow-x-auto">
           <table className="w-full min-w-[820px] text-sm">
-            <thead className="bg-[#f1f7f3] text-left text-xs text-[#4f6358]">
+            <thead className="bg-primary-muda text-left text-xs text-teks-lemah">
               <tr>
                 <th className="px-3 py-2.5 font-medium">Menu</th>
                 <th className="px-3 py-2.5 font-medium">Kategori</th>
@@ -138,10 +138,10 @@ export default function KelolaMenu() {
             </thead>
             <tbody>
               {tersaring.map((m) => (
-                <tr key={m.id} className={`border-t border-[#eef5f0] ${m.tersedia ? "" : "bg-[#fafafa] text-[#7b8a82]"}`}>
+                <tr key={m.id} className={`border-t border-garis-muda ${m.tersedia ? "" : "bg-krem text-teks-lemah"}`}>
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#e6f4ec] text-xl">
+                      <span className="grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-tombol bg-primary-muda text-xl">
                         {m.foto ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={m.foto} alt="" className="h-full w-full object-cover" />
@@ -150,8 +150,8 @@ export default function KelolaMenu() {
                         )}
                       </span>
                       <span>
-                        <span className="block font-medium text-[#1f2a23]">{m.nama}</span>
-                        <span className="text-xs text-[#4f6358]">{m.subkategori}</span>
+                        <span className="block font-medium text-teks">{m.nama}</span>
+                        <span className="text-xs text-teks-lemah">{m.subkategori}</span>
                       </span>
                     </div>
                   </td>
@@ -178,8 +178,8 @@ export default function KelolaMenu() {
                     />
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-right">
-                    <button onClick={() => setForm(m)} className="rounded-lg px-2.5 py-1.5 text-sm text-[#1f6b50] hover:bg-[#e6f4ec]">Ubah</button>
-                    <button onClick={() => setHapus(m)} className="rounded-lg px-2.5 py-1.5 text-sm text-red-600 hover:bg-red-50">Hapus</button>
+                    <button onClick={() => setForm(m)} className="tombol tombol-hantu tombol-kecil">Ubah</button>
+                    <button onClick={() => setHapus(m)} className="tombol tombol-teks-bahaya tombol-kecil">Hapus</button>
                   </td>
                 </tr>
               ))}
@@ -189,7 +189,7 @@ export default function KelolaMenu() {
       )}
 
       {info && (
-        <p role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#1f3a2e] px-4 py-2 text-sm text-white shadow-lg">
+        <p role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-teks px-4 py-2 text-sm text-white shadow-lg">
           {info}
         </p>
       )}
@@ -312,17 +312,17 @@ function FormMenu({
         role="dialog"
         aria-modal="true"
         aria-label={awal ? `Ubah ${awal.nama}` : "Tambah menu"}
-        className="w-full max-w-2xl space-y-4 rounded-2xl bg-white p-5 shadow-xl sm:p-6"
+        className="w-full max-w-2xl space-y-4 rounded-kartu bg-white p-5 shadow-xl sm:p-6"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#1f6b50]">{awal ? `Ubah ${awal.nama}` : "Tambah menu"}</h2>
-          <button type="button" onClick={onBatal} aria-label="Tutup" className="rounded-lg px-2 py-1 text-lg hover:bg-[#e6f4ec]">✕</button>
+          <h2 className="text-lg font-bold text-secondary">{awal ? `Ubah ${awal.nama}` : "Tambah menu"}</h2>
+          <button type="button" onClick={onBatal} aria-label="Tutup" className="tombol tombol-hantu tombol-ikon text-lg">✕</button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
           <div>
             <span className="text-sm">Foto</span>
-            <label className="mt-1 grid aspect-[4/3] cursor-pointer place-items-center overflow-hidden rounded-xl border-2 border-dashed border-[#cfe7db] bg-[#f6faf7] text-center text-xs text-[#4f6358] hover:border-[#2f7d62]">
+            <label className="mt-1 grid aspect-[4/3] cursor-pointer place-items-center overflow-hidden rounded-kartu border-2 border-dashed border-garis-muda bg-krem text-center text-xs text-teks-lemah hover:border-primary">
               {pratinjau ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={pratinjau} alt="Pratinjau foto" className="h-full w-full object-cover" />
@@ -331,23 +331,23 @@ function FormMenu({
               )}
               <input type="file" accept="image/*" onChange={(e) => setFoto(e.target.files?.[0] ?? null)} className="sr-only" />
             </label>
-            {pratinjau && <p className="mt-1 text-xs text-[#4f6358]">Klik foto untuk mengganti.</p>}
+            {pratinjau && <p className="mt-1 text-xs text-teks-lemah">Klik foto untuk mengganti.</p>}
           </div>
 
           <div className="space-y-3">
             <label className="block text-sm">
-              Nama menu <span className="text-red-600">*</span>
+              Nama menu <span className="text-error">*</span>
               <input value={nama} onChange={(e) => setNama(e.target.value)} className={`${kelasInput} mt-1`} required />
             </label>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-sm">
-                Kategori <span className="text-red-600">*</span>
+                Kategori <span className="text-error">*</span>
                 <select value={kategori} onChange={(e) => setKategori(e.target.value)} className={`${kelasInput} mt-1`}>
                   {KATEGORI.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
                 </select>
               </label>
               <label className="block text-sm">
-                Kelompok <span className="text-red-600">*</span>
+                Kelompok <span className="text-error">*</span>
                 <input
                   value={subkategori}
                   onChange={(e) => setSubkategori(e.target.value)}
@@ -369,15 +369,15 @@ function FormMenu({
           <textarea value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} rows={2} className={`${kelasInput} mt-1 resize-none`} />
         </label>
 
-        <fieldset className="rounded-xl border border-[#e1ece5] p-3">
-          <legend className="px-1 text-sm">Harga <span className="text-red-600">*</span></legend>
+        <fieldset className="kartu p-3">
+          <legend className="px-1 text-sm">Harga <span className="text-error">*</span></legend>
           {varian.length === 0 ? (
             <label className="block text-sm">
               <span className="sr-only">Harga (Rupiah)</span>
               <input type="number" min={1} step={500} value={harga} onChange={(e) => setHarga(e.target.value)} placeholder="Contoh: 45000" className={kelasInput} />
             </label>
           ) : (
-            <p className="mb-2 text-xs text-[#4f6358]">Menu ini punya ukuran/varian. Harga yang ditampilkan otomatis memakai varian termurah.</p>
+            <p className="mb-2 text-xs text-teks-lemah">Menu ini punya ukuran/varian. Harga yang ditampilkan otomatis memakai varian termurah.</p>
           )}
           {varian.map((v, i) => (
             <div key={i} className="mt-2 flex gap-2">
@@ -398,10 +398,10 @@ function FormMenu({
                 aria-label={`Harga varian ${i + 1}`}
                 className={`${kelasInput} max-w-[140px]`}
               />
-              <button type="button" onClick={() => setVarian((l) => l.filter((_, j) => j !== i))} aria-label={`Hapus varian ${i + 1}`} className="rounded-lg px-2 text-red-600 hover:bg-red-50">✕</button>
+              <button type="button" onClick={() => setVarian((l) => l.filter((_, j) => j !== i))} aria-label={`Hapus varian ${i + 1}`} className="tombol tombol-teks-bahaya tombol-ikon">✕</button>
             </div>
           ))}
-          <button type="button" onClick={() => setVarian((l) => [...l, { nama: "", harga: "" }])} className="mt-2 text-sm text-[#1f6b50] hover:underline">
+          <button type="button" onClick={() => setVarian((l) => [...l, { nama: "", harga: "" }])} className="mt-2 text-sm text-secondary hover:underline">
             Tambah varian / ukuran
           </button>
         </fieldset>
@@ -420,14 +420,14 @@ function FormMenu({
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <label className="flex items-center gap-2"><input type="checkbox" checked={tersedia} onChange={(e) => setTersedia(e.target.checked)} className="accent-[#2f7d62]" /> Tersedia</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={bestSeller} onChange={(e) => setBestSeller(e.target.checked)} className="accent-[#2f7d62]" /> Best seller</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={beralkohol} onChange={(e) => setBeralkohol(e.target.checked)} className="accent-[#2f7d62]" /> Mengandung alkohol</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={tersedia} onChange={(e) => setTersedia(e.target.checked)} className="accent-primary" /> Tersedia</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={bestSeller} onChange={(e) => setBestSeller(e.target.checked)} className="accent-primary" /> Best seller</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={beralkohol} onChange={(e) => setBeralkohol(e.target.checked)} className="accent-primary" /> Mengandung alkohol</label>
         </div>
 
-        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+        {error && <p className="pesan-error">{error}</p>}
 
-        <div className="flex justify-end gap-2 border-t border-[#eef5f0] pt-4">
+        <div className="flex justify-end gap-2 border-t border-garis-muda pt-4">
           <button type="button" onClick={onBatal} className={kelasTombolGaris}>Batal</button>
           <button disabled={menyimpan} className={kelasTombol}>{menyimpan ? "Menyimpan..." : awal ? "Simpan perubahan" : "Tambah menu"}</button>
         </div>

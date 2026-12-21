@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { API } from "../lib/api";
 import { useMeja } from "../components/WajibScan";
-import { judul, teks } from "../lib/fonts";
+import HeaderPelanggan from "../components/HeaderPelanggan";
 
 const ARTI = ["", "Kurang sekali", "Kurang", "Biasa saja", "Bagus", "Luar biasa"];
 
@@ -40,28 +40,20 @@ export default function HalamanUlasan() {
   };
 
   return (
-    <div className={`${teks.className} min-h-screen bg-[#E2D4B2] text-[#3B2618]`}>
-      <header className="bg-[#3B2618] text-[#F3EBD8]">
-        <div className="mx-auto flex max-w-[560px] items-center justify-between px-4 py-3">
-          <Link href="/" className="rounded-full px-3 py-1.5 text-sm text-[#E2D4B2] hover:bg-white/10">
-            Beranda
-          </Link>
-          <h1 className={`${judul.className} text-xl font-extrabold`}>Ulasan</h1>
-          <span className="rounded-full border border-[#E2D4B2]/40 px-3 py-1.5 text-sm">Meja {sesi?.nomor}</span>
-        </div>
-      </header>
+    <div className="min-h-screen bg-krem text-teks">
+      <HeaderPelanggan judul="Ulasan" kembali={{ href: "/", label: "Beranda" }} />
 
       <main className="mx-auto max-w-[560px] px-4 py-8">
-        <div className="rounded-[28px] border border-[#CDBB94] bg-[#FBF6EA] p-6 shadow-[0_6px_0_#C2AC7F] sm:p-8">
+        <div className="kartu p-6 sm:p-8">
           {status === "terkirim" ? (
             <div className="text-center">
-              <p className={`${judul.className} text-3xl font-extrabold text-[#2F7D62]`}>Terima kasih!</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B4A33]">
+              <h2 className="judul-halaman">Terima kasih!</h2>
+              <p className="mt-2 text-sm leading-relaxed text-teks-lemah">
                 Ulasanmu sudah kami terima dan akan kami pakai untuk membuat Treehouse lebih baik lagi.
               </p>
               <Link
                 href="/menu"
-                className="mt-6 inline-block rounded-full bg-[#2F7D62] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_0_#1E5642] active:translate-y-1 active:shadow-none"
+                className="tombol tombol-utama mt-6"
               >
                 Kembali ke menu
               </Link>
@@ -69,8 +61,8 @@ export default function HalamanUlasan() {
           ) : (
             <form onSubmit={kirim} className="space-y-6">
               <div>
-                <h2 className={`${judul.className} text-2xl font-extrabold leading-tight`}>Bagaimana pengalamanmu hari ini?</h2>
-                <p className="mt-1 text-sm text-[#6B4A33]">Tanpa perlu daftar akun. Cukup pilih bintang dan tulis kesanmu.</p>
+                <h2 className="judul-bagian">Bagaimana pengalamanmu hari ini?</h2>
+                <p className="mt-1 text-sm text-teks-lemah">Tanpa perlu daftar akun. Cukup pilih bintang dan tulis kesanmu.</p>
               </div>
 
               <fieldset>
@@ -81,8 +73,8 @@ export default function HalamanUlasan() {
                       <input type="radio" name="rating" value={b} checked={rating === b} onChange={() => setRating(b)} className="peer sr-only" />
                       <span
                         aria-hidden="true"
-                        className={`grid h-14 w-14 place-items-center rounded-2xl text-3xl transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2F7D62] ${
-                          b <= rating ? "bg-[#F6DEC6] text-[#D98A3D] shadow-[0_3px_0_#E2B88C]" : "bg-[#EFE5CD] text-[#CDBB94]"
+                        className={`grid h-14 w-14 place-items-center rounded-tombol border text-3xl transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-highlight ${
+                          b <= rating ? "border-highlight bg-highlight-muda text-highlight" : "border-garis-muda bg-white text-garis"
                         }`}
                       >
                         ★
@@ -91,26 +83,26 @@ export default function HalamanUlasan() {
                     </label>
                   ))}
                 </div>
-                <p className="mt-2 h-5 text-sm font-medium text-[#7A5236]">{ARTI[rating]}</p>
+                <p className="mt-2 h-5 text-sm font-medium text-teks-lemah" aria-live="polite">{ARTI[rating]}</p>
               </fieldset>
 
-              <label className="block text-sm font-semibold">
+              <label className="label">
                 Ceritakan sedikit (opsional)
                 <textarea
                   value={komentar}
                   onChange={(e) => setKomentar(e.target.value.slice(0, 1000))}
                   rows={4}
                   placeholder="Contoh: pemandangannya bagus, tom yam-nya enak, tapi pesanan agak lama."
-                  className="mt-1.5 w-full resize-none rounded-xl border border-[#E2D4B2] bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-[#2F7D62]"
+                  className="input mt-1.5 resize-none"
                 />
               </label>
 
-              {error && <p className="rounded-xl bg-[#F6DEC6] px-4 py-2.5 text-sm text-[#8A4B17]">{error}</p>}
+              {error && <p className="pesan-error" role="alert">{error}</p>}
 
               <button
                 type="submit"
                 disabled={status === "mengirim"}
-                className="h-12 w-full rounded-full bg-[#2F7D62] text-sm font-semibold text-white shadow-[0_4px_0_#1E5642] transition active:translate-y-1 active:shadow-none disabled:bg-[#B9A783] disabled:shadow-none"
+                className="tombol tombol-utama tombol-besar w-full" aria-busy={status === "mengirim"}
               >
                 {status === "mengirim" ? "Mengirim..." : "Kirim ulasan"}
               </button>

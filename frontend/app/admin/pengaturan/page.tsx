@@ -12,10 +12,10 @@ type KonfAI = Status & { penyedia: string; model: string; model_dipakai: string 
 
 function LencanaStatus({ s }: { s: Status }) {
   const gaya =
-    s.status_terakhir === "berhasil" ? "bg-[#e6f4ec] text-[#1f6b50]" : s.status_terakhir === "gagal" ? "bg-red-50 text-red-700" : "bg-[#eef1f3] text-[#4f5b63]";
+    s.status_terakhir === "berhasil" ? "bg-primary-muda text-secondary" : s.status_terakhir === "gagal" ? "bg-error-muda text-error" : "bg-krem text-teks-lemah";
   const teks = s.status_terakhir === "berhasil" ? "Terhubung" : s.status_terakhir === "gagal" ? "Gagal" : "Belum dites";
   return (
-    <div className={`rounded-xl px-3 py-2.5 text-sm ${gaya}`} role="status">
+    <div className={`rounded-kartu px-3 py-2.5 text-sm ${gaya}`} role="status">
       <p className="font-semibold">{teks}</p>
       {s.pesan_terakhir && <p className="mt-0.5 break-words">{s.pesan_terakhir}</p>}
       {s.dicek_pada && <p className="mt-0.5 text-xs opacity-80">Dicek {formatTanggal(s.dicek_pada)}</p>}
@@ -40,8 +40,8 @@ function KolomKunci({ terisi, nilai, onUbah, hapus, onHapus, label }: {
         />
       </label>
       {terisi && (
-        <label className="mt-1.5 flex items-center gap-2 text-xs text-[#4f6358]">
-          <input type="checkbox" checked={hapus} onChange={(e) => onHapus(e.target.checked)} className="accent-[#2f7d62]" /> Hapus API key yang tersimpan
+        <label className="mt-1.5 flex items-center gap-2 text-xs text-teks-lemah">
+          <input type="checkbox" checked={hapus} onChange={(e) => onHapus(e.target.checked)} className="accent-primary" /> Hapus API key yang tersimpan
         </label>
       )}
     </div>
@@ -64,8 +64,8 @@ export default function Pengaturan() {
 
   return (
     <AdminShell judul="Pengaturan">
-      {error && <p className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
-      {!cuaca && !error && <p className="text-sm text-[#4f6358]">Memuat pengaturan...</p>}
+      {error && <p className="pesan-error">{error}</p>}
+      {!cuaca && !error && <p className="text-sm text-teks-lemah">Memuat pengaturan...</p>}
       <div className="grid gap-6 lg:grid-cols-2">
         {cuaca && <FormCuaca awal={cuaca} />}
         {ai && <FormAI awal={ai} />}
@@ -128,7 +128,7 @@ function FormCuaca({ awal }: { awal: KonfCuaca }) {
     <form onSubmit={simpan} className={`${kelasKartu} space-y-4`}>
       <div>
         <h2 className="font-semibold">API cuaca</h2>
-        <p className="text-xs text-[#4f6358]">Dipakai untuk rekomendasi menu dan cuaca di beranda. Kalau gagal, rekomendasi tetap jalan berdasarkan jam.</p>
+        <p className="text-xs text-teks-lemah">Dipakai untuk rekomendasi menu dan cuaca di beranda. Kalau gagal, rekomendasi tetap jalan berdasarkan jam.</p>
       </div>
       <LencanaStatus s={k} />
       <label className="block text-sm">
@@ -171,11 +171,11 @@ function FormCuaca({ awal }: { awal: KonfCuaca }) {
           <input type="number" min={1} max={180} value={k.cache_menit} onChange={(e) => set("cache_menit", e.target.value as unknown as number)} className={`${kelasInput} mt-1 w-28`} />
         </label>
         <label className="flex items-center gap-2 pb-2 text-sm">
-          <input type="checkbox" checked={k.aktif} onChange={(e) => set("aktif", e.target.checked)} className="accent-[#2f7d62]" /> Integrasi cuaca aktif
+          <input type="checkbox" checked={k.aktif} onChange={(e) => set("aktif", e.target.checked)} className="accent-primary" /> Integrasi cuaca aktif
         </label>
       </div>
-      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      {pesan && <p className="text-sm text-[#1f6b50]">{pesan}</p>}
+      {error && <p className="pesan-error">{error}</p>}
+      {pesan && <p className="text-sm text-secondary">{pesan}</p>}
       <div className="flex justify-end gap-2">
         <button type="button" onClick={tes} disabled={!!sibuk} className={kelasTombolGaris}>{sibuk === "tes" ? "Mengetes..." : "Simpan & tes koneksi"}</button>
         <button disabled={!!sibuk} className={kelasTombol}>{sibuk === "simpan" ? "Menyimpan..." : "Simpan"}</button>
@@ -235,7 +235,7 @@ function FormAI({ awal }: { awal: KonfAI }) {
     <form onSubmit={simpan} className={`${kelasKartu} space-y-4`}>
       <div>
         <h2 className="font-semibold">Chatbox AI</h2>
-        <p className="text-xs text-[#4f6358]">
+        <p className="text-xs text-teks-lemah">
           Tanpa API key, chatbox tetap bisa dipakai dengan pencocokan kata kunci. Dengan AI, tamu bisa bertanya lebih bebas.
           Kalau layanan AI gagal, chat otomatis kembali ke mode kata kunci.
         </p>
@@ -262,11 +262,11 @@ function FormAI({ awal }: { awal: KonfAI }) {
             />
           </label>
           <KolomKunci label="API key" terisi={k.api_key_terisi} nilai={kunci} onUbah={setKunci} hapus={hapusKunci} onHapus={setHapusKunci} />
-          <p className="text-xs text-[#4f6358]">API key hanya disimpan di server dan tidak pernah dikirim ke browser pelanggan.</p>
+          <p className="text-xs text-teks-lemah">API key hanya disimpan di server dan tidak pernah dikirim ke browser pelanggan.</p>
         </>
       )}
-      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      {pesan && <p className="text-sm text-[#1f6b50]">{pesan}</p>}
+      {error && <p className="pesan-error">{error}</p>}
+      {pesan && <p className="text-sm text-secondary">{pesan}</p>}
       <div className="flex justify-end gap-2">
         {!tanpaAI && (
           <button type="button" onClick={tes} disabled={!!sibuk} className={kelasTombolGaris}>{sibuk === "tes" ? "Mengetes..." : "Simpan & tes koneksi"}</button>

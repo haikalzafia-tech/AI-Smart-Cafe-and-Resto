@@ -64,13 +64,13 @@ export default function KelolaMeja() {
       .catch((e: Error) => setPesan(e.message));
   };
 
-  const tombol = "rounded-lg bg-[#2f7d62] px-3 py-1.5 text-sm text-white hover:bg-[#256650]";
-  const input = "mt-1 w-24 rounded-lg border border-[#d6e6dc] px-3 py-1.5";
+  const tombol = "tombol tombol-utama";
+  const input = "input mt-1 w-24";
 
   return (
     <AdminShell judul="Meja & QR" aksi={<button onClick={() => window.print()} className={tombol}>Cetak QR</button>}>
       <>
-        <section className="grid gap-4 rounded-2xl border border-[#cfe7db] bg-white p-4 sm:grid-cols-2 print:hidden">
+        <section className="kartu grid gap-4 p-4 sm:grid-cols-2 print:hidden">
           <form onSubmit={(e) => { e.preventDefault(); buat({ sampai: Number(sampai) }); }} className="flex items-end gap-2">
             <label className="flex flex-col text-sm">
               Buat meja 1 sampai
@@ -85,37 +85,37 @@ export default function KelolaMeja() {
             </label>
             <button className={tombol}>Tambah</button>
           </form>
-          <p className="text-xs text-[#4f6358] sm:col-span-2">
+          <p className="text-xs text-teks-lemah sm:col-span-2">
             Meja yang sudah ada tidak dibuat ulang, jadi QR yang sudah ditempel tetap berlaku.
           </p>
         </section>
 
-        {pesan && <p className="text-red-600 print:hidden">{pesan}</p>}
+        {pesan && <p className="text-error print:hidden">{pesan}</p>}
         {memuat && <p>Memuat...</p>}
-        {!memuat && daftar.length === 0 && <p className="text-sm text-[#4f6358]">Belum ada meja.</p>}
+        {!memuat && daftar.length === 0 && <p className="text-sm text-teks-lemah">Belum ada meja.</p>}
 
         <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 print:grid-cols-3">
           {daftar.map((m) => (
             <div
               key={m.id}
-              className={`break-inside-avoid rounded-2xl border bg-white p-4 text-center ${
-                m.aktif ? "border-[#cfe7db]" : "border-red-200 opacity-60 print:hidden"
+              className={`break-inside-avoid rounded-kartu border bg-white p-4 text-center ${
+                m.aktif ? "border-garis-muda" : "border-error/40 opacity-60 print:hidden"
               }`}
             >
-              <p className="text-xs font-medium uppercase tracking-wide text-[#2f7d62]">Treehouse Cafe and Resto</p>
-              <p className="text-2xl font-bold text-[#1f6b50]">Meja {m.nomor}</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-primary">Treehouse Cafe and Resto</p>
+              <p className="text-2xl font-bold text-secondary">Meja {m.nomor}</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={m.qr} alt={`QR Meja ${m.nomor}`} className="mx-auto my-2 w-full max-w-[180px]" />
-              <p className="text-xs text-[#4f6358]">Scan untuk melihat menu</p>
+              <p className="text-xs text-teks-lemah">Scan untuk melihat menu</p>
               <div className="mt-3 space-y-2 print:hidden">
-                <a href={m.link} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-blue-600 underline">
+                <a href={m.link} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-primary-hover underline">
                   {m.link}
                 </a>
                 <div className="flex justify-center gap-2">
-                  <button onClick={() => ubahAktif(m)} className="rounded-lg border border-[#d6e6dc] px-2 py-1 text-xs hover:bg-[#e6f4ec]">
+                  <button onClick={() => ubahAktif(m)} className="tombol tombol-garis tombol-kecil">
                     {m.aktif ? "Nonaktifkan" : "Aktifkan"}
                   </button>
-                  <button onClick={() => hapus(m)} className="rounded-lg border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50">
+                  <button onClick={() => hapus(m)} className="tombol tombol-teks-bahaya tombol-kecil">
                     Hapus
                   </button>
                 </div>
