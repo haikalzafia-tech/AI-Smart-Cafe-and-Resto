@@ -33,13 +33,13 @@ export default function LoginAdmin() {
   }
 
   return (
-    <div className="grid min-h-screen place-items-center bg-[#f6faf7] p-4">
-      <form onSubmit={masuk} className="w-full max-w-sm space-y-4 rounded-2xl border border-[#cfe7db] bg-white p-6 shadow">
-        <h1 className="text-xl font-bold text-[#1f6b50]">Login Admin Treehouse</h1>
-        <input className="w-full rounded-lg border border-[#d6e6dc] px-3 py-2" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} required />
-        <input className="w-full rounded-lg border border-[#d6e6dc] px-3 py-2" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button disabled={loading} className="w-full rounded-lg bg-[#2f7d62] py-2 font-semibold text-white hover:bg-[#256650] disabled:opacity-60">
+    <div className="grid min-h-screen place-items-center bg-krem p-4">
+      <form onSubmit={masuk} className="kartu w-full max-w-sm space-y-4 p-6 shadow-sm">
+        <h1 className="judul-halaman">Login Admin Treehouse</h1>
+        <input className="input" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} required />
+        <input className="input" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        {error && <p className="pesan-error" role="alert">{error}</p>}
+        <button disabled={loading} className="tombol tombol-utama w-full" aria-busy={loading}>
           {loading ? "Memproses..." : "Masuk"}
         </button>
       </form>

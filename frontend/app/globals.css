@@ -1,41 +1,55 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #f6faf7;
-  --foreground: #1f2a23;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-script: var(--font-caveat), cursive;
-}
-
-/* ---------- Animasi ---------- */
+/* =====================================================================
+   DESIGN TOKENS TREEHOUSE (Panduan IMK P4–5 dan P7)
+   Semua warna, font, dan radius di web HARUS memakai token ini.
+   Jangan menulis kode hex langsung di komponen.
+   Contoh pemakaian di Tailwind: bg-primary, text-teks-lemah,
+   border-garis-muda, rounded-tombol, rounded-kartu, font-judul.
+   ===================================================================== */
 @theme {
-  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 0.9s ease-out both;
-  --animate-slide-right: slide-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Warna utama (kontras diukur terhadap putih / latar krem) */
+  --color-primary: #3f7a4c; /* tombol utama, menu aktif, toggle — putih di atasnya 5.12:1 */
+  --color-primary-hover: #2f5e3a; /* tombol saat disorot — 7.55:1 */
+  --color-secondary: #1e4928; /* header, sidebar, judul — 10.3:1 */
+  --color-krem: #fffaf3; /* latar halaman dan input (token "accent") */
+  --color-highlight: #e0a800; /* badge best seller, bintang, focus ring */
+  --color-teks: #142e1c; /* judul dan isi — 14.61:1 */
+  --color-teks-lemah: #4b5a4e; /* subjudul, caption — 7.31:1 */
+  --color-garis: #7a8c7e; /* border input — 3.57:1 */
+  --color-error: #c62828; /* pesan error — 5.62:1 */
+
+  /* Turunan token (latar lembut, tidak dipakai untuk teks) */
+  --color-primary-muda: #e8f1ea; /* latar hover/terpilih */
+  --color-garis-muda: #dde6df; /* border kartu dan pemisah */
+  --color-highlight-muda: #fff3cf; /* latar badge best seller */
+  --color-error-muda: #fdecea; /* latar pesan error */
+
+  /* Tipografi */
+  --font-sans: "Poppins", system-ui, sans-serif; /* teks isi 14–16 px */
+  --font-judul: "Playfair Display", Georgia, serif; /* judul halaman */
+
+  /* Radius (P7): 8 px tombol & input, 12 px kartu & modal */
+  --radius-tombol: 8px;
+  --radius-kartu: 12px;
+
+  /* Animasi (P7: 150–300 ms untuk interaksi) */
+  --animate-fade-up: fade-up 0.3s ease-out both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pop: pop 0.25s ease-out both;
   --animate-kenburns: kenburns 20s ease-in-out infinite alternate;
-  --animate-sway: sway 6s ease-in-out infinite;
-  --animate-rotate-slow: rotate-slow 24s linear infinite;
-  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  --animate-bob: bob 3s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
-
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -44,69 +58,350 @@
       opacity: 1;
     }
   }
-
-  @keyframes slide-right {
-    from {
-      opacity: 0;
-      transform: translateX(-32px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes kenburns {
-    from {
-      transform: scale(1.02);
-    }
-    to {
-      transform: scale(1.12);
-    }
-  }
-
-  @keyframes sway {
-    0%,
-    100% {
-      transform: rotate(-4deg);
-    }
-    50% {
-      transform: rotate(5deg);
-    }
-  }
-
-  @keyframes rotate-slow {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   @keyframes pop {
     from {
       opacity: 0;
-      transform: scale(0.3);
+      transform: scale(0.6);
     }
     to {
       opacity: 1;
       transform: scale(1);
     }
   }
-
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0);
+  @keyframes kenburns {
+    from {
+      transform: scale(1.02);
     }
-    50% {
-      transform: translateY(-4px);
+    to {
+      transform: scale(1.08);
     }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+/* =====================================================================
+   DASAR
+   ===================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-krem);
+    color: var(--color-teks);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-secondary);
+  }
+  /* Focus ring kuning yang sama di seluruh web (P7 aksesibilitas).
+     Kuning saja hanya 2:1 terhadap latar putih, jadi diberi garis gelap di dalamnya
+     supaya kontras penanda fokus tetap di atas 3:1 (WCAG 2.4.11 / 1.4.11). */
+  :focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-teks);
+  }
+  ::placeholder {
+    color: var(--color-teks-lemah);
+    opacity: 1; /* 7.31:1 di atas putih */
+  }
+}
+
+/* =====================================================================
+   KOMPONEN BERSAMA (P10: buat sekali, pakai ulang)
+   Setiap komponen punya state lengkap sesuai P7.
+   ===================================================================== */
+@layer components {
+  /* ---------- Tombol: default, hover, pressed, disabled, loading ---------- */
+  .tombol {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-tombol);
+    border: 1px solid transparent;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition:
+      background-color 200ms ease-in-out,
+      border-color 200ms ease-in-out,
+      color 200ms ease-in-out;
+    cursor: pointer;
+  }
+  .tombol:disabled,
+  .tombol[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .tombol[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  /* Utama: satu warna brand untuk semua aksi utama.
+     Gaya 3D: "alas" gelap di bawah tombol, tombol turun 3 px saat ditekan. */
+  .tombol-utama {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--color-secondary);
+  }
+  .tombol-utama:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+  .tombol-utama:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+  .tombol-utama:disabled {
+    box-shadow: none;
+  }
+
+  /* Kedua: aksi pendamping (Batal, Ubah, Keluar) */
+  .tombol-garis {
+    border-color: var(--color-garis-muda);
+    background: #fff;
+    color: var(--color-teks);
+  }
+  .tombol-garis:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-muda);
+  }
+  .tombol-garis:active:not(:disabled) {
+    background: var(--color-garis-muda);
+  }
+
+  /* Hantu: aksi ringan di dalam kartu atau tabel */
+  .tombol-hantu {
+    background: transparent;
+    color: var(--color-primary-hover);
+  }
+  .tombol-hantu:hover:not(:disabled) {
+    background: var(--color-primary-muda);
+  }
+
+  /* Bahaya: hapus data */
+  .tombol-bahaya {
+    background: var(--color-error);
+    color: #fff;
+  }
+  .tombol-bahaya:hover:not(:disabled) {
+    background: #a31f1f;
+  }
+  .tombol-teks-bahaya {
+    background: transparent;
+    color: var(--color-error);
+  }
+  .tombol-teks-bahaya:hover:not(:disabled) {
+    background: var(--color-error-muda);
+  }
+
+  /* Ukuran */
+  .tombol-kecil {
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
+  }
+  .tombol-besar {
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+  }
+  .tombol-ikon {
+    min-width: 44px;
+    padding: 0;
+  }
+
+  /* ---------- Input: default, focus, error, disabled ---------- */
+  .input {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--radius-tombol);
+    border: 1px solid var(--color-garis);
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-teks);
+    transition: border-color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary); /* total 2 px hijau */
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 1px var(--color-error);
+  }
+  .input:disabled {
+    cursor: not-allowed;
+    background: var(--color-krem);
+    opacity: 0.7;
+  }
+  .label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-teks);
+  }
+
+  /* ---------- Kartu: default, hover (bila bisa diklik), selected ---------- */
+  .kartu {
+    border-radius: var(--radius-kartu);
+    border: 1px solid var(--color-garis-muda);
+    background: #fff;
+  }
+  .kartu-klik {
+    transition: border-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  }
+  .kartu-klik:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 16px -8px rgb(20 46 28 / 0.25);
+  }
+  .kartu[aria-selected="true"],
+  .kartu[data-terpilih="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary-muda);
+  }
+
+  /* ---------- Kartu 3D (kartu yang bisa diklik di halaman pelanggan) ----------
+     Logika gerak ada di components/Kartu3D.tsx (useKartu3D). */
+  .kartu-3d-wadah {
+    perspective: 900px;
+  }
+  .kartu-3d {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    box-shadow:
+      0 5px 0 var(--color-garis-muda),
+      0 18px 28px -16px rgb(20 46 28 / 0.45);
+    transition:
+      transform 200ms ease-out,
+      border-color 200ms ease-in-out;
+  }
+  .kartu-3d:hover {
+    border-color: var(--color-primary);
+  }
+  .lapisan-depan {
+    transform: translateZ(36px); /* foto/ikon paling depan */
+  }
+  .lapisan-tengah {
+    transform: translateZ(18px); /* teks dan tombol */
+  }
+  .kilau {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: var(--kilau, 0);
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.35), transparent 55%);
+    transition: opacity 200ms ease-out;
+  }
+
+  /* Komponen yang punya bayangan sendiri tetap memakai cincin fokus gelap + kuning */
+  .tombol-utama:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--color-teks),
+      0 3px 0 var(--color-secondary);
+  }
+  .kartu-3d:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--color-teks),
+      0 5px 0 var(--color-garis-muda);
+  }
+
+  /* ---------- Chip filter (bulat penuh, beda dari tombol aksi) ---------- */
+  .chip {
+    display: inline-flex;
+    min-height: 44px; /* area sentuh minimal 44 px (P1, P7) */
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-garis-muda);
+    background: #fff;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-teks);
+    transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out;
+    cursor: pointer;
+  }
+  .chip:hover:not(:disabled) {
+    border-color: var(--color-primary);
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* ---------- Badge (label status, selalu dengan teks) ---------- */
+  .badge {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    background: var(--color-primary-muda);
+    color: var(--color-secondary);
+  }
+  .badge-sorot {
+    background: var(--color-highlight-muda);
+    color: var(--color-teks);
+  }
+  .badge-netral {
+    background: var(--color-krem);
+    color: var(--color-teks-lemah);
+    border: 1px solid var(--color-garis-muda);
+  }
+  .badge-error {
+    background: var(--color-error-muda);
+    color: var(--color-error);
+  }
+
+  /* ---------- Pesan ---------- */
+  .pesan-error {
+    border-radius: var(--radius-tombol);
+    background: var(--color-error-muda);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-error);
+  }
+  .pesan-info {
+    border-radius: var(--radius-tombol);
+    background: var(--color-primary-muda);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+  }
+
+  /* ---------- Judul halaman ---------- */
+  .judul-halaman {
+    font-family: var(--font-judul);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-secondary);
+  }
+  .judul-bagian {
+    font-family: var(--font-judul);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-secondary);
+  }
 }
 
 /* Hormati pengguna yang mematikan animasi di perangkatnya */
@@ -117,11 +412,4 @@ body {
     animation: none !important;
     transition: none !important;
   }
-}
-/* Font halaman menu, keranjang, ulasan (mengikuti buku menu Treehouse) */
-.font-judul {
-  font-family: "Fraunces", Georgia, serif;
-}
-.font-teks {
-  font-family: "Poppins", system-ui, sans-serif;
 }

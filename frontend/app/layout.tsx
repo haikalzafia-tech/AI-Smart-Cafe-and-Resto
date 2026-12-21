@@ -1,22 +1,6 @@
 import type { Metadata } from "next";
 import WajibScan from "./components/WajibScan";
-import { Geist, Geist_Mono, Caveat } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Treehouse Cafe and Resto",
@@ -28,9 +12,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col"><WajibScan>{children}</WajibScan></body>
+      <body className="flex min-h-full flex-col bg-krem font-sans text-teks"><WajibScan>{children}</WajibScan></body>
     </html>
   );
 }

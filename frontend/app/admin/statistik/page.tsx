@@ -23,9 +23,9 @@ function Grafik({ data, warna, satuan }: { data: { label: string; nilai: number 
       <div className="flex h-44 min-w-max items-end gap-1.5" role="img" aria-label={data.map((d) => `${d.label}: ${d.nilai} ${satuan}`).join(", ")}>
         {data.map((d) => (
           <div key={d.label} className="flex w-9 flex-col items-center justify-end gap-1" title={`${d.label}: ${d.nilai} ${satuan}`}>
-            <span className="text-[10px] text-[#4f6358]">{d.nilai || ""}</span>
+            <span className="text-xs text-teks-lemah">{d.nilai || ""}</span>
             <div className="w-full rounded-t" style={{ background: warna, height: `${(d.nilai / maks) * 120}px`, minHeight: d.nilai ? 3 : 1 }} />
-            <span className="text-[10px] text-[#4f6358]">{d.label}</span>
+            <span className="text-xs text-teks-lemah">{d.label}</span>
           </div>
         ))}
       </div>
@@ -38,17 +38,17 @@ function Tabel({ judul, kosong, kolom, baris }: { judul: string; kosong: string;
     <section className={kelasKartu}>
       <h2 className="mb-3 font-semibold">{judul}</h2>
       {baris.length === 0 ? (
-        <p className="text-sm text-[#4f6358]">{kosong}</p>
+        <p className="text-sm text-teks-lemah">{kosong}</p>
       ) : (
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs text-[#4f6358]">
+            <tr className="text-left text-xs text-teks-lemah">
               {kolom.map((k, i) => <th key={k} className={`pb-2 font-medium ${i ? "text-right" : ""}`}>{k}</th>)}
             </tr>
           </thead>
           <tbody>
             {baris.map((b, i) => (
-              <tr key={i} className="border-t border-[#eef5f0]">
+              <tr key={i} className="border-t border-garis-muda">
                 {b.map((sel, j) => <td key={j} className={`py-1.5 ${j ? "text-right tabular-nums" : ""}`}>{sel}</td>)}
               </tr>
             ))}
@@ -87,32 +87,32 @@ export default function StatistikMenu() {
   return (
     <AdminShell judul="Statistik menu">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-[#4f6358]">Periode:</span>
+        <span className="text-sm text-teks-lemah">Periode:</span>
         {[7, 14, 30, 90].map((h) => (
           <button
             key={h}
             onClick={() => setHari(h)}
             aria-pressed={hari === h}
-            className={`rounded-full px-3 py-1 text-sm ${hari === h ? "bg-[#2f7d62] text-white" : "border border-[#d6e6dc] bg-white"}`}
+            className="chip"
           >
             {h} hari
           </button>
         ))}
-        <span className="ml-2 text-sm text-[#4f6358]">Tampilkan:</span>
+        <span className="ml-2 text-sm text-teks-lemah">Tampilkan:</span>
         {(["harian", "mingguan"] as const).map((k) => (
           <button
             key={k}
             onClick={() => setKelompok(k)}
             aria-pressed={kelompok === k}
-            className={`rounded-full px-3 py-1 text-sm capitalize ${kelompok === k ? "bg-[#2f7d62] text-white" : "border border-[#d6e6dc] bg-white"}`}
+            className="chip capitalize"
           >
             {k}
           </button>
         ))}
       </div>
 
-      {error && <p className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
-      {!data && !error && <p className="text-sm text-[#4f6358]">Memuat statistik...</p>}
+      {error && <p className="pesan-error">{error}</p>}
+      {!data && !error && <p className="text-sm text-teks-lemah">Memuat statistik...</p>}
 
       {data && r && (
         <>
@@ -127,7 +127,7 @@ export default function StatistikMenu() {
             <section className={kelasKartu}>
               <h2 className="mb-3 font-semibold">Frekuensi rekomendasi {mingguan ? "per minggu" : "per hari"}</h2>
               <Grafik
-                warna="#2f7d62"
+                warna="var(--color-primary)"
                 satuan="menu direkomendasikan"
                 data={data.seri.map((s) => ({ label: labelTanggal(s.tanggal, mingguan), nilai: s.rekomendasi }))}
               />
@@ -135,7 +135,7 @@ export default function StatistikMenu() {
             <section className={kelasKartu}>
               <h2 className="mb-3 font-semibold">Suka {mingguan ? "per minggu" : "per hari"}</h2>
               <Grafik
-                warna="#d98a3d"
+                warna="var(--color-highlight)"
                 satuan="suka"
                 data={data.seri.map((s) => ({ label: labelTanggal(s.tanggal, mingguan), nilai: s.suka }))}
               />

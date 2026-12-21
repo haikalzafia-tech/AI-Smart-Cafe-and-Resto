@@ -42,18 +42,18 @@ export default function CuacaNavbar() {
 
   const ikon =
     c.kondisi === "hujan" ? (
-      <span className="text-[#5b8db8]"><Hujan /></span>
+      <span className="text-primary"><Hujan /></span>
     ) : c.kondisi === "berawan" ? (
-      <span className="text-[#9aa8b1]"><Awan /></span>
+      <span className="text-teks-lemah"><Awan /></span>
     ) : (
-      <span className="inline-block animate-rotate-slow text-[#f5a524]"><Matahari /></span>
+      <span className="inline-block text-highlight"><Matahari /></span>
     );
 
   return (
     <div className="flex items-center gap-2" title={`Cuaca sekarang: ${c.deskripsi}`}>
       {ikon}
-      <span className="flex flex-col text-[0.78rem] leading-tight text-[#4f6358]">
-        <span className="font-semibold text-[#1f3a2e]">{c.suhu}°C</span>
+      <span className="flex flex-col text-sm leading-tight text-teks-lemah">
+        <span className="font-semibold text-teks">{c.suhu}°C</span>
         <span className="hidden sm:block">{c.deskripsi}</span>
       </span>
     </div>
