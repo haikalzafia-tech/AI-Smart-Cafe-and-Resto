@@ -7,3 +7,4 @@ scikit-learn>=1.5
 numpy
 psycopg[binary]>=3.2
 python-dotenv
+redis>=5.0  # hanya dipakai kalau REDIS_URL diisi
