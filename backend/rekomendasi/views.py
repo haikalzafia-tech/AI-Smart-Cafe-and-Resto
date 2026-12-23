@@ -12,17 +12,18 @@ from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
 
 from meja.sesi import batasi, meja_dari_token
+from menu.alergen import baca_alergi
 from menu.models import Menu, Reaksi
 from menu.serializers import MenuSerializer
 
 from . import cbf
 from . import chat as chatbot
 from .cuaca import KUNCI_CACHE, LABEL_WAKTU, cuaca_terkini, periode_waktu
-from .mesin import judul_rekomendasi, rekomendasikan, skor_aturan_semua
+from .mesin import judul_rekomendasi, rekomendasikan, rekomendasikan_detail, skor_aturan_semua
 from .models import (
     KONDISI_CUACA, PERIODE_WAKTU, AturanRekomendasi, KonfigurasiAI, KonfigurasiCuaca, LogRekomendasi, Ulasan,
 )
-from .sentimen import analisis
+from .sentimen import analisis_lengkap
 from .serializers import AturanSerializer, KonfigurasiAISerializer, KonfigurasiCuacaSerializer, UlasanSerializer
 
 
@@ -41,14 +42,16 @@ def info_waktu():
     return {"waktu": w, "label_waktu": LABEL_WAKTU[w]}
 
 
-def data_rekomendasi(request, kondisi, waktu, jumlah, jam):
-    hasil = rekomendasikan(kondisi, waktu, jumlah=jumlah, jam=jam)
+def data_rekomendasi(request, kondisi, waktu, jumlah, jam, alergi=()):
+    detail = rekomendasikan_detail(kondisi, waktu, jumlah=jumlah, jam=jam, alergi=alergi)
     menu = []
-    for m, alasan in hasil:
+    for m, k in detail:
         d = MenuSerializer(m, context={"request": request}).data
-        d["alasan"] = alasan
+        d["alasan"] = k.alasan_utama
+        d["kecocokan"] = k.kecocokan  # certainty factor sistem pakar, dalam persen
+        d["bukti"] = [b for b in k.bukti if b["cf"] > 0][:3]
         menu.append(d)
-    return hasil, menu
+    return [(m, k.alasan_utama) for m, k in detail], menu
 
 
 def catat_log(menu_list, kondisi, waktu, meja, sumber):
@@ -76,13 +79,17 @@ def rekomendasi(request):
     c = cuaca_terkini()
     sekarang = timezone.localtime()
     waktu = periode_waktu(sekarang)
-    hasil, menu = data_rekomendasi(request, c["kondisi"], waktu, jumlah, sekarang.hour)
+    alergi = baca_alergi(request.GET.get("alergi"))
+    hasil, menu = data_rekomendasi(request, c["kondisi"], waktu, jumlah, sekarang.hour, alergi)
 
     meja = meja_dari_kode(request.GET.get("kode"))
     if meja and cache.add(f"logrek:{meja.nomor}:{sekarang:%Y%m%d%H}", 1, 3600):  # dicatat maks 1x per meja per jam
         catat_log([m for m, _ in hasil], c["kondisi"], waktu, meja.nomor, "otomatis")
 
-    return Response({"judul": judul_rekomendasi(c["kondisi"], waktu), "cuaca": c, **info_waktu(), "menu": menu})
+    return Response({
+        "judul": judul_rekomendasi(c["kondisi"], waktu), "cuaca": c, **info_waktu(), "menu": menu,
+        "alergi": alergi, "metode": "sistem pakar (forward chaining + certainty factor)",
+    })
 
 
 def _angka_list(teks, maks=30):
@@ -107,7 +114,7 @@ def _jumlah(request, bawah=3, atas=5, bawaan=4):
 def menu_mirip(request, pk):
     """PLG-06: 3–5 menu yang paling mirip dengan menu `pk` (content-based filtering)."""
     model = cbf.model_terkini()
-    boleh = cbf.menu_boleh()
+    boleh = cbf.menu_boleh(baca_alergi(request.GET.get("alergi")))
     hasil = model.mirip(pk, jumlah=_jumlah(request), boleh=boleh)
     peta = {m.id: m for m in Menu.objects.filter(id__in=[i for i, _ in hasil])}
     menu = []
@@ -135,7 +142,7 @@ def rekomendasi_personal(request):
     c = cuaca_terkini()
     sekarang = timezone.localtime()
     waktu = periode_waktu(sekarang)
-    peta_menu, skor_aturan, _ = skor_aturan_semua(c["kondisi"], waktu, sekarang.hour)
+    peta_menu, skor_aturan, _ = skor_aturan_semua(c["kondisi"], waktu, sekarang.hour, baca_alergi(request.GET.get("alergi")))
 
     sudah = set(suka) | set(tidak)
     kandidat = set(peta_menu) - sudah
@@ -192,7 +199,9 @@ def chat(request):
     c = cuaca_terkini()
     sekarang = timezone.localtime()
     waktu = periode_waktu(sekarang)
-    semua = list(Menu.objects.all())
+    alergi = baca_alergi(",".join(request.data.get("alergi") or []) if isinstance(request.data.get("alergi"), list)
+                         else request.data.get("alergi"))
+    semua = [m for m in Menu.objects.all() if not set(alergi) & set(m.alergen or [])]  # P10: filter alergi
     peta = {m.id: m for m in semua}
     token = set(re.findall(r"[a-z]+", pesan.lower()))
     boleh_alkohol = bool(token & chatbot.KATA_ALKOHOL)
@@ -201,7 +210,7 @@ def chat(request):
     konf = KonfigurasiAI.ambil()
     if konf.penyedia != "tanpa" and konf.api_key:
         try:
-            teks = chatbot.panggil_ai(konf, chatbot.susun_prompt(semua, c, waktu), riwayat)
+            teks = chatbot.panggil_ai(konf, chatbot.susun_prompt(semua, c, waktu, alergi), riwayat)
             balasan, ids = chatbot.baca_balasan(teks)
             terpilih = [
                 peta[i] for i in dict.fromkeys(ids)
@@ -215,7 +224,7 @@ def chat(request):
 
     if not balasan:
         sumber = "kata-kunci"
-        urutan = rekomendasikan(c["kondisi"], waktu, jumlah=20, jam=sekarang.hour)
+        urutan = rekomendasikan(c["kondisi"], waktu, jumlah=20, jam=sekarang.hour, alergi=alergi)
         skor = {m.id: 50 - i * 2 for i, (m, _) in enumerate(urutan)}
         cocok, ada_kriteria, maks = chatbot.cocokkan(pesan, semua, skor)
         if ada_kriteria and cocok:
@@ -253,7 +262,11 @@ def kirim_ulasan(request):
     komentar = str(request.data.get("komentar", "")).strip()[:1000]
     if not batasi(f"ulasan:{meja.nomor}", 3, 1800):
         return Response({"detail": "Ulasan dari meja ini sudah terkirim. Terima kasih!"}, status=429)
-    u = Ulasan.objects.create(meja=meja.nomor, rating=rating, komentar=komentar, sentimen=analisis(komentar, rating))
+    h = analisis_lengkap(komentar, rating)
+    u = Ulasan.objects.create(
+        meja=meja.nomor, rating=rating, komentar=komentar, sentimen=h["label"],
+        metode_sentimen=h["metode"], keyakinan=h["keyakinan"], topik=h["topik"],
+    )
     return Response(UlasanSerializer(u).data, status=201)
 
 
@@ -425,6 +438,14 @@ def statistik_menu(request):
     })
 
 
+def _hitung_topik(qs):
+    hitung = {}
+    for topik in qs.values_list("topik", flat=True):
+        for t in topik or []:
+            hitung[t] = hitung.get(t, 0) + 1
+    return dict(sorted(hitung.items(), key=lambda x: -x[1]))
+
+
 @api_view(["GET"])
 @permission_classes([IsAdminUser])
 def daftar_ulasan(request):
@@ -438,6 +459,7 @@ def daftar_ulasan(request):
             "rata_rating": round(semua.aggregate(r=Avg("rating"))["r"] or 0, 2),
             "sentimen": {s: semua.filter(sentimen=s).count() for s in ("positif", "netral", "negatif")},
             "bintang": {str(b): semua.filter(rating=b).count() for b in range(1, 6)},
+            "topik_negatif": _hitung_topik(semua.filter(sentimen="negatif")),
         },
         "ulasan": UlasanSerializer(qs[:200], many=True).data,
     })

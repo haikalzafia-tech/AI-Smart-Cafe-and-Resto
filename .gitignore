@@ -38,3 +38,5 @@ Thumbs.db
 # Data reaksi asli pelanggan hasil ekspor (tidak di-commit)
 backend/evaluasi/data/reaksi_asli.csv
 backend/data_sqlite.json
+# Model AI hasil latihan & dataset unduhan (dibuat ulang dengan: python manage.py latih_sentimen)
+backend/model_ai/

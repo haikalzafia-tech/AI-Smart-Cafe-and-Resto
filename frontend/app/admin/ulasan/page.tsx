@@ -4,9 +4,26 @@ import { useCallback, useEffect, useState } from "react";
 import AdminShell, { Angka, Konfirmasi, kelasKartu } from "../../components/AdminShell";
 import { formatTanggal, panggilAdmin } from "../../lib/adminApi";
 
-type Ulasan = { id: number; meja: number | null; rating: number; komentar: string; sentimen: "positif" | "netral" | "negatif"; dibuat: string };
+type Ulasan = {
+  id: number;
+  meja: number | null;
+  rating: number;
+  komentar: string;
+  sentimen: "positif" | "netral" | "negatif";
+  metode_sentimen: "ml" | "kamus" | "rating";
+  keyakinan: number | null;
+  topik: string[];
+  dibuat: string;
+};
+const LABEL_METODE = { ml: "model ML", kamus: "kamus kata", rating: "dari bintang" };
 type Data = {
-  ringkasan: { jumlah: number; rata_rating: number; sentimen: Record<string, number>; bintang: Record<string, number> };
+  ringkasan: {
+    jumlah: number;
+    rata_rating: number;
+    sentimen: Record<string, number>;
+    bintang: Record<string, number>;
+    topik_negatif?: Record<string, number>;
+  };
   ulasan: Ulasan[];
 };
 
@@ -73,6 +90,15 @@ export default function DaftarUlasan() {
             </div>
           </section>
 
+          {Object.keys(r.topik_negatif ?? {}).length > 0 && (
+            <div className="pesan-info">
+              <b>Topik keluhan terbanyak:</b>{" "}
+              {Object.entries(r.topik_negatif ?? {})
+                .map(([t, n]) => `${t} (${n})`)
+                .join(", ")}
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-teks-lemah">Sentimen:</span>
             {[["", "Semua"], ["positif", "Positif"], ["netral", "Netral"], ["negatif", "Negatif"]].map(([id, lbl]) => (
@@ -98,6 +124,13 @@ export default function DaftarUlasan() {
                       {"★".repeat(u.rating)}<span className="text-garis-muda">{"★".repeat(5 - u.rating)}</span>
                     </span>
                     <span className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${GAYA_SENTIMEN[u.sentimen]}`}>{u.sentimen}</span>
+                    <span className="text-xs text-teks-lemah" title="Cara sentimen ditentukan">
+                      {LABEL_METODE[u.metode_sentimen] ?? u.metode_sentimen}
+                      {u.keyakinan != null && ` · yakin ${Math.round(u.keyakinan * 100)}%`}
+                    </span>
+                    {(u.topik ?? []).map((t) => (
+                      <span key={t} className="badge badge-netral">{t}</span>
+                    ))}
                     <span className="text-xs text-teks-lemah">Meja {u.meja ?? "-"}, {formatTanggal(u.dibuat)}</span>
                     <button onClick={() => setHapus(u)} className="ml-auto tombol tombol-teks-bahaya tombol-kecil">Hapus</button>
                   </div>

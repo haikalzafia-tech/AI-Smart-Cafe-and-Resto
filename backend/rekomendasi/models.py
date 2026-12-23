@@ -123,6 +123,9 @@ class Ulasan(models.Model):
     rating = models.PositiveSmallIntegerField()
     komentar = models.TextField(blank=True)
     sentimen = models.CharField(max_length=10, choices=SENTIMEN, default="netral")
+    metode_sentimen = models.CharField(max_length=10, default="kamus", help_text="ml / kamus / rating")
+    keyakinan = models.FloatField(null=True, blank=True, help_text="Probabilitas kelas terpilih (model ML)")
+    topik = models.JSONField(default=list, blank=True, help_text="Topik ulasan: pelayanan, harga, rasa, dst.")
     dibuat = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:

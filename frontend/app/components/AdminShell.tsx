@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/aturan", label: "Aturan rekomendasi" },
   { href: "/admin/statistik", label: "Statistik menu" },
   { href: "/admin/ulasan", label: "Ulasan" },
+  { href: "/admin/lab-ai", label: "Lab AI" },
   { href: "/admin/meja", label: "Meja & QR" },
   { href: "/admin/pengaturan", label: "Pengaturan" },
 ];

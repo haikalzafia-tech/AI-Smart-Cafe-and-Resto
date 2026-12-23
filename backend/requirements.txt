@@ -8,3 +8,4 @@ numpy
 psycopg[binary]>=3.2
 python-dotenv
 redis>=5.0  # hanya dipakai kalau REDIS_URL diisi
+PySastrawi>=1.2  # stemming Bahasa Indonesia untuk model sentimen

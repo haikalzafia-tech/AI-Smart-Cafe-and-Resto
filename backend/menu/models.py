@@ -25,6 +25,10 @@ class Menu(models.Model):
     foto = models.ImageField(upload_to="menu/", blank=True)
     suhu = models.CharField(max_length=10, choices=SUHU, default="netral")
     tag = models.JSONField(default=list, blank=True, help_text='Contoh: ["pedas", "seafood"]')
+    alergen = models.JSONField(
+        default=list, blank=True,
+        help_text='Kode alergen: susu, telur, kacang, seafood, gluten. Contoh: ["susu", "gluten"]',
+    )
     beralkohol = models.BooleanField(default=False)
     best_seller = models.BooleanField(default=False)
     tersedia = models.BooleanField(default=True)

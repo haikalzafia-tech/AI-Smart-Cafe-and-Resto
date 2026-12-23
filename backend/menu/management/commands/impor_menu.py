@@ -4,6 +4,7 @@ from pathlib import Path
 from django.core.files import File
 from django.core.management.base import BaseCommand
 
+from menu.alergen import deteksi_alergen
 from menu.models import Menu
 
 FOLDER_DATA = Path(__file__).resolve().parents[2] / "data"
@@ -24,6 +25,9 @@ class Command(BaseCommand):
             # best_seller, tersedia & foto yang sudah diganti admin tidak ditimpa
             menu, dibuat = Menu.objects.update_or_create(nama=nama, defaults=item)
             baru += dibuat
+            if dibuat and "alergen" not in item:  # menu baru: alergen dideteksi otomatis, admin bisa koreksi
+                menu.alergen = deteksi_alergen(nama, menu.deskripsi, menu.tag)
+                menu.save(update_fields=["alergen"])
             path = FOLDER_DATA / "foto" / file_foto if file_foto else None
             if path and path.exists() and not menu.foto:
                 with path.open("rb") as f:

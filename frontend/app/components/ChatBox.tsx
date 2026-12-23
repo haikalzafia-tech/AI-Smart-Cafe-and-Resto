@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { API } from "../lib/api";
-import { ikonMenu, rupiah, type Menu } from "../lib/menu";
+import { alergiSaya, ikonMenu, rupiah, type Menu } from "../lib/menu";
 import type { SesiMeja } from "../lib/sesiMeja";
 import { useKeranjang } from "./Keranjang";
 
@@ -57,7 +57,7 @@ export default function ChatBox({ sesi }: { sesi: SesiMeja }) {
       const r = await fetch(`${API}/api/chat/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kode: sesi.kode, pesan: teks, riwayat }),
+        body: JSON.stringify({ kode: sesi.kode, pesan: teks, riwayat, alergi: alergiSaya() }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail ?? "Chat sedang bermasalah.");

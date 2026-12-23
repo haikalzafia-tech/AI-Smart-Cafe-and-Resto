@@ -20,6 +20,15 @@ class MenuSerializer(serializers.ModelSerializer):
     def get_tidak_suka(self, obj):
         return getattr(obj, "jml_tidak_suka", 0)
 
+    def create(self, validated_data):
+        if "alergen" not in validated_data:  # belum diisi admin: deteksi otomatis dari nama & deskripsi
+            from .alergen import deteksi_alergen
+
+            validated_data["alergen"] = deteksi_alergen(
+                validated_data.get("nama"), validated_data.get("deskripsi"), validated_data.get("tag")
+            )
+        return super().create(validated_data)
+
     # ADM-01: validasi field wajib
     def validate_nama(self, v):
         v = (v or "").strip()
@@ -39,6 +48,15 @@ class MenuSerializer(serializers.ModelSerializer):
         if not isinstance(v, list):
             raise serializers.ValidationError("Tag harus berupa daftar kata.")
         return [str(t).strip().lower() for t in v if str(t).strip()][:15]
+
+    def validate_alergen(self, v):
+        from .alergen import ALERGEN
+
+        if isinstance(v, str):
+            v = v.split(",")
+        if not isinstance(v, list):
+            raise serializers.ValidationError("Alergen harus berupa daftar.")
+        return [a for a in dict.fromkeys(str(x).strip().lower() for x in v) if a in ALERGEN]
 
     def validate_varian(self, v):
         if v in (None, ""):

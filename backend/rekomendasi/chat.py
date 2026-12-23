@@ -114,7 +114,7 @@ def cocokkan(pesan, menu_list, skor_kondisi):
 
 # ---------- Mode AI ----------
 
-def susun_prompt(menu_list, cuaca, waktu):
+def susun_prompt(menu_list, cuaca, waktu, alergi=()):
     baris = []
     for m in menu_list:
         if m.kategori == "lainnya":
@@ -123,6 +123,10 @@ def susun_prompt(menu_list, cuaca, waktu):
         flag = (" [ALKOHOL 21+]" if m.beralkohol else "") + ("" if m.tersedia else " [HABIS]")
         tag = ", ".join(m.tag or [])
         baris.append(f"{m.id}|{m.nama}|{m.subkategori}|{harga}|{m.suhu}|{tag}{flag}|{m.deskripsi[:90]}")
+    catatan_alergi = (
+        f"- Tamu ALERGI terhadap: {', '.join(alergi)}. Menu yang mengandungnya sudah dibuang dari daftar; "
+        "ingatkan tamu untuk tetap konfirmasi ke pelayan.\n" if alergi else ""
+    )
     kondisi = (
         f"{cuaca['deskripsi']}, {cuaca['suhu']}°C" if cuaca.get("ok") else "tidak diketahui (API cuaca sedang tidak tersedia)"
     )
@@ -137,7 +141,7 @@ Aturan:
 - Jawab ramah, santai, singkat (maksimal 3 kalimat), dalam bahasa yang dipakai tamu.
 - Kalau pertanyaan di luar urusan menu/kafe, jawab singkat dengan sopan lalu arahkan kembali ke menu.
 - Harga belum termasuk pajak dan service.
-
+{catatan_alergi}
 Balas HANYA dengan JSON valid tanpa teks lain, format:
 {{"balasan": "teks untuk tamu", "menu_ids": [id, id]}}
 

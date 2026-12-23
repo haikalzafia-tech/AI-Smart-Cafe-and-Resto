@@ -1,4 +1,17 @@
-"""PLG-02: mesin rekomendasi menu berdasarkan cuaca, waktu, aturan admin, dan like/dislike.
+"""PLG-02: SISTEM PAKAR rekomendasi menu (materi Pertemuan 4) dengan certainty factor (CF).
+
+Komponen sistem pakar di file ini:
+- Knowledge base : aturan dari admin (tabel AturanRekomendasi) + pengetahuan domain di ATURAN_PAKAR
+                   (suhu menu vs cuaca, menu vs waktu) + bukti dari like/dislike tamu.
+- Inference      : forward chaining. Fakta (cuaca, waktu) → setiap aturan yang cocok "menyala" dan
+                   memberi bukti ber-CF untuk sebuah menu → CF digabung dengan rumus MYCIN.
+- Explanation    : setiap menu menyimpan daftar bukti (kode aturan, alasan, CF), jadi web bisa
+                   menjelaskan "kenapa menu ini disarankan" dan seberapa yakin sistemnya.
+
+Rumus penggabungan CF (MYCIN):
+  CF1, CF2 ≥ 0      → CF1 + CF2 × (1 − CF1)
+  CF1, CF2 < 0      → CF1 + CF2 × (1 + CF1)
+  tanda berbeda     → (CF1 + CF2) / (1 − min(|CF1|, |CF2|))
 
 Bagian `hitung_skor` dan `pilih` tidak menyentuh database supaya mudah diuji.
 """
@@ -8,6 +21,43 @@ from dataclasses import dataclass, field
 from .cuaca import LABEL_CUACA, LABEL_WAKTU
 
 JUMLAH_DEFAULT = 5
+
+# Pengetahuan pakar (forward chaining): kondisi → CF untuk menu dengan suhu tertentu
+ATURAN_PAKAR = {
+    # kode: (cuaca, suhu menu, CF, alasan)
+    "C1": ("hujan", "hangat", 0.6, "Hangat, pas dinikmati saat hujan"),
+    "C2": ("hujan", "fleksibel", 0.2, "Bisa dipesan hangat saat hujan"),
+    "C3": ("hujan", "dingin", -0.6, "Kurang cocok, terlalu dingin saat hujan"),
+    "C4": ("panas", "dingin", 0.6, "Segar untuk cuaca panas"),
+    "C5": ("panas", "fleksibel", 0.2, "Bisa dipesan dingin saat panas"),
+    "C6": ("panas", "hangat", -0.5, "Kurang cocok, terlalu panas untuk cuaca terik"),
+    "C7": ("cerah", "dingin", 0.3, "Segar di hari yang cerah"),
+    "C8": ("cerah", "hangat", -0.15, "Kurang pas di hari yang cerah"),
+    "C9": ("berawan", "hangat", 0.15, "Hangat untuk langit berawan"),
+}
+CF_WAKTU = {
+    # kode: (waktu, syarat, CF, alasan)
+    "W1": ("pagi", "kopi/sarapan/roti", 0.4, "Teman pagi yang pas"),
+    "W2": ("siang", "makanan berat/nasi", 0.3, "Makan siang yang mengenyangkan"),
+    "W3": ("sore", "camilan/kopi/dessert", 0.3, "Cocok buat santai sore"),
+    "W4": ("malam", "menu hangat", 0.2, "Hangat untuk malam hari"),
+}
+CF_BEST_SELLER = 0.3
+
+
+def gabung_cf(cf1, cf2):
+    """Penggabungan dua certainty factor dengan rumus MYCIN (hasil tetap di −1..1)."""
+    if cf1 >= 0 and cf2 >= 0:
+        return cf1 + cf2 * (1 - cf1)
+    if cf1 < 0 and cf2 < 0:
+        return cf1 + cf2 * (1 + cf1)
+    pembagi = 1 - min(abs(cf1), abs(cf2))
+    return (cf1 + cf2) / pembagi if pembagi else 0.0
+
+
+def cf_aturan_admin(prioritas, spesifik):
+    """Prioritas 1–5 dan jumlah syarat spesifik (cuaca/waktu, 0–2) → CF 0,58–0,95."""
+    return min(0.95, 0.5 + 0.08 * prioritas + 0.05 * spesifik)
 
 
 @dataclass
@@ -24,13 +74,21 @@ class Kandidat:
     suka_kondisi: int = 0
     tidak_suka_kondisi: int = 0
     skor: float = 0
-    alasan: list = field(default_factory=list)  # (bobot, teks)
+    cf: float = 0
+    alasan: list = field(default_factory=list)  # (cf, teks), untuk kompatibilitas
+    bukti: list = field(default_factory=list)  # {"kode", "teks", "cf"} – mekanisme penjelasan
 
     @property
     def alasan_utama(self):
-        if not self.alasan:
+        positif = [b for b in self.bukti if b["cf"] > 0]
+        if not positif:
             return "Pilihan favorit di Treehouse"
-        return max(self.alasan, key=lambda a: a[0])[1]
+        return max(positif, key=lambda b: b["cf"])["teks"]
+
+    @property
+    def kecocokan(self):
+        """CF akhir sebagai persen (0–100) untuk ditampilkan ke tamu."""
+        return round(max(0.0, self.cf) * 100)
 
 
 def _batas(x, bawah, atas):
@@ -48,73 +106,81 @@ def _teks_aturan(cuaca, waktu):
     return "Rekomendasi spesial Treehouse"
 
 
-def hitung_skor(k, kondisi, waktu, aturan, jam=0):
-    """Isi k.skor dan k.alasan. `aturan` = list (cuaca, waktu, prioritas) milik menu ini."""
-    s = 0.0
-    al = []
+def kumpulkan_bukti(k, kondisi, waktu, aturan):
+    """Forward chaining: semua aturan yang cocok dengan fakta (kondisi, waktu) → daftar bukti ber-CF."""
+    bukti = []
     tag = set(k.tag or [])
 
-    # 1. Aturan dari admin (ADM-03): ambil aturan cocok yang paling kuat
+    # 1. Aturan dari admin (knowledge base yang bisa diubah tanpa kode): ambil yang paling kuat
     terbaik = None
     for a_cuaca, a_waktu, prioritas in aturan:
         if a_cuaca not in ("semua", kondisi) or a_waktu not in ("semua", waktu):
             continue
         spesifik = (a_cuaca != "semua") + (a_waktu != "semua")
-        nilai = 30 + prioritas * 8 + spesifik * 10
-        if terbaik is None or nilai > terbaik[0]:
-            terbaik = (nilai, a_cuaca, a_waktu)
+        cf = cf_aturan_admin(prioritas, spesifik)
+        if terbaik is None or cf > terbaik[0]:
+            terbaik = (cf, a_cuaca, a_waktu, prioritas)
     if terbaik:
-        s += terbaik[0]
-        al.append((terbaik[0], _teks_aturan(terbaik[1], terbaik[2])))
+        cf, a_cuaca, a_waktu, prioritas = terbaik
+        bukti.append({"kode": f"A·{a_cuaca}/{a_waktu}/P{prioritas}", "teks": _teks_aturan(a_cuaca, a_waktu), "cf": round(cf, 3)})
 
-    # 2. Kecocokan suhu menu dengan cuaca
-    if kondisi == "hujan":
-        s += {"hangat": 25, "fleksibel": 8, "dingin": -25}.get(k.suhu, 0)
-        if k.suhu == "hangat":
-            al.append((40, "Hangat, pas dinikmati saat hujan"))
-    elif kondisi == "panas":
-        s += {"dingin": 25, "fleksibel": 8, "hangat": -20}.get(k.suhu, 0)
-        if k.suhu == "dingin":
-            al.append((40, "Segar untuk cuaca panas"))
-    elif kondisi == "cerah":
-        s += {"dingin": 12, "hangat": -5}.get(k.suhu, 0)
-        if k.suhu == "dingin":
-            al.append((25, "Segar di hari yang cerah"))
-    elif kondisi == "berawan":
-        s += {"hangat": 5}.get(k.suhu, 0)
+    # 2. Pengetahuan pakar: suhu menu vs cuaca
+    for kode, (c, suhu, cf, teks) in ATURAN_PAKAR.items():
+        if kondisi == c and k.suhu == suhu:
+            bukti.append({"kode": kode, "teks": teks, "cf": cf})
 
-    # 3. Kecocokan dengan waktu
+    # 3. Pengetahuan pakar: menu vs waktu
     if waktu == "pagi" and tag & {"kopi", "sarapan", "roti"}:
-        s += 16
-        al.append((20, "Teman pagi yang pas"))
+        kode = "W1"
     elif waktu == "siang" and k.kategori == "makanan" and tag & {"berat", "nasi"}:
-        s += 10
-        al.append((18, "Makan siang yang mengenyangkan"))
+        kode = "W2"
     elif waktu == "sore" and (tag & {"snack", "kopi"} or k.kategori == "dessert"):
-        s += 10
-        al.append((18, "Cocok buat santai sore"))
+        kode = "W3"
     elif waktu == "malam" and k.suhu == "hangat":
-        s += 8
-        al.append((15, "Hangat untuk malam hari"))
+        kode = "W4"
+    else:
+        kode = None
+    if kode:
+        bukti.append({"kode": kode, "teks": CF_WAKTU[kode][3], "cf": CF_WAKTU[kode][2]})
 
-    # 4. Like/dislike pelanggan (PLG-04): saat kondisi yang sama dihitung lebih berat
+    # 4. Bukti dari tamu (PLG-04): like saat kondisi cuaca yang sama lebih kuat daripada like umum
     bersih_kondisi = k.suka_kondisi - k.tidak_suka_kondisi
+    if kondisi and bersih_kondisi:
+        cf = round(_batas(0.1 * bersih_kondisi, -0.5, 0.6), 3)
+        teks = (f"Paling disukai tamu saat {LABEL_CUACA[kondisi].lower()}" if cf > 0
+                else f"Kurang disukai tamu saat {LABEL_CUACA[kondisi].lower()}")
+        bukti.append({"kode": "L1", "teks": teks, "cf": cf})
     bersih = k.suka - k.tidak_suka
-    s += _batas(bersih_kondisi * 4, -20, 24) + _batas(bersih * 1.5, -10, 12)
-    if kondisi and bersih_kondisi >= 2:
-        al.append((50, f"Paling disukai tamu saat {LABEL_CUACA[kondisi].lower()}"))
-    elif bersih >= 3:
-        al.append((35, "Favorit pengunjung"))
+    if bersih:
+        cf = round(_batas(0.03 * bersih, -0.3, 0.3), 3)
+        bukti.append({"kode": "L2", "teks": "Favorit pengunjung" if cf > 0 else "Sering tidak disukai pengunjung", "cf": cf})
 
     if k.best_seller:
-        s += 10
-        al.append((30, "Best seller Treehouse"))
+        bukti.append({"kode": "B1", "teks": "Best seller Treehouse", "cf": CF_BEST_SELLER})
+    return bukti
 
-    # 5. Variasi kecil per jam supaya rekomendasi tidak selalu sama persis
-    s += (k.id * 7 + jam * 13) % 5
 
-    k.skor, k.alasan = s, al
+def hitung_skor(k, kondisi, waktu, aturan, jam=0):
+    """Isi k.bukti, k.cf, dan k.skor. `aturan` = list (cuaca, waktu, prioritas) milik menu ini."""
+    k.bukti = kumpulkan_bukti(k, kondisi, waktu, aturan)
+    cf = 0.0
+    for b in k.bukti:
+        cf = gabung_cf(cf, b["cf"])
+    k.cf = round(cf, 4)
+    k.alasan = [(b["cf"], b["teks"]) for b in k.bukti if b["cf"] > 0]
+    # Skor urut = CF × 100, ditambah variasi kecil per jam (0–0,8) supaya daftar tidak selalu sama persis
+    k.skor = k.cf * 100 + ((k.id * 7 + jam * 13) % 5) * 0.2
     return k
+
+
+def langkah_cf(bukti):
+    """Langkah penggabungan CF satu per satu (untuk halaman Lab AI)."""
+    cf, langkah = 0.0, []
+    for b in bukti:
+        sebelum = cf
+        cf = gabung_cf(cf, b["cf"])
+        langkah.append({**b, "sebelum": round(sebelum, 4), "sesudah": round(cf, 4)})
+    return langkah
 
 
 def pilih(kandidat, jumlah=JUMLAH_DEFAULT):
@@ -161,8 +227,16 @@ def judul_rekomendasi(kondisi, waktu):
     }[waktu]
 
 
-def _kandidat(kondisi, waktu, jam=0):
-    """Hitung skor aturan untuk semua menu yang boleh direkomendasikan. Mengembalikan (peta_menu, kandidat)."""
+def _tanpa_alergen(menu_qs, alergi):
+    """P10 keamanan alergi: buang menu yang mengandung alergen tamu."""
+    if not alergi:
+        return list(menu_qs)
+    alergi = set(alergi)
+    return [m for m in menu_qs if not alergi & set(m.alergen or [])]
+
+
+def _kandidat(kondisi, waktu, jam=0, alergi=()):
+    """Hitung CF semua menu yang boleh direkomendasikan. Mengembalikan (peta_menu, kandidat)."""
     from django.db.models import Count, IntegerField, Q, Value
 
     from menu.models import Menu
@@ -185,7 +259,7 @@ def _kandidat(kondisi, waktu, jam=0):
             **per_kondisi,
         )
     )
-    peta_menu = {m.id: m for m in menu_qs}
+    peta_menu = {m.id: m for m in _tanpa_alergen(menu_qs, alergi)}
 
     aturan = {}
     for a in AturanRekomendasi.objects.filter(aktif=True, menu_id__in=peta_menu.keys()):
@@ -205,13 +279,38 @@ def _kandidat(kondisi, waktu, jam=0):
     return peta_menu, kandidat
 
 
-def rekomendasikan(kondisi, waktu, jumlah=JUMLAH_DEFAULT, jam=0):
+def rekomendasikan(kondisi, waktu, jumlah=JUMLAH_DEFAULT, jam=0, alergi=()):
     """Versi yang membaca database. Mengembalikan list (Menu, alasan)."""
+    return [(m, k.alasan_utama) for m, k in rekomendasikan_detail(kondisi, waktu, jumlah, jam, alergi)]
+
+
+def rekomendasikan_detail(kondisi, waktu, jumlah=JUMLAH_DEFAULT, jam=0, alergi=()):
+    """Seperti `rekomendasikan`, tetapi mengembalikan (Menu, Kandidat) lengkap dengan CF dan bukti."""
+    peta_menu, kandidat = _kandidat(kondisi, waktu, jam, alergi)
+    return [(peta_menu[k.id], k) for k in pilih(kandidat, jumlah)]
+
+
+def jelaskan_menu(menu_id, kondisi, waktu, jam=0):
+    """Mekanisme penjelasan untuk satu menu: bukti, langkah CF, peringkat, dan apakah masuk 5 besar."""
     peta_menu, kandidat = _kandidat(kondisi, waktu, jam)
-    return [(peta_menu[k.id], k.alasan_utama) for k in pilih(kandidat, jumlah)]
+    k = next((x for x in kandidat if x.id == menu_id), None)
+    if k is None:
+        return None
+    urut = sorted(kandidat, key=lambda x: (-x.skor, x.id))
+    terpilih = {x.id for x in pilih(kandidat)}
+    return {
+        "menu": {"id": k.id, "nama": k.nama, "kategori": k.kategori, "suhu": k.suhu},
+        "langkah": langkah_cf(k.bukti),
+        "cf": k.cf,
+        "kecocokan": k.kecocokan,
+        "peringkat": urut.index(k) + 1,
+        "jumlah_kandidat": len(urut),
+        "terpilih": k.id in terpilih,
+        "alasan": k.alasan_utama,
+    }
 
 
-def skor_aturan_semua(kondisi, waktu, jam=0):
+def skor_aturan_semua(kondisi, waktu, jam=0, alergi=()):
     """PLG-07: skor aturan waktu/cuaca setiap menu, dipakai untuk rekomendasi hybrid."""
-    peta_menu, kandidat = _kandidat(kondisi, waktu, jam)
+    peta_menu, kandidat = _kandidat(kondisi, waktu, jam, alergi)
     return peta_menu, {k.id: k.skor for k in kandidat}, {k.id: k.alasan_utama for k in kandidat}

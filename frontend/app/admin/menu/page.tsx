@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import AdminShell, { Konfirmasi, Saklar, kelasInput, kelasKartu, kelasTombol, kelasTombolGaris } from "../../components/AdminShell";
 import { panggilAdmin } from "../../lib/adminApi";
-import { ikonMenu, rupiah, type Menu, type Varian } from "../../lib/menu";
+import { ALERGEN, ikonMenu, rupiah, type Menu, type Varian } from "../../lib/menu";
 
 const KATEGORI = [
   { id: "makanan", label: "Makanan" },
@@ -242,6 +242,8 @@ function FormMenu({
   const [suhu, setSuhu] = useState<string>(awal?.suhu ?? "netral");
   const [tag, setTag] = useState((awal?.tag ?? []).join(", "));
   const [beralkohol, setBeralkohol] = useState(awal?.beralkohol ?? false);
+  const [alergen, setAlergen] = useState<string[]>(awal?.alergen ?? []);
+  const [alergenDiubah, setAlergenDiubah] = useState(false);
   const [tersedia, setTersedia] = useState(awal?.tersedia ?? true);
   const [bestSeller, setBestSeller] = useState(awal?.best_seller ?? false);
   const [foto, setFoto] = useState<File | null>(null);
@@ -286,6 +288,8 @@ function FormMenu({
     fd.append("suhu", suhu);
     fd.append("tag", JSON.stringify(tag.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean)));
     fd.append("beralkohol", String(beralkohol));
+    // Menu baru tanpa alergen yang dipilih: dideteksi otomatis oleh server dari nama & deskripsi
+    if (awal || alergenDiubah) fd.append("alergen", JSON.stringify(alergen));
     fd.append("tersedia", String(tersedia));
     fd.append("best_seller", String(bestSeller));
     if (foto) fd.append("foto", foto);
@@ -424,6 +428,29 @@ function FormMenu({
           <label className="flex items-center gap-2"><input type="checkbox" checked={bestSeller} onChange={(e) => setBestSeller(e.target.checked)} className="accent-primary" /> Best seller</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={beralkohol} onChange={(e) => setBeralkohol(e.target.checked)} className="accent-primary" /> Mengandung alkohol</label>
         </div>
+
+        <fieldset className="text-sm">
+          <legend className="font-medium">Alergen</legend>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            {ALERGEN.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                className="chip"
+                aria-pressed={alergen.includes(a.id)}
+                onClick={() => {
+                  setAlergenDiubah(true);
+                  setAlergen((l) => (l.includes(a.id) ? l.filter((x) => x !== a.id) : [...l, a.id]));
+                }}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1 text-xs text-teks-lemah">
+            {awal ? "Dipakai untuk menyembunyikan menu dari tamu yang alergi." : "Biarkan kosong untuk dideteksi otomatis dari nama dan deskripsi."}
+          </p>
+        </fieldset>
 
         {error && <p className="pesan-error">{error}</p>}
 

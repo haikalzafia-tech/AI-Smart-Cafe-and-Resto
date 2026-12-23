@@ -86,4 +86,4 @@ class KonfigurasiAISerializer(_KonfigurasiDasar):
 class UlasanSerializer(serializers.ModelSerializer):
     class Meta:
         model = Ulasan
-        fields = ["id", "meja", "rating", "komentar", "sentimen", "dibuat"]
+        fields = ["id", "meja", "rating", "komentar", "sentimen", "metode_sentimen", "keyakinan", "topik", "dibuat"]

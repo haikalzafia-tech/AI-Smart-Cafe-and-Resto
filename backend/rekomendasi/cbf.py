@@ -174,15 +174,17 @@ def model_terkini():
         return _model
 
 
-def menu_boleh():
-    """Id menu yang boleh direkomendasikan: tersedia dan tidak beralkohol."""
+def menu_boleh(alergi=()):
+    """Id menu yang boleh direkomendasikan: tersedia, tidak beralkohol, dan bebas alergen tamu."""
     from menu.models import Menu
 
-    return set(
-        Menu.objects.filter(tersedia=True, beralkohol=False)
+    alergi = set(alergi or ())
+    return {
+        mid for mid, alergen in Menu.objects.filter(tersedia=True, beralkohol=False)
         .exclude(kategori__in=["alkohol", "lainnya"])
-        .values_list("id", flat=True)
-    )
+        .values_list("id", "alergen")
+        if not alergi & set(alergen or [])
+    }
 
 
 def riwayat_pelanggan(pemilih, keranjang_ids=()):

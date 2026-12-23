@@ -4,14 +4,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import HeaderPelanggan from "../components/HeaderPelanggan";
 import { Kilau, useKartu3D } from "../components/Kartu3D";
+import PilihAlergi, { useAlergi } from "../components/Alergi";
 import { API } from "../lib/api";
 import { useMeja } from "../components/WajibScan";
 import { useKeranjang } from "../components/Keranjang";
 import {
   ambilMenuMirip,
   ambilRekomendasiPersonal,
+  amanUntuk,
   ikonMenu,
   kirimReaksi,
+  labelAlergen,
   reaksiSaya,
   rupiah,
   type HasilPersonal,
@@ -48,7 +51,7 @@ type Rekomendasi = {
   judul: string;
   label_waktu: string;
   cuaca: { ok: boolean; kondisi: string | null; suhu: number | null; deskripsi: string; lokasi: string };
-  menu: (Menu & { alasan: string })[];
+  menu: (Menu & { alasan: string; kecocokan?: number })[];
 };
 
 export default function HalamanMenu() {
@@ -67,6 +70,8 @@ export default function HalamanMenu() {
   const [rek, setRek] = useState<Rekomendasi | null>(null);
   const [personal, setPersonal] = useState<HasilPersonal | null>(null);
   const kodeMeja = sesi?.kode ?? "";
+  const alergi = useAlergi();
+  const kunciAlergi = alergi.join(",");
 
   // Muat menu, lalu perbarui diam-diam tiap 60 detik / saat tab dibuka lagi,
   // supaya perubahan "habis/tersedia" dari admin langsung terlihat (ADM-02).
@@ -103,14 +108,14 @@ export default function HalamanMenu() {
   // PLG-02: rekomendasi sesuai cuaca & waktu, diperbarui tiap 10 menit
   useEffect(() => {
     const muat = () =>
-      fetch(`${API}/api/rekomendasi/?kode=${encodeURIComponent(kodeMeja)}`)
+      fetch(`${API}/api/rekomendasi/?kode=${encodeURIComponent(kodeMeja)}&alergi=${kunciAlergi}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((d: Rekomendasi | null) => d && setRek(d))
         .catch(() => {});
     muat();
     const t = setInterval(muat, 10 * 60_000);
     return () => clearInterval(t);
-  }, [kodeMeja]);
+  }, [kodeMeja, kunciAlergi]);
 
   // PLG-07: "Mungkin kamu suka", dimuat ulang setiap kali like/dislike atau isi keranjang berubah
   const idKeranjang = useMemo(
@@ -125,13 +130,13 @@ export default function HalamanMenu() {
     if (!kodeMeja) return;
     let batal = false;
     const ids = idKeranjang ? idKeranjang.split(",").map(Number) : [];
-    ambilRekomendasiPersonal(kodeMeja, ids)
+    ambilRekomendasiPersonal(kodeMeja, ids, kunciAlergi ? kunciAlergi.split(",") : [])
       .then((d) => !batal && setPersonal(d))
       .catch(() => {});
     return () => {
       batal = true;
     };
-  }, [kodeMeja, idKeranjang, jejakReaksi]);
+  }, [kodeMeja, idKeranjang, jejakReaksi, kunciAlergi]);
 
   // Dibuka dari chat: /menu?buka=12 langsung membuka detail menu itu
   useEffect(() => {
@@ -178,7 +183,8 @@ export default function HalamanMenu() {
           ? `${m.nama} ${m.deskripsi} ${m.subkategori} ${m.tag.join(" ")}`.toLowerCase().includes(kata)
           : m.kategori === kategori) &&
         m.harga >= r.min &&
-        m.harga <= r.maks
+        m.harga <= r.maks &&
+        amanUntuk(m, alergi)
     );
     const peta = new Map<string, Menu[]>();
     for (const m of terpilih) {
@@ -186,16 +192,17 @@ export default function HalamanMenu() {
       peta.get(m.subkategori)!.push(m);
     }
     return [...peta.entries()];
-  }, [menu, kategori, cari, harga]);
+  }, [menu, kategori, cari, harga, alergi]);
 
   const favorit = useMemo(
     () =>
       menu
-        .filter((m) => !m.beralkohol && m.kategori !== "lainnya" && m.suka > 0)
+        .filter((m) => !m.beralkohol && m.kategori !== "lainnya" && m.suka > 0 && amanUntuk(m, alergi))
         .sort((a, b) => b.suka - b.tidak_suka - (a.suka - a.tidak_suka) || b.suka - a.suka)
         .slice(0, 8),
-    [menu]
+    [menu, alergi]
   );
+  const tersembunyi = menu.filter((m) => !amanUntuk(m, alergi)).length;
 
   const dibuka = menu.find((m) => m.id === dibukaId) ?? null;
   const tutupDetail = useCallback(() => setDibukaId(null), []);
@@ -205,14 +212,14 @@ export default function HalamanMenu() {
   const rekMenu = (rek?.menu ?? [])
     .map((r) => {
       const m = menu.find((x) => x.id === r.id);
-      return m && m.tersedia ? { m, alasan: r.alasan } : null;
+      return m && m.tersedia && amanUntuk(m, alergi) ? { m, alasan: r.alasan, kecocokan: r.kecocokan } : null;
     })
-    .filter((x): x is { m: Menu; alasan: string } => x !== null);
+    .filter((x): x is { m: Menu; alasan: string; kecocokan: number | undefined } => x !== null);
 
   const personalMenu = (personal?.menu ?? [])
     .map((r) => {
       const m = menu.find((x) => x.id === r.id);
-      return m && m.tersedia ? { m, alasan: r.alasan } : null;
+      return m && m.tersedia && amanUntuk(m, alergi) ? { m, alasan: r.alasan } : null;
     })
     .filter((x): x is { m: Menu; alasan: string } => x !== null);
 
@@ -247,6 +254,7 @@ export default function HalamanMenu() {
               </button>
             ))}
           </div>
+          <PilihAlergi tersembunyi={tersembunyi} />
         </div>
       </HeaderPelanggan>
 
@@ -263,9 +271,16 @@ export default function HalamanMenu() {
             </p>
             <h2 id="judul-rekomendasi" className="mb-4 font-judul text-2xl font-bold leading-tight text-white sm:text-3xl">{rek.judul}</h2>
             <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-5 pt-1 sm:-mx-6 sm:px-6">
-              {rekMenu.map(({ m, alasan }) => (
+              {rekMenu.map(({ m, alasan, kecocokan }) => (
                 <div key={m.id} className="flex w-[220px] shrink-0 snap-start flex-col gap-2 text-teks">
-                  <p className="min-h-[2.5em] text-sm leading-snug text-white/85">{alasan}</p>
+                  <div className="min-h-[3.6em]">
+                    <p className="text-sm leading-snug text-white/85">{alasan}</p>
+                    {kecocokan !== undefined && kecocokan > 0 && (
+                      <span className="badge badge-sorot mt-1" title="Certainty factor sistem pakar">
+                        {kecocokan}% cocok
+                      </span>
+                    )}
+                  </div>
                   <KartuMenu m={m} {...propsKartu} />
                 </div>
               ))}
@@ -477,17 +492,18 @@ function DetailMenu(p: {
   const tutup = useRef<HTMLButtonElement>(null);
   const { onTutup } = p;
   const [mirip, setMirip] = useState<MenuMirip[] | null>(null);
+  const alergiTamu = useAlergi().join(",");
 
   // PLG-06: menu yang mirip dengan menu ini (content-based filtering)
   useEffect(() => {
     let batal = false;
-    ambilMenuMirip(m.id)
+    ambilMenuMirip(m.id, 4, alergiTamu ? alergiTamu.split(",") : [])
       .then((d) => !batal && setMirip(d))
       .catch(() => !batal && setMirip([]));
     return () => {
       batal = true;
     };
-  }, [m.id]);
+  }, [m.id, alergiTamu]);
 
   useEffect(() => {
     tutup.current?.focus();
@@ -528,6 +544,13 @@ function DetailMenu(p: {
           <div>
             <h2 className="font-judul text-2xl font-bold leading-tight text-secondary">{m.nama}</h2>
             {m.deskripsi && <p className="mt-1.5 text-sm leading-relaxed text-teks-lemah">{m.deskripsi}</p>}
+            {(m.alergen ?? []).length > 0 && (
+              <p className="mt-2 text-sm text-teks">
+                <span className="badge badge-netral mr-1.5">Mengandung</span>
+                {m.alergen.map(labelAlergen).join(", ")}
+                <span className="block text-xs text-teks-lemah">Dideteksi otomatis dari deskripsi. Konfirmasi ke pelayan bila punya alergi.</span>
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-2">

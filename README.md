@@ -11,6 +11,7 @@ python manage.py migrate
 python manage.py impor_menu        # isi 224 menu + 47 foto (aman diulang)
 python manage.py contoh_aturan     # opsional: contoh aturan rekomendasi cuaca/waktu
 python manage.py createsuperuser   # akun admin
+python manage.py latih_sentimen     # latih model sentimen ML (unduh dataset SmSA ±2,4 MB, ±10–30 detik)
 python manage.py runserver
 ```
 
@@ -41,3 +42,17 @@ npm run dev
 | ADM-04 | Statistik rekomendasi & like, harian/mingguan | `frontend/app/admin/statistik` |
 | ADM-05 | Konfigurasi & tes koneksi API cuaca | `frontend/app/admin/pengaturan` |
 | Tambahan | Chatbox rekomendasi (Claude/Gemini/OpenAI atau tanpa AI), keranjang | `rekomendasi/chat.py`, `components/ChatBox.tsx` |
+
+## AI yang dibangun sendiri (halaman admin **Lab AI**)
+
+| Model | Teknik | Materi kuliah | Lokasi |
+|---|---|---|---|
+| Analisis sentimen ulasan | Supervised learning: Sastrawi + penanganan negasi + TF-IDF (1–2 gram) → Naive Bayes vs Logistic Regression, yang terbaik dipakai. Dievaluasi dengan akurasi, F1 makro, recall per kelas, confusion matrix, dibandingkan dengan kamus kata dan baseline | P5–P7 | `rekomendasi/sentimen_ml.py`, `sentimen.py` |
+| Sistem pakar rekomendasi | Forward chaining + certainty factor (rumus MYCIN), aturan admin + aturan pakar bawaan, mekanisme penjelasan per menu | P4 | `rekomendasi/mesin.py` |
+| Rekomendasi personal & menu mirip | Content-based filtering: TF-IDF + cosine similarity, hybrid 60/40 dengan sistem pakar, dievaluasi precision/recall/nDCG@5 | P5–P7 | `rekomendasi/cbf.py`, `evaluasi/` |
+| Keamanan alergi | Alergen menu dideteksi otomatis lalu bisa dikoreksi admin; menu beralergen disaring dari semua rekomendasi dan chat | P10 | `menu/alergen.py` |
+| Chatbox (opsional) | LLM lewat API dengan batasan dan validasi server; tanpa API key memakai pencocokan kata kunci | P7 | `rekomendasi/chat.py` |
+
+Model sentimen disimpan di `backend/model_ai/` (tidak ikut Git). Latih dari Lab AI (tombol **Latih model sekarang**)
+atau `python manage.py latih_sentimen`. Sebelum dilatih, ulasan dianalisis dengan kamus kata.
+Dataset: SmSA dari IndoNLU (Wilie dkk., 2020), 11.000 ulasan latih dan 1.260 ulasan uji.
