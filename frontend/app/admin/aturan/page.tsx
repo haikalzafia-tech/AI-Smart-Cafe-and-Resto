@@ -129,13 +129,13 @@ export default function AturanRekomendasi() {
 
   return (
     <AdminShell judul="Aturan rekomendasi">
-      <p className="max-w-3xl text-sm leading-relaxed text-[#4f6358]">
+      <p className="max-w-3xl text-sm leading-relaxed text-teks-lemah">
         Tentukan menu yang didorong saat cuaca atau jam tertentu, misalnya Ginger Honey Tea saat hujan. Tanpa aturan pun sistem
         tetap merekomendasikan berdasarkan suhu menu (hangat/dingin) dan like pelanggan. Aturan membuat menu pilihanmu naik ke
         urutan atas.
       </p>
 
-      {error && <p className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
+      {error && <p className="pesan-error">{error}</p>}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
@@ -147,7 +147,7 @@ export default function AturanRekomendasi() {
                 <input value={cariMenu} onChange={(e) => setCariMenu(e.target.value)} placeholder="Ketik nama menu" className={`${kelasInput} mt-1`} />
               </label>
               <label className="block text-sm">
-                Menu <span className="text-red-600">*</span>
+                Menu <span className="text-error">*</span>
                 <select value={menuId} onChange={(e) => setMenuId(e.target.value)} className={`${kelasInput} mt-1`} required>
                   <option value="">Pilih menu ({pilihanMenu.length})</option>
                   {pilihanMenu.map((m) => (
@@ -189,20 +189,20 @@ export default function AturanRekomendasi() {
                 {CUACA.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
               </select>
             </div>
-            {memuat && <p className="text-sm text-[#4f6358]">Memuat...</p>}
+            {memuat && <p className="text-sm text-teks-lemah">Memuat...</p>}
             {!memuat && aturan.length === 0 && (
-              <p className="text-sm leading-relaxed text-[#4f6358]">
+              <p className="text-sm leading-relaxed text-teks-lemah">
                 Belum ada aturan. Tambahkan lewat form di atas, atau isi contoh aturan dengan perintah
-                <code className="mx-1 rounded bg-[#f1f7f3] px-1.5 py-0.5">python manage.py contoh_aturan</code>
+                <code className="mx-1 rounded-tombol bg-primary-muda px-1.5 py-0.5">python manage.py contoh_aturan</code>
                 di terminal backend.
               </p>
             )}
-            <ul className="divide-y divide-[#eef5f0]">
+            <ul className="divide-y divide-garis-muda">
               {tampil.map((a) => (
                 <li key={a.id} className={`flex flex-wrap items-center gap-3 py-2.5 ${a.aktif ? "" : "opacity-50"}`}>
                   <div className="min-w-[180px] flex-1">
                     <p className="font-medium">{a.menu_nama}</p>
-                    <p className="text-xs text-[#4f6358]">
+                    <p className="text-xs text-teks-lemah">
                       {label(CUACA, a.cuaca)}, {label(WAKTU, a.waktu).toLowerCase()}
                     </p>
                   </div>
@@ -210,12 +210,12 @@ export default function AturanRekomendasi() {
                     value={a.prioritas}
                     onChange={(e) => ubah(a, { prioritas: Number(e.target.value) })}
                     aria-label={`Prioritas ${a.menu_nama}`}
-                    className="rounded-lg border border-[#d6e6dc] px-2 py-1 text-sm"
+                    className="input w-auto py-1"
                   >
                     {[1, 2, 3, 4, 5].map((p) => <option key={p} value={p}>Prioritas {p}</option>)}
                   </select>
                   <Saklar nyala={a.aktif} onUbah={() => ubah(a, { aktif: !a.aktif })} label={`Aturan ${a.menu_nama} aktif`} />
-                  <button onClick={() => setHapus(a)} className="rounded-lg px-2 py-1 text-sm text-red-600 hover:bg-red-50">Hapus</button>
+                  <button onClick={() => setHapus(a)} className="tombol tombol-teks-bahaya tombol-kecil">Hapus</button>
                 </li>
               ))}
             </ul>
@@ -224,7 +224,7 @@ export default function AturanRekomendasi() {
 
         <aside className={`${kelasKartu} h-fit space-y-3 lg:sticky lg:top-6`}>
           <h2 className="font-semibold">Coba lihat hasilnya</h2>
-          <p className="text-xs text-[#4f6358]">Pratinjau 5 menu yang akan dilihat pelanggan. Tidak dicatat ke statistik.</p>
+          <p className="text-xs text-teks-lemah">Pratinjau 5 menu yang akan dilihat pelanggan. Tidak dicatat ke statistik.</p>
           <div className="grid grid-cols-2 gap-2">
             <select value={simCuaca} onChange={(e) => setSimCuaca(e.target.value)} className={kelasInput} aria-label="Cuaca simulasi">
               {CUACA.filter((c) => c.id !== "semua").map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
@@ -236,14 +236,14 @@ export default function AturanRekomendasi() {
           </div>
           {sim && (
             <>
-              <p className="rounded-lg bg-[#f1f7f3] px-3 py-2 text-sm font-medium text-[#1f6b50]">&ldquo;{sim.judul}&rdquo;</p>
+              <p className="pesan-info font-medium">&ldquo;{sim.judul}&rdquo;</p>
               <ol className="space-y-2">
                 {sim.menu.map((m, i) => (
                   <li key={m.id} className="flex gap-3 text-sm">
-                    <span className="w-4 shrink-0 text-right text-[#4f6358]">{i + 1}</span>
+                    <span className="w-4 shrink-0 text-right text-teks-lemah">{i + 1}</span>
                     <span>
                       <span className="block font-medium">{m.nama}</span>
-                      <span className="block text-xs text-[#4f6358]">{rupiah(m.harga)}, {m.alasan}</span>
+                      <span className="block text-xs text-teks-lemah">{rupiah(m.harga)}, {m.alasan}</span>
                     </span>
                   </li>
                 ))}

@@ -15,9 +15,9 @@ type Statistik = {
 
 function Kartu({ judul, nilai }: { judul: string; nilai: number }) {
   return (
-    <div className="rounded-2xl border border-[#cfe7db] bg-white p-4 shadow-sm">
-      <p className="text-sm text-[#4f6358]">{judul}</p>
-      <p className="text-3xl font-bold text-[#1f6b50]">{nilai.toLocaleString("id-ID")}</p>
+    <div className="kartu p-4">
+      <p className="text-sm text-teks-lemah">{judul}</p>
+      <p className="text-3xl font-bold text-secondary">{nilai.toLocaleString("id-ID")}</p>
     </div>
   );
 }
@@ -29,9 +29,9 @@ function Batang({ data, label }: { data: { k: string; n: number }[]; label: (k: 
       <div className="flex h-44 min-w-max items-end gap-1.5">
         {data.map((d) => (
           <div key={d.k} className="flex w-7 flex-col items-center justify-end gap-1" title={`${label(d.k)}: ${d.n}`}>
-            <span className="text-[10px] text-[#4f6358]">{d.n || ""}</span>
-            <div className="w-full rounded-t bg-[#2f7d62]" style={{ height: `${(d.n / maks) * 120}px`, minHeight: d.n ? 3 : 1 }} />
-            <span className="text-[10px] text-[#4f6358]">{label(d.k)}</span>
+            <span className="text-xs text-teks-lemah">{d.n || ""}</span>
+            <div className="w-full rounded-t bg-primary" style={{ height: `${(d.n / maks) * 120}px`, minHeight: d.n ? 3 : 1 }} />
+            <span className="text-xs text-teks-lemah">{label(d.k)}</span>
           </div>
         ))}
       </div>
@@ -77,16 +77,16 @@ export default function Dashboard() {
     <AdminShell judul="Ringkasan kunjungan">
       <>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-[#4f6358]">Periode:</span>
+          <span className="text-sm text-teks-lemah">Periode:</span>
           {[7, 14, 30].map((h) => (
-            <button key={h} onClick={() => setHari(h)} className={`rounded-full px-3 py-1 text-sm ${hari === h ? "bg-[#2f7d62] text-white" : "border border-[#d6e6dc] bg-white"}`}>
+            <button key={h} onClick={() => setHari(h)} aria-pressed={hari === h} className="chip">
               {h} hari
             </button>
           ))}
         </div>
 
-        {error && <p className="text-red-600">{error}</p>}
-        {!data && !error && <p>Memuat data...</p>}
+        {error && <p className="pesan-error" role="alert">{error}</p>}
+        {!data && !error && <p className="text-sm text-teks-lemah" aria-busy="true">Memuat data...</p>}
 
         {data && (
           <>
@@ -97,24 +97,24 @@ export default function Dashboard() {
               <Kartu judul={`Via QR (${persenQr}%)`} nilai={data.ringkasan.periode_qr} />
             </section>
 
-            <section className="rounded-2xl border border-[#cfe7db] bg-white p-4">
-              <h2 className="mb-3 font-semibold">Kunjungan per hari</h2>
+            <section className="kartu p-4">
+              <h2 className="mb-3 font-semibold text-secondary">Kunjungan per hari</h2>
               <Batang data={data.harian.map((d) => ({ k: d.tanggal, n: d.jumlah }))} label={(k) => k.slice(8) + "/" + k.slice(5, 7)} />
             </section>
 
-            <section className="rounded-2xl border border-[#cfe7db] bg-white p-4">
-              <h2 className="mb-3 font-semibold">Jam ramai (WIB)</h2>
+            <section className="kartu p-4">
+              <h2 className="mb-3 font-semibold text-secondary">Jam ramai (WIB)</h2>
               <Batang data={data.per_jam.map((d) => ({ k: String(d.jam), n: d.jumlah }))} label={(k) => k.padStart(2, "0")} />
             </section>
 
-            <section className="rounded-2xl border border-[#cfe7db] bg-white p-4">
-              <h2 className="mb-3 font-semibold">Meja paling sering scan</h2>
+            <section className="kartu p-4">
+              <h2 className="mb-3 font-semibold text-secondary">Meja paling sering scan</h2>
               {data.meja_teratas.length === 0 ? (
-                <p className="text-sm text-[#4f6358]">Belum ada data meja.</p>
+                <p className="text-sm text-teks-lemah">Belum ada data meja.</p>
               ) : (
                 <ol className="space-y-1 text-sm">
                   {data.meja_teratas.map((m) => (
-                    <li key={m.meja} className="flex justify-between border-b border-[#eef5f0] py-1">
+                    <li key={m.meja} className="flex justify-between border-b border-garis-muda py-1">
                       <span>Meja {m.meja}</span>
                       <strong>{m.jumlah}</strong>
                     </li>

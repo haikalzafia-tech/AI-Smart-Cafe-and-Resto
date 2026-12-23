@@ -16,6 +16,7 @@ Bagian `ModelCBF` tidak menyentuh database supaya mudah diuji dan dievaluasi
 
 import re
 import threading
+import uuid
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -134,24 +135,42 @@ def gabung_skor(skor_cbf, skor_aturan, bobot_cbf=0.6):
 
 _kunci = threading.Lock()
 _model = None
+_versi_model = None
+KUNCI_VERSI = "cbf_versi_model"
+
+
+def _versi_bersama():
+    """Versi model di cache bersama. Berubah setiap kali menu disimpan/dihapus di worker mana pun."""
+    from django.core.cache import cache
+
+    versi = cache.get(KUNCI_VERSI)
+    if versi is None:
+        versi = uuid.uuid4().hex
+        cache.add(KUNCI_VERSI, versi, None)
+        versi = cache.get(KUNCI_VERSI, versi)
+    return versi
 
 
 def reset_model(**_):
-    """Dipanggil saat data menu berubah (lihat apps.py) supaya model dibangun ulang."""
+    """Dipanggil saat data menu berubah (lihat apps.py). Semua worker akan membangun ulang modelnya."""
+    from django.core.cache import cache
+
     global _model
     with _kunci:
         _model = None
+    cache.set(KUNCI_VERSI, uuid.uuid4().hex, None)
 
 
 def model_terkini():
-    """Model CBF untuk semua menu non-alkohol. Dibangun sekali lalu disimpan di memori."""
-    global _model
+    """Model CBF untuk semua menu non-alkohol. Disimpan di memori, dibangun ulang kalau versinya berubah."""
+    global _model, _versi_model
+    versi = _versi_bersama()
     with _kunci:
-        if _model is None:
+        if _model is None or _versi_model != versi:
             from menu.models import Menu
 
             semua = Menu.objects.filter(beralkohol=False).exclude(kategori__in=["alkohol", "lainnya"])
-            _model = ModelCBF(semua)
+            _model, _versi_model = ModelCBF(semua), versi
         return _model
 
 

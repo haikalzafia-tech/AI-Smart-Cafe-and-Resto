@@ -4,6 +4,7 @@ import { type ReactNode } from "react";
 import { useMeja } from "./components/WajibScan";
 import Image from "next/image";
 import Link from "next/link";
+import { Kilau, useKartu3D } from "./components/Kartu3D";
 import { useKeranjang } from "./components/Keranjang";
 import CuacaNavbar from "./components/CuacaNavbar";
 
@@ -55,32 +56,11 @@ const HiasanDaun = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 120 120" className={className} fill="currentColor" aria-hidden="true">
     <path d="M20 110C14 62 44 26 100 16c6 52-24 88-80 94Z" />
     <path d="M10 70C6 44 22 24 50 18c3 28-12 46-40 52Z" opacity="0.7" />
-    <path d="M24 108C46 78 66 56 92 32" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
-/* ---------- Tema warna kartu ---------- */
-const TEMA = {
-  hijau: {
-    kartu: "border-[#cfe7db] bg-[linear-gradient(135deg,#e6f4ec_0%,#f7fcf9_100%)] hover:shadow-[0_14px_30px_-10px_rgba(47,125,98,0.35)]",
-    ikon: "bg-[#2f7d62]",
-    daun: "text-[#2f7d62]/15",
-  },
-  oranye: {
-    kartu: "border-[#f3dcc3] bg-[linear-gradient(135deg,#fcebd9_0%,#fffaf4_100%)] hover:shadow-[0_14px_30px_-10px_rgba(217,138,61,0.4)]",
-    ikon: "bg-[#d98a3d]",
-    daun: "text-[#d98a3d]/20",
-  },
-  pink: {
-    kartu: "border-[#f4d3e1] bg-[linear-gradient(135deg,#fbe4ee_0%,#fff8fb_100%)] hover:shadow-[0_14px_30px_-10px_rgba(194,51,111,0.35)]",
-    ikon: "bg-[#c2336f]",
-    daun: "text-[#c2336f]/15",
-  },
-} as const;
-
 type KartuProps = {
   href: string;
-  tema: keyof typeof TEMA;
   ikon: ReactNode;
   judul: string;
   deskripsi: string;
@@ -88,40 +68,40 @@ type KartuProps = {
   delay: number;
 };
 
-function Kartu({ href, tema, ikon, judul, deskripsi, eksternal, delay }: KartuProps) {
-  const t = TEMA[tema];
-  const kelas = `group relative flex min-h-[170px] flex-col gap-1.5 overflow-hidden rounded-2xl border p-5 animate-fade-up transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f7d62] ${t.kartu}`;
+/* Semua kartu aksi memakai satu gaya yang sama (warna brand), dibedakan oleh ikon dan judul */
+function Kartu({ href, ikon, judul, deskripsi, eksternal, delay }: KartuProps) {
+  const tilt = useKartu3D<HTMLAnchorElement>();
+  const kelas = "kartu kartu-3d group relative flex min-h-[160px] flex-col gap-1.5 p-5";
 
   const isi = (
     <>
-      <HiasanDaun
-        className={`pointer-events-none absolute -right-3 -top-3 h-28 w-28 origin-bottom-left animate-sway ${t.daun}`}
-      />
-      <span
-        className={`relative mb-2 grid h-12 w-12 place-items-center rounded-full text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${t.ikon}`}
-      >
-        {ikon}
+      {/* Hiasan & kilau dipotong di lapisan sendiri, supaya kartu tetap bisa 3D (overflow-hidden mematikan efek 3D) */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-kartu">
+        <HiasanDaun className="absolute -right-3 -top-3 h-24 w-24 text-primary/10" />
       </span>
-      <span className="relative text-[1.05rem] font-bold text-[#1f3a2e]">{judul}</span>
-      <span className="relative max-w-[26ch] text-[0.82rem] leading-relaxed text-[#4f6358]">
-        {deskripsi}
-      </span>
-      <span className="absolute bottom-4 right-4 grid h-9 w-9 place-items-center rounded-full bg-[#2f7d62] text-white shadow transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#256650]">
+      <Kilau />
+      <span className="lapisan-depan relative mb-2 grid h-12 w-12 place-items-center rounded-full bg-primary text-white shadow-md">{ikon}</span>
+      <span className="lapisan-tengah relative text-lg font-semibold text-secondary">{judul}</span>
+      <span className="lapisan-tengah relative max-w-[28ch] text-sm leading-relaxed text-teks-lemah">{deskripsi}</span>
+      <span className="lapisan-depan absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-primary-muda text-primary-hover transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
         <IkonPanah />
       </span>
     </>
   );
 
-  const style = { animationDelay: `${delay}ms` };
-
-  return eksternal ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={kelas} style={style}>
-      {isi}
-    </a>
-  ) : (
-    <Link href={href} className={kelas} style={style}>
-      {isi}
-    </Link>
+  return (
+    <div className="kartu-3d-wadah animate-fade-up" style={{ animationDelay: `${delay}ms` }}>
+      {eksternal ? (
+        <a {...tilt} href={href} target="_blank" rel="noopener noreferrer" className={kelas}>
+          {isi}
+          <span className="sr-only"> (membuka tab baru)</span>
+        </a>
+      ) : (
+        <Link {...tilt} href={href} className={kelas}>
+          {isi}
+        </Link>
+      )}
+    </div>
   );
 }
 
@@ -131,9 +111,9 @@ export default function Home() {
   const { jumlah: jumlahKeranjang } = useKeranjang();
 
   return (
-    <div className="min-h-screen bg-[#f6faf7] text-[#1f2a23]">
+    <div className="min-h-screen bg-krem text-teks">
       {/* Navbar */}
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#e1ece5] bg-white/90 px-3.5 py-2.5 backdrop-blur animate-fade-in sm:px-6 sm:py-3">
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-garis-muda bg-white/95 px-4 py-2 backdrop-blur sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5">
           <Image
             src="/logo.png"
@@ -141,11 +121,11 @@ export default function Home() {
             width={44}
             height={44}
             priority
-            className="h-11 w-11 shrink-0 rounded-lg object-contain transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105"
+            className="h-11 w-11 shrink-0 rounded-tombol object-contain"
           />
           <span className="flex flex-col leading-tight">
-            <strong className="text-lg font-bold text-[#1f6b50]">Treehouse</strong>
-            <small className="hidden text-xs font-medium text-[#2f7d62] sm:block">
+            <strong className="font-judul text-xl font-bold text-secondary">Treehouse</strong>
+            <small className="hidden text-sm text-teks-lemah sm:block">
               Cafe and Resto
             </small>
           </span>
@@ -156,21 +136,21 @@ export default function Home() {
           <CuacaNavbar />
 
           {/* Meja (dari QR, tidak bisa diubah) */}
-          <div className="flex items-center gap-1.5 rounded-xl border border-[#d6e6dc] bg-white px-3 py-2 text-[#2f7d62] shadow-sm">
+          <div className="tombol tombol-garis tombol-kecil pointer-events-none text-primary">
             <IkonLokasi />
-            <span className="text-sm font-medium text-[#1f3a2e]">Meja {sesi?.nomor}</span>
+            <span className="text-teks">Meja {sesi?.nomor}</span>
           </div>
 
           {/* Keranjang */}
           <Link
             href="/keranjang"
-            aria-label="Keranjang"
-            className="relative grid h-11 w-11 place-items-center rounded-full text-[#1f6b50] transition hover:scale-110 hover:bg-[#e6f4ec]"
+            aria-label={`Keranjang, ${jumlahKeranjang} item`}
+            className="tombol tombol-hantu tombol-ikon relative text-secondary"
           >
             <IkonKeranjang />
             <span
               key={jumlahKeranjang}
-              className="absolute right-0 top-0 grid h-[18px] min-w-[18px] animate-pop place-items-center rounded-full bg-[#1f6b50] px-1 text-[0.68rem] font-bold text-white"
+              className="absolute -right-1 -top-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-primary px-1 text-xs font-bold text-white"
             >
               {jumlahKeranjang}
             </span>
@@ -194,20 +174,15 @@ export default function Home() {
             aria-hidden="true"
           />
           <div className="relative mx-auto w-full max-w-[1100px]">
-            <p
-              className="mb-1 inline-block animate-slide-right border-b border-white/80 font-script text-3xl leading-none sm:text-4xl"
-              style={{ animationDelay: "150ms" }}
-            >
-              Welcome to
-            </p>
+            <p className="mb-2 animate-fade-up text-sm font-medium uppercase tracking-[0.2em] text-white/90">Welcome to</p>
             <h1
-              className="mb-3 animate-slide-right text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.1] tracking-tight drop-shadow"
+              className="mb-3 animate-fade-up font-judul text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.1] text-white drop-shadow"
               style={{ animationDelay: "300ms" }}
             >
               Treehouse Cafe and Resto
             </h1>
             <p
-              className="max-w-[55ch] animate-slide-right leading-relaxed text-white/95 drop-shadow"
+              className="max-w-[55ch] animate-fade-up leading-relaxed text-white/95 drop-shadow"
               style={{ animationDelay: "450ms" }}
             >
 The only tree house cafe in Batam, Back to nature, elevated with elegance, Stunning seaside views & beautiful handcrafted.
@@ -219,7 +194,6 @@ The only tree house cafe in Batam, Back to nature, elevated with elegance, Stunn
         <section className="mx-auto grid max-w-[1100px] grid-cols-1 gap-4 p-4 sm:p-6 md:grid-cols-3 md:gap-5">
           <Kartu
             href="/menu"
-            tema="hijau"
             ikon={<IkonMenu />}
             judul="Lihat Menu"
             deskripsi="Temukan menu favoritmu dengan rekomendasi terbaik."
@@ -227,7 +201,6 @@ The only tree house cafe in Batam, Back to nature, elevated with elegance, Stunn
           />
           <Kartu
             href="/review"
-            tema="oranye"
             ikon={<IkonBintang />}
             judul="Beri Ulasan / Review"
             deskripsi="Bagikan pengalamanmu di Treehouse."
@@ -235,7 +208,6 @@ The only tree house cafe in Batam, Back to nature, elevated with elegance, Stunn
           />
           <Kartu
             href="https://www.instagram.com/treehousecafeandresto/"
-            tema="pink"
             ikon={<IkonInstagram />}
             judul="Instagram"
             deskripsi="Ikuti kami di Instagram untuk info terbaru."

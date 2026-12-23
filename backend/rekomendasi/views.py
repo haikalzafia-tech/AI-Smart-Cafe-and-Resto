@@ -11,7 +11,7 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
 
-from meja.models import Meja
+from meja.sesi import batasi, meja_dari_token
 from menu.models import Menu, Reaksi
 from menu.serializers import MenuSerializer
 
@@ -32,19 +32,8 @@ def publik(view):
 
 
 def meja_dari_kode(kode):
-    kode = str(kode or "").strip()
-    return Meja.objects.filter(kode=kode, aktif=True).first() if kode else None
-
-
-def batasi(kunci, maks, detik):
-    """Rate limit sederhana. True kalau masih boleh."""
-    cache.add(kunci, 0, detik)
-    try:
-        jumlah = cache.incr(kunci)
-    except ValueError:
-        cache.set(kunci, 1, detik)
-        jumlah = 1
-    return jumlah <= maks
+    """`kode` dari frontend adalah token sesi hasil scan (lihat meja/sesi.py)."""
+    return meja_dari_token(kode)
 
 
 def info_waktu():
@@ -185,15 +174,15 @@ def rekomendasi_personal(request):
 def chat(request):
     meja = meja_dari_kode(request.data.get("kode"))
     if meja is None:
-        return Response({"detail": "Scan QR meja dulu untuk memakai chat."}, status=403)
+        return Response({"detail": "Sesi meja berakhir. Scan QR meja dulu untuk memakai chat."}, status=403)
     pesan = str(request.data.get("pesan", "")).strip()[:500]
     if not pesan:
         return Response({"detail": "Pesan tidak boleh kosong."}, status=400)
     if not batasi(f"chat:{meja.nomor}", 25, 600):
         return Response({"detail": "Terlalu banyak pesan. Coba lagi beberapa menit lagi."}, status=429)
 
-    riwayat = []
-    for r in (request.data.get("riwayat") or [])[-8:]:
+    riwayat, mentah = [], request.data.get("riwayat")
+    for r in (mentah if isinstance(mentah, list) else [])[-8:]:
         if isinstance(r, dict) and r.get("peran") in ("tamu", "asisten") and str(r.get("teks", "")).strip():
             riwayat.append({"peran": r["peran"], "teks": str(r["teks"])[:500]})
     while riwayat and riwayat[0]["peran"] != "tamu":
@@ -254,7 +243,7 @@ def kirim_ulasan(request):
     """PLG-05: ulasan dari pelanggan yang sudah scan QR."""
     meja = meja_dari_kode(request.data.get("kode"))
     if meja is None:
-        return Response({"detail": "Scan QR meja dulu untuk memberi ulasan."}, status=403)
+        return Response({"detail": "Sesi meja berakhir. Scan QR meja dulu untuk memberi ulasan."}, status=403)
     try:
         rating = int(request.data.get("rating"))
     except (TypeError, ValueError):
