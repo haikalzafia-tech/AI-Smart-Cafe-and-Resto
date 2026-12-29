@@ -28,13 +28,13 @@ ALERGEN = {
         "label": "Seafood",
         "kata": ["seafood", "udang", "shrimp", "prawn", "cumi", "squid", "calamari", "scallop", "kerang", "clam",
                  "mussel", "crab", "kepiting", "lobster", "ikan", "fish", "salmon", "tuna", "dory", "kakap", "teri",
-                 "anchovy", "oyster", "tiram"],
+                 "anchovy", "anchovies", "oyster", "tiram", "sotong", "otak"],
     },
     "gluten": {
         "label": "Gluten",
         "kata": ["bread", "roti", "toast", "pasta", "spaghetti", "fettuccine", "penne", "mie", "noodle", "ramen",
                  "udon", "pizza", "burger", "sandwich", "croissant", "cake", "waffle", "pancake", "crispy",
-                 "tepung", "flour", "dumpling", "pisang goreng", "cookies", "brownie", "lasagna", "bun"],
+                 "tepung", "flour", "dumpling", "pisang goreng", "cookies", "brownie", "lasagna", "bun", "crouton"],
     },
 }
 

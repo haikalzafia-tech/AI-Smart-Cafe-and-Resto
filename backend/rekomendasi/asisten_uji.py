@@ -16,6 +16,10 @@ def _kopi(m):
     return m.kategori == "minuman" and "kopi" in m.tag
 
 
+def _ada_best_seller():
+    return any(x.best_seller for x in asisten.indeks_terkini().menu.values())
+
+
 KASUS = [
     # (kalimat, apa yang diuji, syarat setiap menu, maksud yang diharapkan)
     ("kopi", "jenis menu", _kopi, "rekomendasi"),
@@ -32,7 +36,7 @@ KASUS = [
     ("lagi kedinginan nih", "suasana hati", lambda m: m.suhu in ("hangat", "fleksibel"), "rekomendasi"),
     ("mie pedas", "jenis + rasa", lambda m: "mie" in m.tag and "pedas" in m.tag, "rekomendasi"),
     ("mi kuah", "jenis + ciri", lambda m: "mie" in m.tag and "berkuah" in m.tag, "rekomendasi"),
-    ("nasi ayam di bawah 50rb", "dua syarat + harga", lambda m: "nasi" in m.tag and "ayam" in m.tag and m.harga <= 50000, "rekomendasi"),
+    ("nasi ayam di bawah 60rb", "dua syarat + harga", lambda m: "nasi" in m.tag and "ayam" in m.tag and m.harga <= 60000, "rekomendasi"),
     ("nasgor", "singkatan", lambda m: "nasi goreng" in m.nama_l, "rekomendasi"),
     ("ga suka seafood, mau nasi", "negasi + jenis", lambda m: "nasi" in m.tag and "seafood" not in m.tag, "rekomendasi"),
     ("seafood tapi ga pedes", "negasi rasa", lambda m: "seafood" in m.tag and "pedas" not in m.tag, "rekomendasi"),
@@ -72,6 +76,10 @@ KASUS = [
     ("aku alergi daging → mau nasi", "percakapan: pantangan diingat",
      lambda m: "nasi" in m.tag and not ({"sapi", "ayam", "kambing", "bebek"} & m.tag), "rekomendasi"),
     ("password wifi apa", "di luar topik", lambda m: False, "luar_topik"),
+    ("aku alergi bawang", "alergi di luar data bahan → tanya waiter", lambda m: False, "alergi_asing"),
+    ("allergic to garlic", "alergi (Inggris), bukan minta menu bergarlic", lambda m: False, "alergi_asing"),
+    ("aku alergi", "alergi tanpa keterangan → ditanya", lambda m: False, "alergi_tanya"),
+    ("menu best seller apa aja?", "menu terlaris", lambda m: m.best_seller or not _ada_best_seller(), "rekomendasi"),
 ]
 
 

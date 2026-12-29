@@ -344,6 +344,31 @@ class AsistenTest(TestCase):
         self.assertEqual(r["konteks"]["alergi"], ["seafood"])
         self.assertNotIn("seafood, seafood", r["balasan"])
 
+    def test_alergi_di_luar_data_diarahkan_ke_waiter(self, *_):
+        for kalimat in ("aku alergi bawang", "aku alergi merica tolong rekomendasikan menu", "ga bisa makan bawang putih",
+                        "allergic to garlic", "saya alergi jamur dan nanas"):
+            r, menu = self.tanya(kalimat)
+            self.assertEqual((r["maksud"], menu), ("alergi_asing", []), kalimat)
+            self.assertIn("waiter", r["balasan"], kalimat)
+        r, _ = self.tanya("ga bisa makan bawang dan seafood")        # yang dikenal tetap dicatat
+        self.assertIn("seafood", r["konteks"]["hindari"])
+        self.assertEqual(r["konteks"]["alergi_asing"], ["bawang"])
+        r2, menu2 = self.tanya("mau nasi", konteks=r["konteks"])       # pesan berikutnya: menu aman + pengingat
+        self.assertTrue(menu2 and not any("seafood" in m.tag for m in menu2))
+        self.assertIn("bawang", r2["penutup"])
+        r3, menu3 = self.tanya("I am allergic to onion, any coffee?")
+        self.assertEqual(r3["maksud"], "alergi_asing")
+        self.assertNotIn("kopi", r3["konteks"].get("hindari", []))
+
+    def test_alergi_tanpa_keterangan_ditanya(self, *_):
+        r, menu = self.tanya("aku alergi")
+        self.assertEqual((r["maksud"], menu), ("alergi_tanya", []))
+        r2, menu2 = self.tanya("susu", konteks=r["konteks"])           # jawaban = alergi, bukan minta susu
+        self.assertEqual(r2["konteks"]["alergi"], ["susu"])
+        self.assertTrue(menu2 and not any("susu" in m.alergen for m in menu2))
+        r3, _ = self.tanya("bawang", konteks=self.tanya("aku alergi")[0]["konteks"])
+        self.assertEqual(r3["maksud"], "alergi_asing")
+
     def test_keranjang_tanpa_menu_jelas(self, *_):
         r, menu = self.tanya("masukin ke keranjang")
         self.assertEqual((r["maksud"], menu, r["aksi"]), ("keranjang_bingung", [], {}))

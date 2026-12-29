@@ -66,11 +66,14 @@ FRASA = {
     "gak suka": "tidak", "tidak mau": "tidak", "tidak usah": "tidak", "tidak perlu": "tidak", "jangan ada": "tidak",
     "dark chocolate": "cokelat", "lava cake": "lava_cake", "light bites": "snack", "finger food": "snack",
     "pasta carbonara": "carbonara", "tom yum": "tom yam", "intoleran laktosa": "alergi susu",
-    "lactose intolerant": "alergi susu", "allergic to": "alergi",
+    "lactose intolerant": "alergi susu", "allergic to": "alergi", "ga jadi": "batal", "gak jadi": "batal",
+    "nggak jadi": "batal", "tidak jadi": "batal", "enggak jadi": "batal", "gk jadi": "batal", "g jadi": "batal",
     "show me others": "lainnya", "lihat lainnya": "lainnya", "cheaper ones": "lebih_murah", "cheaper": "lebih_murah",
     "iced please": "es", "hot please": "hangat", "and a drink": "minuman", "any snacks": "snack",
     "something similar": "mirip", "yang mirip": "mirip", "yang serupa": "mirip", "similar": "mirip",
     "sejenis": "mirip", "something fresh": "segar", "best sellers": "terlaris", "menu terlaris": "terlaris",
+    "bestseller": "terlaris", "nasi putih": "nasi_putih", "nasi putihnya": "nasi_putih",
+    "white rice": "nasi_putih", "plain rice": "nasi_putih", "steamed rice": "nasi_putih",
 }
 
 NEGASI = {"tidak", "tanpa", "jangan", "bukan", "non", "anti", "ogah", "kecuali", "selain", "hindari", "skip", "kurang",
@@ -105,7 +108,7 @@ LUAR_TOPIK = {
     "rokok": "area merokok", "merokok": "area merokok",
 }
 UMUM = {
-    "mau", "yang", "saja", "dong", "banget", "untuk", "aku", "saya", "gue", "gua", "gw", "kita", "kami", "minta", "tolong",
+    "mau", "batal", "deh", "yaudah", "lauk", "lauknya", "yang", "saja", "dong", "banget", "untuk", "aku", "saya", "gue", "gua", "gw", "kita", "kami", "minta", "tolong",
     "rekomendasi", "rekomendasiin", "rekomen", "rekom", "saranin", "sarankan", "saran", "kasih", "coba", "cari", "carikan",
     "pesan", "order", "menu", "apa", "ada", "punya", "enak", "dengan", "pakai", "cocok", "pas", "sekarang", "lagi", "nih",
     "dulu", "the", "a", "an", "some", "something", "please", "want", "would", "like", "can", "you", "me", "i", "for",
@@ -126,7 +129,8 @@ UMUM = {
 KATA_INGGRIS = {"i", "want", "something", "please", "recommend", "the", "some", "any", "can", "you", "me", "would",
                 "like", "with", "without", "under", "below", "cheap", "drink", "food", "what", "is", "good", "have",
                 "and", "or", "spicy", "sweet", "cold", "hot", "coffee", "tea", "need", "hungry", "thirsty", "give",
-                "show", "much", "how", "price", "do", "for", "a", "an", "it", "this", "that"}
+                "show", "much", "how", "price", "do", "for", "a", "an", "it", "this", "that", "allergic", "allergy",
+                "to", "my", "am", "eat", "can't", "don't", "avoid", "garlic", "onion", "pepper"}
 KATA_INDONESIA = {"mau", "yang", "aku", "saya", "dong", "pengen", "tidak", "ga", "gak", "minta", "kopi", "teh",
                   "di", "bawah", "harga", "berapa", "ada", "apa", "dan", "sama", "buat", "untuk", "lagi", "nih",
                   "banget", "pedas", "manis", "dingin", "hangat", "murah", "makan", "minum", "kak"}
@@ -178,6 +182,7 @@ DAFTAR_KONSEP = [
     Konsep("snow_ice", "snow ice", "snow ice", "bentuk", lambda m: _sub(m, "snow ice"), "dessert"),
     # ---- makanan ----
     Konsep("mie", "mie", "noodles", "bentuk", lambda m: "mie" in m.tag, "makanan"),
+    Konsep("nasi_putih", "nasi putih", "white rice", "bentuk", lambda m: _nama(m, "white rice"), "makanan"),
     Konsep("nasi", "nasi", "rice", "bentuk", lambda m: m.kategori == "makanan" and "nasi" in m.tag, "makanan"),
     Konsep("nasi_goreng", "nasi goreng", "fried rice", "bentuk", lambda m: _nama(m, "nasi goreng"), "makanan"),
     Konsep("rice_bowl", "rice bowl", "rice bowl", "bentuk", lambda m: _nama(m, "rice bowl"), "makanan"),
@@ -243,7 +248,7 @@ KATA_KONSEP = {
     "jus": "jus", "juice": "jus", "jusnya": "jus", "mocktail": "mocktail", "moktail": "mocktail",
     "soda": "soda", "sprite": "soda", "cola": "soda", "coca": "soda", "coke": "soda", "fanta": "soda",
     "blend": "blend", "milkshake": "blend", "shake": "blend", "frappe": "blend", "smoothie": "blend",
-    "smoothies": "blend", "air_putih": "air_putih",
+    "smoothies": "blend", "air_putih": "air_putih", "nasi_putih": "nasi_putih",
     "kue": "kue", "cake": "kue", "kek": "kue", "lava_cake": "lava_cake", "es_krim": "es_krim", "gelato": "es_krim", "snow_ice": "snow_ice",
     "bingsu": "snow_ice", "bingsoo": "snow_ice",
     "mie": "mie", "noodle": "mie", "noodles": "mie", "ramen": "mie", "udon": "mie", "bakmi": "mie",
@@ -334,6 +339,48 @@ for _kode, _data in ALERGEN.items():
             ALERGI_KATA.setdefault(_k, _kode)
 ALERGI_KATA.update({"laktosa": "susu", "lactose": "susu", "dairy": "susu", "nut": "kacang", "nuts": "kacang",
                     "shellfish": "seafood", "gandum": "gluten", "terigu": "gluten", "wheat": "gluten"})
+
+# Pantangan di luar data kita (bawang, merica, wijen, ...): tidak bisa dijamin → arahkan ke waiter
+PEMICU_PANTANG = {"alergi", "allergy", "allergic", "alergic", "pantang", "pantangan", "hindari", "menghindari", "avoid",
+                  "intoleran"}
+SAMBUNG_PANTANG = {"sama", "dengan", "terhadap", "ke", "to", "pada", "dan", "atau", "maupun", "and", "or", "juga",
+                   "makan", "minum", "konsumsi", "mengonsumsi", "eat", "have", "kena", "punya", "of", "jenis", "semua",
+                   "parah", "banget", "sekali", "bgt", "berat", "ringan", "dikit", "sedikit", "akut", "serius", "sangat",
+                   "kalau", "kalo", "yang", "ada", "any", "kayak", "seperti"}
+INTENSITAS_ALERGI = {"parah", "banget", "sekali", "bgt", "berat", "ringan", "dikit", "sedikit", "akut", "serius", "sangat"}
+
+
+def _pantangan_asing(token, nama_menu=()):
+    """'aku alergi bawang putih dan merica' → ['bawang putih', 'merica'] (bahan yang tidak ada di data alergen kita)."""
+    hasil = []
+    for i, w in enumerate(token):
+        mulai = None
+        if w in PEMICU_PANTANG:
+            mulai = i + 1
+        elif w == "tidak" and i + 1 < len(token) and token[i + 1] in ("bisa", "boleh", "dapat", "makan", "minum", "tahan",
+                                                                       "konsumsi", "mengonsumsi"):
+            mulai = i + 2
+        elif w in ("can't", "cant", "don't", "dont", "cannot") and i + 1 < len(token) and token[i + 1] in ("eat", "have"):
+            mulai = i + 2
+        if mulai is None:
+            continue
+        frasa = []
+        for x in token[mulai:mulai + 7]:
+            dikenal = x in ALERGI_KATA or x in KATA_KONSEP or x in PREFERENSI or x == "daging"
+            if x in SAMBUNG_PANTANG or dikenal:
+                if frasa:
+                    hasil.append(" ".join(frasa))
+                    frasa = []
+                continue
+            berhenti = (x in UMUM or x in SAPAAN or x in TERIMA_KASIH or x in KATA_MINTA or x in NEGASI or x in PEMICU_PANTANG
+                        or x.isdigit() or len(x) < 3 or x in PEMISAH)
+            if berhenti or len(frasa) >= 2:
+                break
+            frasa.append(x)
+        if frasa:
+            hasil.append(" ".join(frasa))
+    return list(dict.fromkeys(hasil))
+
 
 KOSAKATA = (set(KATA_KONSEP) | set(PREFERENSI) | set(SUASANA) | SAPAAN | TERIMA_KASIH | NEGASI | set(LUAR_TOPIK)
             | {"alergi", "lainnya", "lebih_murah", "lebih_mahal", "berapa", "harga", "mirip"})
@@ -535,6 +582,7 @@ class Pemahaman:
     tanya_ada: bool = False
     hindari: list = field(default_factory=list)
     hindari_baru: list = field(default_factory=list)
+    alergi_asing: list = field(default_factory=list)
 
 
 def _angka(teks, akhiran):
@@ -717,6 +765,10 @@ def pahami(pesan, indeks=None):
                     break
     p.alergi = list(dict.fromkeys(p.alergi))
 
+    # --- pantangan yang tidak ada di data kita (bawang, merica, ...) ---
+    p.alergi_asing = _pantangan_asing(token, nama_menu)
+    kata_pantang = {x for f in p.alergi_asing for x in f.split()}
+
     # --- pecah menjadi segmen permintaan + kenali negasi ---
     grup = [Grup()]
     neg_sisa = 0
@@ -726,9 +778,16 @@ def pahami(pesan, indeks=None):
         if w in ("alergi", "allergy", "allergic", "alergic"):
             setelah_alergi = 3
             continue
+        if w in kata_pantang:
+            neg_sisa, neg_lanjut, setelah_alergi = 0, True, 0   # "bawang dan seafood": seafood tetap pantangan
+            continue
         if setelah_alergi:
             setelah_alergi -= 1
-            if w in ALERGI_KATA:
+            if w in INTENSITAS_ALERGI:
+                continue
+            if not (w in ALERGI_KATA or w in KATA_KONSEP or w in PREFERENSI or w == "daging" or w in SAMBUNG_PANTANG):
+                setelah_alergi = 0          # "alergi bawang, mau kopi": kata setelah bahan asing bukan pantangan lagi
+            elif w in ALERGI_KATA:
                 setelah_alergi = 0
                 continue
             if w in KATA_KONSEP or w in PREFERENSI or w == "daging":
@@ -802,7 +861,7 @@ def pahami(pesan, indeks=None):
                 p.asing_dekat.append(" ".join(token[idx_t:idx_t + 2]) if idx_t + 1 < len(token) and token[idx_t + 1] in KATA_KONSEP
                                      else " ".join(token[idx_t - 1:idx_t + 1]))
 
-    if POLA_PANTANGAN.search(t):
+    if POLA_PANTANGAN.search(t) or POLA_PANTANGAN.search(" ".join(token)):   # token: "ga bisa" sudah jadi "tidak bisa"
         for g in grup:
             for x in g.kecuali_konsep + [y for y in g.kecuali_pref if not y.startswith("suhu:")]:
                 if x not in p.hindari:
@@ -844,6 +903,14 @@ def pahami(pesan, indeks=None):
             if dicakup:
                 p.maksud = "info" if p.bertanya else "spesifik"
                 p.kata_asing = []
+    if p.alergi_asing:
+        # "allergic to garlic" bukan berarti minta menu bergarlic; bahan ini tidak ada di data kita → tanya waiter
+        p.menu_disebut, p.maksud, p.kata_asing = [], "alergi_asing", []
+        return p
+    if any(w in ("alergi", "allergy", "allergic", "alergic") for w in token) and not p.alergi and not p.hindari \
+            and not any(g.ada_isi() or g.kecuali_konsep or g.kecuali_pref for g in p.grup) and not p.menu_disebut:
+        p.maksud, p.kata_asing = "alergi_tanya", []      # "aku alergi" tanpa keterangan → tanya alergi apa
+        return p
     tanpa_menu = not any(g.ada_isi() for g in p.grup) and not p.menu_disebut \
         and not (p.harga_maks or p.harga_min or p.murah or p.laris or p.lanjutan or p.superlatif or p.alergi)
     if p.maksud in ("rekomendasi", "kosong", "tidak_dikenal") and tanpa_menu:
@@ -1047,6 +1114,8 @@ def susun(p, indeks, skor_pakar, skor_cbf, kemiripan, tampil_lama=(), harga_tadi
         for m in indeks.menu.values():
             if not m.tersedia or m.kategori == "lainnya":
                 continue
+            if "pendamping" in m.tag and not (g.bentuk or g.bahan):
+                continue    # nasi putih, tumis pokcoy: hanya muncul kalau tamu memang mencari jenisnya
             if (m.beralkohol or m.kategori == "alkohol") and not boleh_alkohol:
                 continue
             if not _konsep_cocok(g, m) or _melanggar(g, m):
@@ -1131,7 +1200,8 @@ def _alasan(g, m, p, alasan_pakar, s_cbf):
         bagian.append("matches your taste" if en else "sesuai seleramu")
     if m.best_seller:
         bagian.append("best seller")
-    if alasan_pakar and len(bagian) < 2 and not en and not g.suhu:
+    if alasan_pakar and len(bagian) < 2 and not en and not g.suhu \
+            and not (m.best_seller and "best seller" in alasan_pakar.lower()):
         bagian.append(alasan_pakar[0].lower() + alasan_pakar[1:])
     return ", ".join(dict.fromkeys(bagian))[:90]
 
@@ -1471,6 +1541,12 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
 
     mulai = time.perf_counter()
     indeks = indeks_terkini()
+    if isinstance(konteks, dict) and konteks.get("menunggu") == "alergi":
+        # bot baru saja bertanya "alerginya apa?": jawaban pendek "susu" / "bawang" berarti alergi, bukan pesanan
+        kata = re.findall(r"[a-z']+", pesan.lower())
+        if 0 < len(kata) <= 5 and not (set(kata) & (KATA_MINTA | NEGASI | TERIMA_KASIH | SAPAAN | PEMICU_PANTANG
+                                                     | {"ga", "gak", "nggak", "enggak", "engga", "batal", "jadi"})):
+            pesan = "alergi " + pesan
     p = pahami(pesan, indeks)
     p.alergi = list(dict.fromkeys(list(alergi_ui) + p.alergi))
     p = gabung_konteks(p, konteks or {})
@@ -1484,6 +1560,9 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
             daftar = g.kecuali_pref if x in LABEL_PREF else g.kecuali_konsep
             if x not in daftar:
                 daftar.append(x)
+    asing_lama = [x for x in ((konteks or {}).get("alergi_asing") or []) if isinstance(x, str) and 0 < len(x) <= 40][:5]
+    asing_baru = [x for x in p.alergi_asing if x not in asing_lama]
+    alergi_asing = list(dict.fromkeys(asing_lama + p.alergi_asing))[:5]
     fokus = (konteks or {}).get("fokus")
     if p.mirip and isinstance(fokus, int) and fokus in indeks.menu and not p.menu_disebut:
         p.menu_disebut, p.maksud = [fokus], "spesifik"
@@ -1517,6 +1596,8 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
     konteks_baru = {"alergi": p.alergi, "bahasa": p.bahasa}
     if p.hindari:
         konteks_baru["hindari"] = p.hindari
+    if alergi_asing:
+        konteks_baru["alergi_asing"] = alergi_asing
     if p.umur or isinstance((konteks or {}).get("umur") if isinstance(konteks, dict) else None, int):
         konteks_baru["umur"] = p.umur or konteks.get("umur")
 
@@ -1554,7 +1635,8 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
         p.mahal = p.mahal or p.superlatif == "termahal"
         if p.maksud in ("kosong", "tidak_dikenal"):
             p.maksud, p.kata_asing = "rekomendasi", []
-    if p.obrolan == "bingung" and p.maksud in ("kosong", "tidak_dikenal", "rekomendasi") and not ada_jenis_baru and not alur:
+    if p.obrolan == "bingung" and p.maksud in ("kosong", "tidak_dikenal", "rekomendasi") and not ada_jenis_baru and not alur \
+            and not (p.laris or p.murah or p.harga_maks):
         p.maksud, p.kata_asing = "bingung", []
 
     # --- umur & minuman beralkohol (khusus 21+) ---
@@ -1743,6 +1825,18 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
         hasil_teks = gaya.teks_umur(umur, en) + (" Is there anything I can find for you?" if en
                                                else " Ada menu yang mau aku carikan?")
         saran = ["Mocktail", "Juice", "Coffee"] if en else ["Mocktail segar", "Jus buah", "Kopi buat santai"]
+    elif p.maksud == "alergi_tanya":
+        konteks_baru["menunggu"] = "alergi"
+        hasil_teks = ("Sure. What are you allergic to? For example milk, egg, nuts, seafood or gluten, and I'll hide dishes "
+                      "that contain it." if en else
+                      "Boleh, Kak. Alerginya apa ya? Misalnya susu, telur, kacang, seafood, atau gluten, nanti menu yang "
+                      "mengandung itu aku sembunyikan.")
+        saran = ["Milk allergy", "Nut allergy", "Seafood allergy"] if en else ["Alergi susu", "Alergi kacang", "Alergi seafood"]
+    elif p.maksud == "alergi_asing":
+        dicatat = [ALERGEN[a]["label"].lower() for a in p.alergi if a in ALERGEN] + [
+            LABEL_PREF.get(x, KONSEP[x].label if x in KONSEP else x) for x in p.hindari_baru]
+        hasil_teks = gaya.teks_alergi_asing(asing_baru or p.alergi_asing, dicatat, en)
+        saran = ["Recommend something", "Coffee"] if en else ["Menu yang paling direkomendasikan", "Kopi buat santai"]
     elif p.maksud == "tidak_paham":
         hasil_teks = gaya.teks_tidak_paham(en=en, ngawur_=True)
         saran = ["Best sellers", "Coffee", "I'm hungry"] if en else ["Menu yang paling direkomendasikan", "Kopi buat santai",
@@ -1895,6 +1989,8 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
             susulan.append(gaya.teks_pemesanan(p.pemesanan, en, susulan=True))
         elif p.pajak:
             susulan.append(gaya.teks_pajak(en))
+    if menu_ids and alergi_asing and p.maksud != "alergi_asing":
+        susulan.append(gaya.pengingat_alergi_asing(alergi_asing, en))
     if not menu_ids:  # tidak ada kartu menu: susulan langsung di balasan
         bagian += susulan
         susulan = []

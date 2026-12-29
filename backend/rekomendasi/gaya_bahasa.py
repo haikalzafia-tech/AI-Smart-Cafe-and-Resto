@@ -277,6 +277,33 @@ def teks_alkohol_ditolak(umur=0, anak=False, en=False):
             "khusus untuk 21 tahun ke atas. Sebagai gantinya, ini minuman segar tanpa alkohol:")
 
 
+def _daftar(xs, en=False):
+    xs = list(xs)
+    if len(xs) <= 1:
+        return "".join(xs)
+    return ", ".join(xs[:-1]) + (" and " if en else " dan ") + xs[-1]
+
+
+def teks_alergi_asing(bahan, dicatat=(), en=False):
+    """Pantangan yang tidak ada di data bahan kita (bawang, merica, ...): jujur, jangan tebak, arahkan ke waiter."""
+    b = _daftar(bahan, en)
+    if en:
+        awal = f"Noted, I'll avoid {_daftar(dicatat, en)}. " if dicatat else "Thanks for telling me. "
+        return (awal + f"I'm sorry, I don't have ingredient details down to {b} yet, so I can't guarantee which dishes "
+                "are free of it. To be safe, please ask our nearest waiter. They can check with the kitchen for you.")
+    awal = f"Baik, Kak, {_daftar(dicatat)} sudah aku catat. " if dicatat else "Terima kasih sudah memberi tahu, Kak. "
+    return (awal + f"Mohon maaf, untuk alergi {b} aku belum punya data bahan sampai sedetail itu, jadi aku tidak bisa "
+            "memastikan menu mana yang aman. Biar tidak berisiko, tanyakan langsung ke waiter terdekat ya, "
+            "mereka bisa cek ke dapur.")
+
+
+def pengingat_alergi_asing(bahan, en=False):
+    b = _daftar(bahan, en)
+    if en:
+        return f"About your {b} allergy, please confirm with our waiter before ordering."
+    return f"Untuk alergi {b}, tetap pastikan ke waiter dulu ya, Kak, sebelum pesan."
+
+
 def teks_umur(umur, en=False):
     if en:
         return f"Got it, thanks! Since you're {umur}, I won't show alcoholic drinks." if umur < 21 else "Got it, thanks for letting me know."
