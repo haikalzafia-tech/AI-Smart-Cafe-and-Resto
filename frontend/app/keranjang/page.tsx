@@ -85,6 +85,9 @@ export default function HalamanKeranjang() {
               <span className="font-judul text-2xl font-bold text-secondary">{rupiah(total)}</span>
             </div>
             <p className="mt-1 text-sm text-teks-lemah">Belum termasuk pajak dan service.</p>
+            <p className="mt-2 rounded-tombol bg-primary-muda px-3 py-2 text-sm text-secondary">
+              Pemesanan belum bisa langsung lewat web. Tunjukkan keranjang ini ke waiter atau panggil waiter terdekat untuk memesan.
+            </p>
           </div>
         </div>
       )}

@@ -41,7 +41,7 @@ type Ringkasan = {
     evaluasi: Record<string, number | string>[];
     catatan_evaluasi: string;
   };
-  chatbox: { nama: string; teknik: string; materi: string; penyedia: string; status: string };
+  chatbox: { nama: string; teknik: string; materi: string; penyedia: string; status: string; konsep: number; kosakata: number };
   menu: { id: number; nama: string; kategori: string; alergen: string[] }[];
 };
 type HasilCoba = {
@@ -54,6 +54,27 @@ type HasilCoba = {
   kamus: string;
   teks_bersih: string | null;
   kata_berpengaruh: { kata: string; bobot: number }[];
+};
+type HasilUjiAsisten = {
+  kasus: number;
+  lulus: number;
+  ketepatan_menu: number;
+  menu_dinilai: number;
+  rata_ms: number;
+  hasil: { kalimat: string; diuji: string; lulus: boolean; maksud: string; pemahaman: string[]; menu: { nama: string; tepat: boolean }[]; ms: number }[];
+};
+type CobaAsisten = {
+  balasan: string;
+  maksud: string;
+  bahasa: string;
+  grup: { ringkas: string }[];
+  harga: { maks: number; min: number; murah: boolean };
+  alergi: string[];
+  koreksi: Record<string, string>;
+  kata_asing: string[];
+  menu_disebut: string[];
+  menu: { nama: string; harga: number; alasan: string; kecocokan: number | null }[];
+  waktu_ms: number;
 };
 type Langkah = { kode: string; teks: string; cf: number; sebelum: number; sesudah: number };
 type Penjelasan = {
@@ -94,8 +115,8 @@ export default function LabAI() {
   return (
     <AdminShell judul="Lab AI">
       <p className="max-w-3xl text-sm text-teks-lemah">
-        Semua model di halaman ini dibangun dan dijalankan di server Treehouse sendiri, tanpa layanan AI luar. Satu-satunya yang
-        memakai API pihak ketiga adalah chatbox, dan itu opsional.
+        Semua model di halaman ini dibangun dan dijalankan di server Treehouse sendiri, tanpa layanan AI luar. Chatbox juga
+        memakai asisten buatan sendiri; LLM pihak ketiga hanya cadangan opsional untuk kalimat yang tidak dipahami.
       </p>
       {error && <p className="pesan-error" role="alert">{error}</p>}
       {!data && !error && <p className="text-sm text-teks-lemah" aria-busy="true">Memuat model...</p>}
@@ -130,14 +151,16 @@ export default function LabAI() {
               nama={data.chatbox.nama}
               teknik={data.chatbox.teknik}
               materi={data.chatbox.materi}
-              status={data.chatbox.penyedia}
-              href="/admin/pengaturan"
+              status={`${data.chatbox.konsep} konsep menu, ${data.chatbox.kosakata} kata`}
+              href="#asisten"
+              buatan
             />
           </section>
 
           <BagianSentimen data={data} onSelesai={muat} />
           <BagianPakar data={data} />
           <BagianCBF data={data} />
+          <BagianAsisten data={data} />
         </>
       )}
     </AdminShell>
@@ -673,13 +696,182 @@ function BagianCBF({ data }: { data: Ringkasan }) {
           <p className="mt-2 text-xs text-teks-lemah">{c.catatan_evaluasi}</p>
         </div>
       )}
+    </section>
+  );
+}
+
+/* ---------- 4. Asisten menu (chatbox) ---------- */
+
+function BagianAsisten({ data }: { data: Ringkasan }) {
+  const [uji, setUji] = useState<HasilUjiAsisten | null>(null);
+  const [sibuk, setSibuk] = useState(false);
+  const [error, setError] = useState("");
+
+  const ambil = useCallback(
+    () =>
+      panggilAdmin<HasilUjiAsisten>("/api/admin/lab-ai/asisten/")
+        .then((d) => {
+          setUji(d);
+          setError("");
+        })
+        .catch((e: Error) => setError(e.message)),
+    []
+  );
+  useEffect(() => {
+    ambil();
+  }, [ambil]);
+  const jalankan = () => {
+    setSibuk(true);
+    ambil().finally(() => setSibuk(false));
+  };
+
+  return (
+    <section className="space-y-4" aria-label="Asisten menu">
+      <JudulBagian
+        id="asisten"
+        judul="Asisten menu (chatbox)"
+        sub="NLU buatan sendiri: normalisasi slang, koreksi salah ketik, negasi (“tanpa susu”), harga, alergi, dan konteks percakapan. Jenis menu yang diminta jadi syarat wajib, lalu diurutkan sistem pakar (cuaca + waktu), CBF (selera tamu), dan kemiripan teks."
+      />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Angka judul="Kasus uji lulus" nilai={uji ? `${uji.lulus}/${uji.kasus}` : "…"} />
+        <Angka judul="Ketepatan menu" nilai={uji ? persen(uji.ketepatan_menu) : "…"} />
+        <Angka judul="Rata-rata per pesan" nilai={uji ? `${uji.rata_ms.toLocaleString("id-ID")} ms` : "…"} />
+      </div>
+      {error && <p className="pesan-error" role="alert">{error}</p>}
+      <CobaAsistenForm />
+      {uji && (
+        <div className={`${kelasKartu} overflow-x-auto`}>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-semibold text-secondary">Uji otomatis terhadap menu di database</h3>
+            <button type="button" onClick={jalankan} disabled={sibuk} aria-busy={sibuk} className={kelasTombolGaris}>
+              {sibuk ? "Menguji..." : "Jalankan ulang"}
+            </button>
+          </div>
+          <p className="mb-2 text-sm text-teks-lemah">
+            Lulus = setiap menu yang keluar memenuhi syarat kalimat tamu ({uji.menu_dinilai} menu dinilai). Contoh: “kopi” hanya boleh
+            mengeluarkan kopi.
+          </p>
+          <table className="w-full min-w-[640px] text-sm">
+            <thead>
+              <tr className="text-left text-teks-lemah">
+                <th className="py-1.5 pr-2 font-medium">Kalimat tamu</th>
+                <th className="py-1.5 pr-2 font-medium">Yang diuji</th>
+                <th className="py-1.5 pr-2 font-medium">Dipahami</th>
+                <th className="py-1.5 pr-2 font-medium">Menu yang keluar</th>
+                <th className="py-1.5 font-medium">Hasil</th>
+              </tr>
+            </thead>
+            <tbody>
+              {uji.hasil.map((h) => (
+                <tr key={h.kalimat} className="border-t border-garis-muda align-top">
+                  <td className="py-1.5 pr-2 font-medium">“{h.kalimat}”</td>
+                  <td className="py-1.5 pr-2 text-teks-lemah">{h.diuji}</td>
+                  <td className="py-1.5 pr-2">{h.pemahaman.length ? h.pemahaman.join(" · ") : h.maksud}</td>
+                  <td className="py-1.5 pr-2">
+                    {h.menu.length === 0 ? (
+                      <span className="text-teks-lemah">–</span>
+                    ) : (
+                      h.menu.map((m, i) => (
+                        <span key={m.nama} className={m.tepat ? "" : "font-semibold text-error"}>
+                          {m.nama}
+                          {m.tepat ? "" : " ✗"}
+                          {i < h.menu.length - 1 ? ", " : ""}
+                        </span>
+                      ))
+                    )}
+                  </td>
+                  <td className="py-1.5">
+                    <span className={`badge ${h.lulus ? "" : "badge-error"}`}>{h.lulus ? "Lulus" : "Gagal"}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       <p className="text-sm text-teks-lemah">
-        Chatbox AI diatur di <Link href="/admin/pengaturan" className="text-primary-hover underline">Pengaturan</Link>. Tanpa API key,
-        chatbox tetap jalan dengan pencocokan kata kunci yang diurutkan oleh sistem pakar.
+        LLM cadangan saat ini: <strong>{data.chatbox.penyedia}</strong>. Diatur di{" "}
+        <Link href="/admin/pengaturan" className="text-primary-hover underline">Pengaturan</Link>. LLM hanya menerjemahkan kalimat yang
+        tidak dipahami menjadi konsep menu; pemilihan menu tetap oleh asisten ini.
       </p>
       <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={kelasTombolGaris}>
         Kembali ke atas
       </button>
     </section>
+  );
+}
+
+function CobaAsistenForm() {
+  const [teks, setTeks] = useState("es kopi tanpa susu di bawah 40rb");
+  const [hasil, setHasil] = useState<CobaAsisten | null>(null);
+  const [sibuk, setSibuk] = useState(false);
+  const [error, setError] = useState("");
+
+  const kirim = async (e: FormEvent) => {
+    e.preventDefault();
+    setSibuk(true);
+    setError("");
+    try {
+      setHasil(await panggilAdmin<CobaAsisten>("/api/admin/lab-ai/asisten/coba/", { method: "POST", body: JSON.stringify({ pesan: teks }) }));
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSibuk(false);
+    }
+  };
+
+  const baris: [string, string][] = hasil
+    ? ([
+        ["Maksud", hasil.maksud],
+        ["Permintaan", hasil.grup.map((g) => g.ringkas).join(" + ")],
+        ["Harga", hasil.harga.maks || hasil.harga.min ? `${hasil.harga.min ? `≥ Rp${hasil.harga.min.toLocaleString("id-ID")} ` : ""}${hasil.harga.maks ? `≤ Rp${hasil.harga.maks.toLocaleString("id-ID")}` : ""}` : hasil.harga.murah ? "termurah dulu" : ""],
+        ["Alergi", hasil.alergi.map(labelAlergen).join(", ")],
+        ["Koreksi ketik", Object.entries(hasil.koreksi).map(([a, b]) => `${a} → ${b}`).join(", ")],
+        ["Menu disebut", hasil.menu_disebut.join(", ")],
+        ["Kata tak dikenal", hasil.kata_asing.join(", ")],
+        ["Bahasa", hasil.bahasa === "en" ? "Inggris" : "Indonesia"],
+      ] as [string, string][]).filter(([, v]) => v)
+    : [];
+
+  return (
+    <form onSubmit={kirim} className={`${kelasKartu} space-y-3`}>
+      <h3 className="font-semibold text-secondary">Coba asisten: lihat apa yang dipahami</h3>
+      <div className="flex flex-wrap gap-2">
+        <input value={teks} onChange={(e) => setTeks(e.target.value.slice(0, 300))} aria-label="Kalimat tamu" className={`${kelasInput} min-w-0 flex-1`} />
+        <button disabled={sibuk || !teks.trim()} aria-busy={sibuk} className={kelasTombol}>
+          {sibuk ? "Memproses..." : "Proses"}
+        </button>
+      </div>
+      {error && <p className="pesan-error">{error}</p>}
+      {hasil && (
+        <div className="grid gap-4 border-t border-garis-muda pt-3 md:grid-cols-2" aria-live="polite">
+          <dl className="space-y-1 text-sm">
+            {baris.map(([k, v]) => (
+              <div key={k} className="flex gap-2">
+                <dt className="w-32 shrink-0 text-teks-lemah">{k}</dt>
+                <dd className="font-medium">{v}</dd>
+              </div>
+            ))}
+            <div className="flex gap-2">
+              <dt className="w-32 shrink-0 text-teks-lemah">Waktu proses</dt>
+              <dd className="font-medium">{hasil.waktu_ms.toLocaleString("id-ID")} ms</dd>
+            </div>
+          </dl>
+          <div className="space-y-2 text-sm">
+            <p className="rounded-kartu border border-garis-muda bg-white px-3 py-2">{hasil.balasan}</p>
+            <ol className="space-y-1">
+              {hasil.menu.map((m, i) => (
+                <li key={m.nama} className="flex flex-wrap gap-x-2">
+                  <span className="font-semibold">{i + 1}. {m.nama}</span>
+                  <span className="text-primary-hover">Rp{m.harga.toLocaleString("id-ID")}</span>
+                  {m.kecocokan != null && m.kecocokan > 0 && <span className="text-secondary">{m.kecocokan}% cocok</span>}
+                  {m.alasan && <span className="w-full text-xs text-teks-lemah">{m.alasan}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
+    </form>
   );
 }

@@ -12,7 +12,7 @@ from rest_framework.response import Response
 
 from menu.models import Menu
 
-from . import cbf, sentimen_ml
+from . import asisten, asisten_uji, cbf, sentimen_ml
 from .cuaca import LABEL_CUACA, LABEL_WAKTU, cuaca_terkini, periode_waktu
 from .mesin import ATURAN_PAKAR, CF_WAKTU, _kandidat, jelaskan_menu, pilih
 from .models import AturanRekomendasi, KonfigurasiAI, Ulasan
@@ -82,11 +82,13 @@ def ringkasan(request):
         "pakar": _ringkas_pakar(),
         "cbf": _ringkas_cbf(),
         "chatbox": {
-            "nama": "Chatbox Tanya menu",
-            "teknik": "LLM (API) dengan batasan & validasi server; cadangan NLU kata kunci",
-            "materi": "Pertemuan 7 – NLP & LLM",
+            "nama": "Asisten menu (chatbox)",
+            "teknik": "NLU berbasis aturan + fuzzy matching, disaring ketat lalu diurutkan sistem pakar + CBF",
+            "materi": "Pertemuan 7 – NLP",
             "penyedia": konf.get_penyedia_display(),
             "status": konf.status_terakhir,
+            "konsep": len(asisten.KONSEP),
+            "kosakata": len(asisten.KOSAKATA),
         },
         "menu": list(Menu.objects.filter(beralkohol=False).exclude(kategori__in=["alkohol", "lainnya"])
                      .order_by("nama").values("id", "nama", "kategori", "alergen")),
@@ -143,3 +145,43 @@ def jelaskan(request):
     if hasil is None:
         return Response({"detail": "Menu tidak ditemukan atau tidak bisa direkomendasikan (habis / beralkohol)."}, status=404)
     return Response({"cuaca": kondisi, "waktu": waktu, **hasil})
+
+
+@api_view(["GET"])
+@permission_classes([IsAdminUser])
+def uji_asisten(request):
+    """Jalankan kasus uji asisten menu terhadap menu di database."""
+    c = cuaca_terkini()
+    sekarang = timezone.localtime()
+    return Response(asisten_uji.jalankan(c["kondisi"] or "cerah", periode_waktu(sekarang), sekarang.hour))
+
+
+@api_view(["POST"])
+@permission_classes([IsAdminUser])
+def coba_asisten(request):
+    """Tampilkan apa yang dipahami asisten dari satu kalimat, dan menu yang dipilihnya."""
+    pesan = str(request.data.get("pesan", "")).strip()[:300]
+    if not pesan:
+        return Response({"detail": "Tulis kalimat dulu."}, status=400)
+    c = cuaca_terkini()
+    sekarang = timezone.localtime()
+    r = asisten.proses(pesan, kondisi=c["kondisi"], waktu=periode_waktu(sekarang), jam=sekarang.hour)
+    p = r["_pemahaman"]
+    indeks = asisten.indeks_terkini()
+    return Response({
+        "balasan": r["balasan"],
+        "maksud": r["maksud"],
+        "bahasa": p.bahasa,
+        "grup": [{"ringkas": asisten.label_grup(g, p.bahasa == "en"), **g.ke_dict()} for g in p.grup],
+        "harga": {"maks": max(p.harga_maks, 0), "min": p.harga_min, "murah": p.murah},
+        "alergi": p.alergi,
+        "koreksi": p.koreksi,
+        "kata_asing": p.kata_asing,
+        "menu_disebut": [indeks.menu[i].nama for i in p.menu_disebut if i in indeks.menu],
+        "menu": [
+            {"nama": indeks.menu[i].nama, "harga": indeks.menu[i].harga, "alasan": r["alasan"].get(i, ""),
+             "kecocokan": r["kecocokan"].get(i)}
+            for i in r["menu_ids"] if i in indeks.menu
+        ],
+        "waktu_ms": r["waktu_ms"],
+    })

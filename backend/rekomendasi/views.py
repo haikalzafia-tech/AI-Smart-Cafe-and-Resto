@@ -1,4 +1,3 @@
-import re
 from datetime import timedelta
 
 from django.conf import settings
@@ -16,10 +15,10 @@ from menu.alergen import baca_alergi
 from menu.models import Menu, Reaksi
 from menu.serializers import MenuSerializer
 
-from . import cbf
+from . import asisten, cbf
 from . import chat as chatbot
 from .cuaca import KUNCI_CACHE, LABEL_WAKTU, cuaca_terkini, periode_waktu
-from .mesin import judul_rekomendasi, rekomendasikan, rekomendasikan_detail, skor_aturan_semua
+from .mesin import judul_rekomendasi, rekomendasikan_detail, skor_aturan_semua
 from .models import (
     KONDISI_CUACA, PERIODE_WAKTU, AturanRekomendasi, KonfigurasiAI, KonfigurasiCuaca, LogRekomendasi, Ulasan,
 )
@@ -179,71 +178,60 @@ def rekomendasi_personal(request):
 @api_view(["POST"])
 @publik
 def chat(request):
+    """Chatbox "Tanya menu": asisten menu buatan sendiri (rekomendasi/asisten.py).
+
+    Pemilihan menu selalu oleh mesin kita (NLU + sistem pakar + CBF). LLM, kalau dikonfigurasi admin, hanya dipakai
+    sebagai cadangan untuk menerjemahkan kalimat yang sama sekali tidak dipahami menjadi konsep menu.
+    """
     meja = meja_dari_kode(request.data.get("kode"))
     if meja is None:
         return Response({"detail": "Sesi meja berakhir. Scan QR meja dulu untuk memakai chat."}, status=403)
     pesan = str(request.data.get("pesan", "")).strip()[:500]
     if not pesan:
         return Response({"detail": "Pesan tidak boleh kosong."}, status=400)
-    if not batasi(f"chat:{meja.nomor}", 25, 600):
+    if not batasi(f"chat:{meja.nomor}", 40, 600):
         return Response({"detail": "Terlalu banyak pesan. Coba lagi beberapa menit lagi."}, status=429)
-
-    riwayat, mentah = [], request.data.get("riwayat")
-    for r in (mentah if isinstance(mentah, list) else [])[-8:]:
-        if isinstance(r, dict) and r.get("peran") in ("tamu", "asisten") and str(r.get("teks", "")).strip():
-            riwayat.append({"peran": r["peran"], "teks": str(r["teks"])[:500]})
-    while riwayat and riwayat[0]["peran"] != "tamu":
-        riwayat.pop(0)
-    riwayat.append({"peran": "tamu", "teks": pesan})
 
     c = cuaca_terkini()
     sekarang = timezone.localtime()
     waktu = periode_waktu(sekarang)
     alergi = baca_alergi(",".join(request.data.get("alergi") or []) if isinstance(request.data.get("alergi"), list)
                          else request.data.get("alergi"))
-    semua = [m for m in Menu.objects.all() if not set(alergi) & set(m.alergen or [])]  # P10: filter alergi
-    peta = {m.id: m for m in semua}
-    token = set(re.findall(r"[a-z]+", pesan.lower()))
-    boleh_alkohol = bool(token & chatbot.KATA_ALKOHOL)
+    konteks = request.data.get("konteks") if isinstance(request.data.get("konteks"), dict) else {}
+    pemilih = str(request.data.get("pemilih") or "")[:64]
+    keranjang = [int(i) for i in (request.data.get("keranjang") or [])[:30] if str(i).isdigit()] \
+        if isinstance(request.data.get("keranjang"), list) else []
 
-    balasan, terpilih, sumber = "", [], "kata-kunci"
     konf = KonfigurasiAI.ambil()
-    if konf.penyedia != "tanpa" and konf.api_key:
+
+    def parser(teks):
         try:
-            teks = chatbot.panggil_ai(konf, chatbot.susun_prompt(semua, c, waktu, alergi), riwayat)
-            balasan, ids = chatbot.baca_balasan(teks)
-            terpilih = [
-                peta[i] for i in dict.fromkeys(ids)
-                if i in peta and peta[i].tersedia and (boleh_alkohol or not peta[i].beralkohol)
-            ][: chatbot.MAKS_MENU]
-            sumber = "ai"
-        except Exception as e:  # jaringan/API key/kuota bermasalah → pakai mode kata kunci
+            return asisten.baca_hasil_parser(
+                chatbot.panggil_ai(konf, asisten.prompt_parser(), [{"peran": "tamu", "teks": teks}])
+            )
+        except Exception as e:  # jaringan/API key/kuota bermasalah → asisten tetap jalan tanpa LLM
             konf.status_terakhir, konf.pesan_terakhir, konf.dicek_pada = "gagal", chatbot.pesan_galat_ai(e), timezone.now()
             konf.save(update_fields=["status_terakhir", "pesan_terakhir", "dicek_pada"])
-            balasan = ""
+            return None
 
-    if not balasan:
-        sumber = "kata-kunci"
-        urutan = rekomendasikan(c["kondisi"], waktu, jumlah=20, jam=sekarang.hour, alergi=alergi)
-        skor = {m.id: 50 - i * 2 for i, (m, _) in enumerate(urutan)}
-        cocok, ada_kriteria, maks = chatbot.cocokkan(pesan, semua, skor)
-        if ada_kriteria and cocok:
-            terpilih = cocok
-            balasan = "Ini beberapa pilihan yang cocok buat kamu" + (
-                f" dengan harga di bawah {chatbot.rupiah(maks)}" if maks else ""
-            ) + ". Ketuk menunya untuk lihat detail."
-        else:
-            terpilih = [m for m, _ in urutan[: chatbot.MAKS_MENU]]
-            awal = (
-                "Maaf, aku belum nemu menu yang pas dengan itu. " if ada_kriteria
-                else "Halo! "
-            )
-            balasan = awal + judul_rekomendasi(c["kondisi"], waktu) + ". Ini pilihanku untuk sekarang:"
+    pakai_llm = konf.penyedia != "tanpa" and bool(konf.api_key)
 
+    r = asisten.proses(
+        pesan, kondisi=c["kondisi"], waktu=waktu, jam=sekarang.hour, alergi_ui=alergi, konteks=konteks,
+        pemilih=pemilih, keranjang=keranjang, parser_llm=parser if pakai_llm else None,
+    )
+    peta = {m.id: m for m in Menu.objects.filter(id__in=r["menu_ids"])}
+    terpilih = [peta[i] for i in r["menu_ids"] if i in peta]
     if terpilih:
-        catat_log(terpilih, c["kondisi"], waktu, meja.nomor, "chat")
+        catat_log([m for m in terpilih if not m.beralkohol], c["kondisi"], waktu, meja.nomor, "chat")
     data = MenuSerializer(terpilih, many=True, context={"request": request}).data
-    return Response({"balasan": balasan, "menu": data, "sumber": sumber})
+    for d in data:
+        d["alasan"] = r["alasan"].get(d["id"], "")
+        d["kecocokan"] = r["kecocokan"].get(d["id"])
+    return Response({
+        "balasan": r["balasan"], "penutup": r["penutup"], "menu": data, "saran": r["saran"], "pemahaman": r["pemahaman"],
+        "konteks": r["konteks"], "aksi": r["aksi"], "sumber": r["sumber"], "maksud": r["maksud"], "waktu_ms": r["waktu_ms"],
+    })
 
 
 @api_view(["POST"])
@@ -337,12 +325,13 @@ def konfigurasi_ai(request):
 def tes_ai(request):
     konf = KonfigurasiAI.ambil()
     if konf.penyedia == "tanpa":
-        return Response({"berhasil": True, "pesan": "Mode tanpa AI aktif: chat memakai pencocokan kata kunci."})
+        return Response({"berhasil": True, "pesan": "Mode tanpa LLM aktif: chat memakai asisten menu buatan sendiri sepenuhnya."})
     if not konf.api_key:
         return Response({"berhasil": False, "pesan": "API key belum diisi."})
     try:
         teks = chatbot.panggil_ai(
-            konf, 'Balas hanya dengan JSON {"balasan": "OK", "menu_ids": []}.', [{"peran": "tamu", "teks": "Tes koneksi"}]
+            konf, 'Balas hanya dengan JSON {"konsep": [], "preferensi": [], "kecuali": [], "harga_maks": null}.',
+            [{"peran": "tamu", "teks": "Tes koneksi"}]
         )
         berhasil, pesan = True, f"Terhubung ke {konf.get_penyedia_display()} ({konf.model_dipakai})."
         if not teks:

@@ -41,7 +41,7 @@ npm run dev
 | ADM-03 | Aturan menu per cuaca/waktu + pratinjau | `frontend/app/admin/aturan` |
 | ADM-04 | Statistik rekomendasi & like, harian/mingguan | `frontend/app/admin/statistik` |
 | ADM-05 | Konfigurasi & tes koneksi API cuaca | `frontend/app/admin/pengaturan` |
-| Tambahan | Chatbox rekomendasi (Claude/Gemini/OpenAI atau tanpa AI), keranjang | `rekomendasi/chat.py`, `components/ChatBox.tsx` |
+| Tambahan | Chatbox asisten menu buatan sendiri (LLM opsional sebagai cadangan), keranjang | `rekomendasi/asisten.py`, `components/ChatBox.tsx` |
 
 ## AI yang dibangun sendiri (halaman admin **Lab AI**)
 
@@ -51,8 +51,24 @@ npm run dev
 | Sistem pakar rekomendasi | Forward chaining + certainty factor (rumus MYCIN), aturan admin + aturan pakar bawaan, mekanisme penjelasan per menu | P4 | `rekomendasi/mesin.py` |
 | Rekomendasi personal & menu mirip | Content-based filtering: TF-IDF + cosine similarity, hybrid 60/40 dengan sistem pakar, dievaluasi precision/recall/nDCG@5 | P5–P7 | `rekomendasi/cbf.py`, `evaluasi/` |
 | Keamanan alergi | Alergen menu dideteksi otomatis lalu bisa dikoreksi admin; menu beralergen disaring dari semua rekomendasi dan chat | P10 | `menu/alergen.py` |
-| Chatbox (opsional) | LLM lewat API dengan batasan dan validasi server; tanpa API key memakai pencocokan kata kunci | P7 | `rekomendasi/chat.py` |
+| Asisten menu (chatbox) | NLU buatan sendiri: normalisasi slang, koreksi salah ketik (difflib), negasi ("tanpa susu"), harga, alergi, suasana hati, pesanan ganda, dan konteks percakapan ("yang lebih murah", "lainnya"). Jenis menu jadi syarat wajib, lalu diurutkan sistem pakar + CBF + TF-IDF karakter. LLM hanya cadangan untuk menerjemahkan kalimat yang tidak dipahami | P7 | `rekomendasi/asisten.py`, `rekomendasi/asisten_uji.py` |
 
 Model sentimen disimpan di `backend/model_ai/` (tidak ikut Git). Latih dari Lab AI (tombol **Latih model sekarang**)
 atau `python manage.py latih_sentimen`. Sebelum dilatih, ulasan dianalisis dengan kamus kata.
 Dataset: SmSA dari IndoNLU (Wilie dkk., 2020), 11.000 ulasan latih dan 1.260 ulasan uji.
+
+### Asisten menu (chatbox)
+
+Pemilihan menu di chatbox 100% oleh mesin sendiri, tanpa API key pun:
+
+1. **Pemahaman bahasa**: slang (`gak`, `pengen`, `pedes`), salah ketik (`kopii` → kopi), frasa (`nasgor`, `es krim`),
+   negasi (`tanpa susu`, `ga suka seafood`), harga (`di bawah 50rb`, `30-50rb`, `di atas 150rb`), alergi dalam kalimat,
+   suasana hati (`ngantuk` → kopi, `haus` → minuman dingin), pesanan ganda (`nasi goreng pedas sama es teh`), pertanyaan
+   info (`tom yam pedas ga?`), dan bahasa Inggris.
+2. **Penyaringan ketat**: jenis menu yang diminta wajib dipenuhi (minta kopi → hanya kopi), begitu juga alergi, alkohol
+   (hanya bila diminta), menu habis, harga, dan pengecualian.
+3. **Pemeringkatan**: CF sistem pakar (cuaca + waktu) + CBF dari like tamu + kemiripan teks TF-IDF karakter + preferensi.
+4. **Jawaban**: apa yang dipahami, alasan tiap menu, menu yang disaring karena alergi, dan tombol saran lanjutan.
+
+Uji otomatis ada di Lab AI (bagian Asisten menu) dan di `python manage.py test rekomendasi`.
+

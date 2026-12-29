@@ -26,4 +26,6 @@ urlpatterns = [
     path("admin/lab-ai/sentimen/status/", lab_ai.status_latih),
     path("admin/lab-ai/sentimen/coba/", lab_ai.coba_sentimen),
     path("admin/lab-ai/jelaskan/", lab_ai.jelaskan),
+    path("admin/lab-ai/asisten/", lab_ai.uji_asisten),
+    path("admin/lab-ai/asisten/coba/", lab_ai.coba_asisten),
 ] + router.urls
