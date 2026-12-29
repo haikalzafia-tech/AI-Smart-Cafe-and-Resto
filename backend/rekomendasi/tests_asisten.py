@@ -284,6 +284,44 @@ class AsistenTest(TestCase):
         r, menu = self.tanya("kok gak nyambung sih")
         self.assertEqual((r["maksud"], menu), ("keluhan", []))
 
+    def test_terima_kasih_tanpa_menu(self, *_):
+        for kalimat in ("terimakasih ya kak", "makasih kak", "trims", "thank you"):
+            r, menu = self.tanya(kalimat)
+            self.assertEqual((r["maksud"], menu), ("terima_kasih", []), kalimat)
+
+    def test_alkohol_untuk_anak_ditolak(self, *_):
+        r, menu = self.tanya("kak minuman alkohol untuk anak anak boleh ga kak")
+        self.assertEqual(r["maksud"], "alkohol_ditolak")
+        self.assertIn("tidak boleh untuk anak-anak", r["balasan"])
+        self.assertTrue(menu and not any(m.beralkohol for m in menu))
+
+    def test_umur_diingat_sepanjang_obrolan(self, *_):
+        r, _ = self.tanya("bir dong")
+        r2, menu2 = self.tanya("aku umur 19", konteks=r["konteks"])        # nyambung ke permintaan bir tadi
+        self.assertEqual(r2["maksud"], "alkohol_ditolak")
+        self.assertIn("19 tahun", r2["balasan"])
+        self.assertFalse(any(m.beralkohol for m in menu2))
+        r3, menu3 = self.tanya("bir dong", konteks=r2["konteks"])          # umur masih diingat
+        self.assertEqual(r3["maksud"], "alkohol_ditolak")
+        r4, menu4 = self.tanya("umur aku 25 tahun", konteks=r["konteks"])
+        self.assertTrue(menu4 and all(m.beralkohol for m in menu4))
+
+    def test_tidak_paham_tanpa_menu(self, *_):
+        for kalimat in ("gfxbfxbcfbcf", "!!!!!", "11111", "hmmmm", "apa ya"):
+            r, menu = self.tanya(kalimat)
+            self.assertEqual((r["maksud"], menu), ("tidak_paham", []), kalimat)
+            self.assertIn("Mohon maaf", r["balasan"])
+            self.assertNotIn("gfxb", r["balasan"])
+        r, menu = self.tanya("mau bakso")
+        self.assertEqual(menu, [])                                          # cukup minta maaf, tanpa menu
+        self.assertTrue(self.tanya("rekomendasi dong")[1])                 # permintaan umum tetap dijawab menu
+
+    def test_komentar_ke_halaman_ulasan(self, *_):
+        for kalimat in ("kalo mau komentar di mana kak", "mau kasih review"):
+            r, menu = self.tanya(kalimat)
+            self.assertEqual((r["maksud"], menu), ("ulasan", []), kalimat)
+            self.assertIn("Beri Ulasan", r["balasan"])
+
     def test_cepat(self, *_):
         r, _ = self.tanya("kopi dingin di bawah 40rb")
         self.assertLess(r["waktu_ms"], 300)

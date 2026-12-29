@@ -64,6 +64,14 @@ TOPIK_LUAR = [
     (r"\b(owner|pemilik|manager|manajer|chef)\b", "hal tersebut", "that"),
     (r"\b(view|pemandangan|sunset|spot foto|foto(an)?)\b", "spot dan pemandangan", "the view and photo spots"),
 ]
+# Tempat memberi ulasan/komentar (web punya halaman "Beri Ulasan / Review")
+POLA_ULASAN = re.compile(r"\b(komentar|komen|ulasan|review|kritik|testimoni|keluhan|kasih (rating|bintang|nilai)|beri (rating|bintang|nilai)|"
+                         r"rating|feedback|masukan untuk|nilai tempat)\b")
+# Umur & anak-anak (untuk menu beralkohol)
+POLA_UMUR = re.compile(r"\b(?:umur|umurku|usia|usiaku|age|i am|i'm|im|aku|saya|gue|gua)\s*(?:ku|saya|aku|masih|baru|sudah|udah)?\s*(\d{1,2})\s*(?:th|thn|tahun|tahunan|years?|y\.?o)?\b"
+                       r"|\b(\d{1,2})\s*(?:th|thn|tahun|years? old|y\.?o)\b")
+POLA_ANAK = re.compile(r"\b(anak|anak-anak|anak2|anakku|anak saya|bocil|bocah|balita|bayi|kids?|child|children|remaja|"
+                       r"di ?bawah umur|belum 21|belum cukup umur|masih (sd|smp|sma)|under ?age|minor)\b")
 POLA_PAJAK = re.compile(r"\b(pajak|service charge|servis|tax|ppn|sudah termasuk)\b")
 
 # Pertanyaan soal pemesanan/pembayaran (web ini belum melayani pemesanan langsung)
@@ -84,7 +92,8 @@ POLA_CARA_PESAN = re.compile(
 def deteksi(teks):
     """→ dict: salam, kasar, keluhan, topik_luar (id, en), pajak, pemesanan ('cara'|'status'|'bayar'|'')"""
     t = teks.lower()
-    hasil = {"salam": "", "kasar": False, "keluhan": False, "topik_luar": None, "pajak": False, "pemesanan": ""}
+    hasil = {"salam": "", "kasar": False, "keluhan": False, "topik_luar": None, "pajak": False, "pemesanan": "",
+             "ulasan": False, "umur": 0, "anak": False}
     m = POLA_SALAM.search(t)
     if m:
         hasil["salam"] = m.group(1)
@@ -101,6 +110,13 @@ def deteksi(teks):
             hasil["topik_luar"] = (id_, en)
             break
     hasil["pajak"] = bool(POLA_PAJAK.search(t))
+    hasil["ulasan"] = bool(POLA_ULASAN.search(t))
+    m = POLA_UMUR.search(t)
+    if m:
+        n = int(m.group(1) or m.group(2))
+        if 5 <= n <= 99:
+            hasil["umur"] = n
+    hasil["anak"] = bool(POLA_ANAK.search(t))
     if POLA_PESAN_STATUS.search(t):
         hasil["pemesanan"] = "status"
     elif POLA_CARA_PESAN.search(t):
@@ -205,3 +221,65 @@ def penutup(kunci, en=False):
         "Kalau bingung, aku bisa pilihin satu yang paling pas.",
         "Ada yang menarik, Kak?",
     ], kunci)
+
+
+def ngawur(teks):
+    """Ketikan asal: hanya simbol/angka, atau kata tanpa pola huruf yang wajar (contoh 'gfxbfxbcfbcf', '!!!!!')."""
+    kata = re.findall(r"[a-z]+", teks.lower())
+    if not kata:
+        return True
+    aneh = 0
+    for k in kata:
+        vokal = sum(1 for c in k if c in "aiueo")
+        if len(k) >= 4 and (vokal / len(k) < 0.2 or re.search(r"[^aiueo\s]{5,}", k) or re.search(r"(.)\1{3,}", k)):
+            aneh += 1
+    return aneh == len(kata)
+
+
+def teks_tidak_paham(kata="", en=False, ngawur_=False):
+    if en:
+        if ngawur_ or not kata:
+            return ("I'm sorry, I didn't quite understand that. Could you type it again in other words? "
+                    "For example \"iced coffee\" or \"spicy food under 50k\".")
+        return (f"I'm sorry, I don't understand \"{kata}\" yet. I'm the menu assistant, so I can help with food, drinks, "
+                "prices, taste and allergies. For anything else, please ask our nearest waiter.")
+    if ngawur_ or not kata:
+        return ("Mohon maaf, Kak, aku kurang paham dengan yang Kakak ketik. Boleh diketik ulang dengan kalimat lain? "
+                "Misalnya \"kopi dingin\" atau \"makanan pedas di bawah 50rb\".")
+    return (f"Mohon maaf, Kak, aku belum paham maksud \"{kata}\". Aku asisten menu, jadi aku bisa bantu soal makanan, "
+            "minuman, harga, rasa, dan alergi. Untuk hal lain bisa ditanyakan ke waiter terdekat ya.")
+
+
+def teks_menu_tidak_ada(nama, en=False):
+    if en:
+        return f"I'm sorry, we don't have \"{nama}\" on our menu. Would you like something similar? Tell me the taste or type you want."
+    return (f"Mohon maaf, Kak, \"{nama}\" belum ada di menu Treehouse. Kalau mau, ceritakan rasa atau jenis yang Kakak suka, "
+            "nanti aku carikan yang mirip.")
+
+
+def teks_ulasan(en=False):
+    if en:
+        return ("You can leave a review from the \"Beri Ulasan / Review\" button on the home page. "
+                "Your feedback really helps us improve!")
+    return ("Kalau mau kasih komentar atau ulasan, bisa lewat tombol \"Beri Ulasan / Review\" di halaman utama ya, Kak. "
+            "Masukan dari Kakak sangat membantu kami jadi lebih baik.")
+
+
+def teks_alkohol_ditolak(umur=0, anak=False, en=False):
+    if en:
+        if anak:
+            return "I'm sorry, alcoholic drinks aren't allowed for children; they're only for guests aged 21+. For the little ones, here are some refreshing alcohol-free options:"
+        return f"I'm sorry, since you're {umur}, I can't recommend alcoholic drinks (21+ only). Here are some alcohol-free options instead:"
+    if anak:
+        return ("Mohon maaf, Kak, minuman beralkohol tidak boleh untuk anak-anak, hanya untuk tamu 21 tahun ke atas. "
+                "Untuk si kecil, ada pilihan segar tanpa alkohol nih:")
+    return (f"Mohon maaf, Kak, karena Kakak masih {umur} tahun, menu beralkohol belum bisa aku sarankan ya, "
+            "khusus untuk 21 tahun ke atas. Sebagai gantinya, ini minuman segar tanpa alkohol:")
+
+
+def teks_umur(umur, en=False):
+    if en:
+        return f"Got it, thanks! Since you're {umur}, I won't show alcoholic drinks." if umur < 21 else "Got it, thanks for letting me know."
+    if umur < 21:
+        return f"Oke, Kak, makasih infonya. Karena Kakak masih {umur} tahun, menu beralkohol tidak aku tampilkan ya."
+    return "Oke, Kak, makasih infonya."

@@ -62,6 +62,11 @@ KASUS = [
     ("toiletnya di mana ya", "di luar menu → waiter", lambda m: False, "luar_topik"),
     ("gimana cara pesan?", "pemesanan → arahan", lambda m: False, "pemesanan"),
     ("bot goblok", "kata kasar → tetap sopan", lambda m: False, "kasar"),
+    ("terimakasih ya kak", "ucapan terima kasih", lambda m: False, "terima_kasih"),
+    ("minuman alkohol untuk anak boleh?", "alkohol untuk anak → ditolak", lambda m: not m.beralkohol, "alkohol_ditolak"),
+    ("bir dong → aku umur 19", "percakapan: umur < 21", lambda m: not m.beralkohol, "alkohol_ditolak"),
+    ("kalo mau komentar di mana", "tempat ulasan", lambda m: False, "ulasan"),
+    ("gfxbfxbcfbcf", "ketikan asal → minta maaf", lambda m: False, "tidak_paham"),
     ("password wifi apa", "di luar topik", lambda m: False, "luar_topik"),
 ]
 
@@ -81,7 +86,7 @@ def jalankan(kondisi="hujan", waktu="malam", jam=20):
         tepat = [m for m in menu if syarat(m)]
         ada_menunya = any(syarat(m) and m.tersedia for m in indeks.menu.values())
         ok = r["maksud"] == maksud and len(tepat) == len(menu) and (bool(menu) or not ada_menunya)
-        if maksud in ("sapaan", "luar_topik", "obrolan", "pemesanan", "kasar"):
+        if maksud in ("sapaan", "luar_topik", "obrolan", "pemesanan", "kasar", "terima_kasih", "ulasan", "tidak_paham"):
             ok = r["maksud"] == maksud and not menu
         lulus += ok
         total_menu += len(menu)
