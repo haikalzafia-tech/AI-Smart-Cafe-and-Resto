@@ -322,6 +322,32 @@ class AsistenTest(TestCase):
             self.assertEqual((r["maksud"], menu), ("ulasan", []), kalimat)
             self.assertIn("Beri Ulasan", r["balasan"])
 
+    def test_alergi_daging_dihindari_dan_diingat(self, *_):
+        daging = lambda m: bool({"sapi", "ayam", "kambing", "bebek"} & set(m.tag))  # noqa: E731
+        r, menu = self.tanya("aku alergi daging tolong rekomendasikan menu lain")
+        self.assertIn("tanpa daging", r["balasan"])
+        self.assertTrue(menu and not any(daging(m) for m in menu))
+        r2, menu2 = self.tanya("mau nasi", konteks=r["konteks"])             # pantangan masih berlaku
+        self.assertTrue(menu2 and all("nasi" in m.tag and not daging(m) for m in menu2))
+        r3, menu3 = self.tanya("mau beef burger", konteks=r2["konteks"])      # minta yang dipantang → diingatkan
+        self.assertEqual(menu3, [])
+        self.assertIn("menghindari daging", r3["balasan"])
+
+    def test_pantangan_lain(self, *_):
+        for kalimat, cek in (("aku ga makan daging, mau nasi", lambda m: "ayam" not in m.tag and "sapi" not in m.tag),
+                             ("aku tidak bisa makan ayam", lambda m: "ayam" not in m.tag),
+                             ("pantang seafood, mau nasi goreng", lambda m: "seafood" not in m.tag),
+                             ("aku alergi pedas", lambda m: "pedas" not in m.tag)):
+            r, menu = self.tanya(kalimat)
+            self.assertTrue(menu and all(cek(m) for m in menu), kalimat)
+        r, _ = self.tanya("alergi udang")
+        self.assertEqual(r["konteks"]["alergi"], ["seafood"])
+        self.assertNotIn("seafood, seafood", r["balasan"])
+
+    def test_keranjang_tanpa_menu_jelas(self, *_):
+        r, menu = self.tanya("masukin ke keranjang")
+        self.assertEqual((r["maksud"], menu, r["aksi"]), ("keranjang_bingung", [], {}))
+
     def test_cepat(self, *_):
         r, _ = self.tanya("kopi dingin di bawah 40rb")
         self.assertLess(r["waktu_ms"], 300)

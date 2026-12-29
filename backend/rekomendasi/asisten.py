@@ -73,7 +73,11 @@ FRASA = {
     "sejenis": "mirip", "something fresh": "segar", "best sellers": "terlaris", "menu terlaris": "terlaris",
 }
 
-NEGASI = {"tidak", "tanpa", "jangan", "bukan", "non", "anti", "ogah", "kecuali", "selain", "hindari", "skip", "kurang"}
+NEGASI = {"tidak", "tanpa", "jangan", "bukan", "non", "anti", "ogah", "kecuali", "selain", "hindari", "skip", "kurang",
+          "pantang", "menghindari", "avoid", "except", "no"}
+# Kalimat pantangan: semua yang dikecualikan diingat sepanjang obrolan
+POLA_PANTANGAN = re.compile(r"\b(alergi|allerg\w*|pantang\w*|hindari|menghindari|avoid|intoleran\w*|"
+                            r"tidak (bisa|boleh|dapat|makan|minum|konsumsi|mengonsumsi)|can'?t eat|don'?t eat)\b")
 PENGISI_NEGASI = {"terlalu", "pakai", "ada", "yang", "mau", "makan", "minum", "usah", "perlu", "begitu", "suka", "sama",
                   "dengan", "pake", "banyak", "too", "much", "the", "any", "want"}
 PEMISAH = {"sama", "dan", "plus", "terus", "lalu", "serta", "and", "with", "juga", "sekalian", "tambah", "trus", "atau", "or"}
@@ -108,7 +112,7 @@ UMUM = {
     "of", "is", "it", "to", "any", "have", "get", "recommend", "what", "good", "best", "sama", "dan", "atau", "juga",
     "tapi", "karena", "terus", "biar", "agar", "kalau", "kalo", "bisa", "boleh", "sesuatu", "macam", "jenis", "versi",
     "porsi", "orang", "harga", "rp", "ribu", "rb", "k", "itu", "ini", "tadi", "nya", "deh", "kok", "aja", "yah",
-    "sampai", "hingga", "sampe", "jam", "buka", "tutup", "tempat", "tempatnya", "sini", "situ", "mana", "dimana",
+    "lain", "lainnya", "tolong", "rekomendasikan", "sampai", "hingga", "sampe", "jam", "buka", "tutup", "tempat", "tempatnya", "sini", "situ", "mana", "dimana",
     "kasi", "kasih", "tau", "tahu", "kasitau", "kamu", "lu", "lo", "elu", "anda", "dari", "tadi", "mana", "yang",
     "menurut", "menurutmu", "dong", "nya", "aja", "kira", "kirakira", "rekomendasikan", "rekomendasiin",
     "santai", "nongkrong", "ngobrol", "kerja", "nugas", "belajar", "temen", "teman", "pacar", "sendiri",
@@ -201,6 +205,10 @@ DAFTAR_KONSEP = [
     Konsep("vegetarian", "vegetarian", "vegetarian", "bahan", lambda m: "vegetarian" in m.tag, ""),
     Konsep("keju", "keju", "cheese", "bahan", lambda m: "keju" in m.tag or _nama(m, "cheese"), ""),
     Konsep("telur", "telur", "egg", "bahan", lambda m: _nama(m, "egg"), ""),
+    # hanya dipakai sebagai pantangan ("alergi daging", "ga makan daging"): semua daging hewan darat
+    Konsep("daging", "daging", "meat", "bahan", lambda m: bool({"sapi", "ayam", "kambing", "bebek"} & m.tag)
+           or _nama(m, "sosis", "sausage", "bacon", "ham ", "pepperoni", "kornet", "smoked beef", "beef", "chicken", "iga",
+                    "lamb", "duck", "bebek", "ayam", "floss"), "makanan"),
     # ---- kategori ----
     Konsep("minuman", "minuman", "drinks", "kategori", lambda m: m.kategori == "minuman", "minuman"),
     Konsep("makanan", "makanan", "food", "kategori", lambda m: m.kategori == "makanan", "makanan"),
@@ -452,6 +460,10 @@ class Grup:
     def kosong(self):
         return not (self.bentuk or self.bahan or self.kategori or self.rasa)
 
+    def ada_isi(self):
+        """Ada permintaan apa pun: jenis, sifat, suhu, atau pantangan."""
+        return not self.kosong() or bool(self.pref or self.suhu or self.kecuali_konsep or self.kecuali_pref)
+
     def ke_dict(self):
         return {k: v for k, v in self.__dict__.items() if v}
 
@@ -521,6 +533,8 @@ class Pemahaman:
     ngawur: bool = False
     minta_menu: bool = False
     tanya_ada: bool = False
+    hindari: list = field(default_factory=list)
+    hindari_baru: list = field(default_factory=list)
 
 
 def _angka(teks, akhiran):
@@ -717,6 +731,9 @@ def pahami(pesan, indeks=None):
             if w in ALERGI_KATA:
                 setelah_alergi = 0
                 continue
+            if w in KATA_KONSEP or w in PREFERENSI or w == "daging":
+                neg_sisa = max(neg_sisa, 1)       # "alergi daging" = hindari daging, bukan minta daging
+                setelah_alergi = 0
         if w in NEGASI:
             neg_sisa, neg_lanjut = 3, False
             continue
@@ -757,7 +774,7 @@ def pahami(pesan, indeks=None):
             for pr in pref:
                 _tambah_pref(g, ("suhu:" + pr) if pr in ("dingin", "hangat") else pr)
         elif w in KATA_KONSEP:
-            kunci = KATA_KONSEP[w]
+            kunci = "daging" if (w == "daging" and negatif) else KATA_KONSEP[w]
             if negatif:
                 if kunci not in g.kecuali_konsep:
                     g.kecuali_konsep.append(kunci)
@@ -785,6 +802,11 @@ def pahami(pesan, indeks=None):
                 p.asing_dekat.append(" ".join(token[idx_t:idx_t + 2]) if idx_t + 1 < len(token) and token[idx_t + 1] in KATA_KONSEP
                                      else " ".join(token[idx_t - 1:idx_t + 1]))
 
+    if POLA_PANTANGAN.search(t):
+        for g in grup:
+            for x in g.kecuali_konsep + [y for y in g.kecuali_pref if not y.startswith("suhu:")]:
+                if x not in p.hindari:
+                    p.hindari.append(x)
     # "panas" setelah kata cuaca berarti tamu kepanasan → mau yang dingin
     if re.search(r"\b(lagi|cuaca|udara|hari ini|siang ini)\s+(panas|terik)|\bpanas banget\b|\bpanas sekali\b", t):
         for g in grup:
@@ -822,8 +844,8 @@ def pahami(pesan, indeks=None):
             if dicakup:
                 p.maksud = "info" if p.bertanya else "spesifik"
                 p.kata_asing = []
-    tanpa_menu = all(g.kosong() and not g.pref and not g.suhu for g in p.grup) and not p.menu_disebut \
-        and not (p.harga_maks or p.harga_min or p.murah or p.laris or p.lanjutan or p.superlatif)
+    tanpa_menu = not any(g.ada_isi() for g in p.grup) and not p.menu_disebut \
+        and not (p.harga_maks or p.harga_min or p.murah or p.laris or p.lanjutan or p.superlatif or p.alergi)
     if p.maksud in ("rekomendasi", "kosong", "tidak_dikenal") and tanpa_menu:
         if p.pemesanan:
             p.maksud = "pemesanan"
@@ -844,14 +866,14 @@ def pahami(pesan, indeks=None):
     if p.maksud in ("rekomendasi", "kosong", "tidak_dikenal") and p.obrolan in ("identitas", "kemampuan", "tertawa", "pujian") \
             and all(g.kosong() and not g.pref for g in p.grup):
         p.maksud, p.kata_asing = "obrolan", []
-    if p.maksud == "rekomendasi" and not p.lanjutan and all(g.kosong() and not g.pref and not g.suhu for g in p.grup) \
+    if p.maksud == "rekomendasi" and not p.lanjutan and not any(g.ada_isi() for g in p.grup) \
             and not (p.harga_maks or p.harga_min or p.murah or p.laris or p.alergi):
         if p.kata_asing:
             p.maksud = "tidak_dikenal"
         elif not isi:
             p.maksud = "kosong"
-    tanpa_isi = all(g.kosong() and not g.pref and not g.suhu for g in p.grup) and not p.menu_disebut and not (
-        p.harga_maks or p.harga_min or p.murah or p.laris or p.lanjutan or p.superlatif or p.rujukan
+    tanpa_isi = not any(g.ada_isi() for g in p.grup) and not p.menu_disebut and not (
+        p.harga_maks or p.harga_min or p.murah or p.laris or p.lanjutan or p.superlatif or p.rujukan or p.alergi
         or p.urutan is not None or p.keranjang or p.kenapa or p.mirip)
     if tanpa_isi and p.maksud in ("kosong", "tidak_dikenal", "rekomendasi") and p.obrolan != "bingung":
         if p.ngawur:
@@ -1227,6 +1249,17 @@ def _label_tampil(p, g, en):
     return lbl
 
 
+DAGING = {"sapi", "ayam", "kambing", "bebek", "daging"}
+
+
+def _konflik_pantangan(g, hindari):
+    """Jenis yang diminta tamu justru ada di daftar pantangannya ('alergi daging' lalu 'mau beef burger')."""
+    for k in g.bentuk + g.bahan:
+        if k in hindari or (k in DAGING and "daging" in hindari):
+            return k if k in hindari else "daging"
+    return ""
+
+
 def _kalimat_hasil(p, hasil):
     """→ (kepala, catatan). Kepala = kalimat jumlah pilihan (bisa diganti pembuka yang lebih santai)."""
     en = p.bahasa == "en"
@@ -1240,6 +1273,15 @@ def _kalimat_hasil(p, hasil):
         if "habis_lainnya" in h.catatan:
             catatan.append(f"That's all the {lbl}{harga_teks} we have." if en
                            else f"Itu sudah semua pilihan {lbl}{harga_teks} yang ada, Kak.")
+            continue
+        konflik = _konflik_pantangan(h.grup, p.hindari)
+        if n == 0 and konflik:
+            polos = Grup(bentuk=h.grup.bentuk, bahan=h.grup.bahan, kategori=h.grup.kategori, rasa=h.grup.rasa)
+            nama_x = KONSEP[konflik].label_en if en and konflik in KONSEP else KONSEP[konflik].label if konflik in KONSEP else konflik
+            catatan.append(f"I'm sorry, you mentioned you need to avoid {nama_x}, so I won't recommend {label_grup(polos, en)}. "
+                           "Shall I find something else that's safe?" if en else
+                           f"Mohon maaf, Kak, tadi Kakak bilang harus menghindari {nama_x}, jadi {label_grup(polos, en)} tidak aku "
+                           "sarankan ya. Mau aku carikan pilihan lain yang aman?")
             continue
         if n == 0:
             if h.disaring_alergi:
@@ -1340,8 +1382,10 @@ def pembuka(p, hasil, kondisi, waktu, kunci):
         return "Okay, here's the updated list:" if en else "Oke, Kak, aku sesuaikan ya. Ini pilihannya:"
     if p.suasana in PEMBUKA_SUASANA and (generik or g.kategori) and not g.bentuk:
         return PEMBUKA_SUASANA[p.suasana]
-    if generik and p.alergi and not (g.pref or g.suhu or harga or p.laris or p.murah):
-        daftar = ", ".join(ALERGEN[a]["label"].lower() for a in p.alergi)
+    if generik and (p.alergi or p.hindari_baru) and not (g.pref or g.suhu or harga or p.laris or p.murah):
+        nama_h = [(x[5:] if x.startswith("rasa:") else (KONSEP[x].label_en if en else KONSEP[x].label) if x in KONSEP
+                   else LABEL_PREF[x][1 if en else 0]) for x in (p.hindari_baru or [])]
+        daftar = ", ".join([ALERGEN[a]["label"].lower() for a in p.alergi] + nama_h)
         return (f"Noted, I'll avoid {daftar} for you. Here are some safe picks:" if en
                 else f"Noted, Kak, aku pastikan tanpa {daftar} ya. Ini rekomendasi yang aman buat Kakak:")
     if en:
@@ -1430,6 +1474,16 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
     p = pahami(pesan, indeks)
     p.alergi = list(dict.fromkeys(list(alergi_ui) + p.alergi))
     p = gabung_konteks(p, konteks or {})
+    # pantangan dari obrolan sebelumnya ("aku alergi daging") tetap berlaku
+    hindari_lama = [x for x in ((konteks or {}).get("hindari") or []) if isinstance(x, str) and (
+        x in KONSEP or x in LABEL_PREF or (x.startswith("rasa:") and x[5:] in RASA_NAMA))][:10]
+    p.hindari_baru = [x for x in p.hindari if x not in hindari_lama]
+    p.hindari = list(dict.fromkeys(hindari_lama + p.hindari))
+    for g in p.grup:
+        for x in p.hindari:
+            daftar = g.kecuali_pref if x in LABEL_PREF else g.kecuali_konsep
+            if x not in daftar:
+                daftar.append(x)
     fokus = (konteks or {}).get("fokus")
     if p.mirip and isinstance(fokus, int) and fokus in indeks.menu and not p.menu_disebut:
         p.menu_disebut, p.maksud = [fokus], "spesifik"
@@ -1461,6 +1515,8 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
     en = p.bahasa == "en"
     hasil_teks, menu_ids, alasan, kecocokan, saran, aksi = "", [], {}, {}, [], {}
     konteks_baru = {"alergi": p.alergi, "bahasa": p.bahasa}
+    if p.hindari:
+        konteks_baru["hindari"] = p.hindari
     if p.umur or isinstance((konteks or {}).get("umur") if isinstance(konteks, dict) else None, int):
         konteks_baru["umur"] = p.umur or konteks.get("umur")
 
@@ -1483,6 +1539,8 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
     alur = ""
     if p.keranjang and (target or fokus or (len(tampil_tadi) == 1 and tampil_tadi)):
         alur = "keranjang"
+    elif p.keranjang and not ada_jenis_baru:
+        alur = "keranjang_bingung"
     elif p.superlatif and tampil_tadi and not ada_jenis_baru and p.urutan is None:
         alur = "pilih"
     elif p.urutan is not None and target and not ada_jenis_baru:
@@ -1524,7 +1582,11 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
         konteks_baru.update({"tampil": tampil_tadi, "grup": konteks.get("grup", []),
                              "harga_maks": konteks.get("harga_maks", 0), "harga_min": konteks.get("harga_min", 0)})
         alergi = set(p.alergi)
-        if alur == "pilih":
+        if alur == "keranjang_bingung":
+            hasil_teks = ("Which dish should I add, Kak? Tell me its name, or pick one from my recommendations first." if en
+                          else "Menu yang mana, Kak? Sebut nama menunya, atau pilih dulu dari rekomendasiku ya, nanti aku masukin.")
+            saran = ["Best sellers", "Coffee"] if en else ["Menu yang paling direkomendasikan", "Kopi buat santai"]
+        elif alur == "pilih":
             calon = [i for i in tampil_tadi if indeks.menu[i].tersedia]
             n = len(calon)
             maks_suka = max((peta_k[i].suka for i in calon if i in peta_k), default=0)
@@ -1630,9 +1692,10 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
             menu_ids = [tid]
             if not m.tersedia:
                 hasil_teks = f"Sorry, {m.nama} is sold out." if en else f"Mohon maaf, Kak, {m.nama} sedang habis."
-            elif alergi & m.alergen:
-                hasil_teks = (f"I didn't add {m.nama} because it contains your allergen." if en
-                              else f"{m.nama} tidak aku masukin karena mengandung alergenmu.")
+            elif alergi & m.alergen or _melanggar(Grup(kecuali_konsep=[x for x in p.hindari if x not in LABEL_PREF],
+                                                       kecuali_pref=[x for x in p.hindari if x in LABEL_PREF]), m):
+                hasil_teks = (f"I didn't add {m.nama} because it contains something you need to avoid." if en
+                              else f"Mohon maaf, Kak, {m.nama} tidak aku masukin karena mengandung alergen atau pantanganmu.")
             elif m.ada_varian:
                 aksi = {"buka": tid}
                 hasil_teks = (f"{m.nama} comes in a few sizes, please pick one first." if en
@@ -1712,11 +1775,16 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
             menu_ids = list(utama)
             model = cbf.model_terkini()
             boleh = cbf.menu_boleh(p.alergi)
+            pantang_mirip = Grup(kecuali_konsep=[x for x in p.hindari if x not in LABEL_PREF],
+                                 kecuali_pref=[x for x in p.hindari if x in LABEL_PREF])
+            boleh = {i for i in boleh if i in indeks.menu and not _melanggar(pantang_mirip, indeks.menu[i])}
             if utama and len(model):
                 for mid, _s in model.mirip(utama[0], jumlah=6, boleh=boleh):
                     if mid not in menu_ids and len(menu_ids) < 3:
                         menu_ids.append(mid)
-            bahaya = [indeks.menu[i].nama for i in utama if alergi & indeks.menu[i].alergen]
+            pantang = Grup(kecuali_konsep=[x for x in p.hindari if x not in LABEL_PREF],
+                           kecuali_pref=[x for x in p.hindari if x in LABEL_PREF])
+            bahaya = [indeks.menu[i].nama for i in utama if alergi & indeks.menu[i].alergen or _melanggar(pantang, indeks.menu[i])]
             nama = indeks.menu[utama[0]].nama if utama else indeks.menu[p.menu_disebut[0]].nama
             if not utama:
                 hasil_teks = (f"Sorry, {nama} is sold out right now. Here are similar options:" if en
@@ -1766,7 +1834,7 @@ def proses(pesan, *, kondisi, waktu, jam=0, alergi_ui=(), konteks=None, pemilih=
         elif p.maksud == "bingung":
             hasil_teks = (f"No worries! Here are my picks for now ({kondisi_label(kondisi, waktu, en)}):" if en
                           else f"Gak apa-apa, Kak, aku bantu pilihin ya. Buat {suasana_frasa(kondisi, waktu)}, ini yang paling pas:")
-        elif p.maksud == "kosong" or all(h.grup.kosong() and not h.grup.pref and not h.grup.suhu for h in hasil) \
+        elif p.maksud == "kosong" or not any(h.grup.ada_isi() for h in hasil) \
                 and not (p.harga_maks or p.murah or p.laris or p.alergi):
             hasil_teks = (f"Sure! Here are my top picks for now ({kondisi_label(kondisi, waktu, en)}):" if en
                           else gaya.variasi([f"Boleh, Kak! Ini rekomendasiku untuk {suasana_frasa(kondisi, waktu)}:",

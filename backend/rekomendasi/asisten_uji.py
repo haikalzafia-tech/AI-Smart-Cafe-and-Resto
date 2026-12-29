@@ -67,6 +67,10 @@ KASUS = [
     ("bir dong → aku umur 19", "percakapan: umur < 21", lambda m: not m.beralkohol, "alkohol_ditolak"),
     ("kalo mau komentar di mana", "tempat ulasan", lambda m: False, "ulasan"),
     ("gfxbfxbcfbcf", "ketikan asal → minta maaf", lambda m: False, "tidak_paham"),
+    ("aku alergi daging tolong rekomendasikan menu lain", "pantangan bukan jenis alergen",
+     lambda m: not ({"sapi", "ayam", "kambing", "bebek"} & m.tag), "rekomendasi"),
+    ("aku alergi daging → mau nasi", "percakapan: pantangan diingat",
+     lambda m: "nasi" in m.tag and not ({"sapi", "ayam", "kambing", "bebek"} & m.tag), "rekomendasi"),
     ("password wifi apa", "di luar topik", lambda m: False, "luar_topik"),
 ]
 
