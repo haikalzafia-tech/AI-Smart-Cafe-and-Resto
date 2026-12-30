@@ -173,7 +173,7 @@ export default function Home() {
             className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,40,30,0.78)_0%,rgba(15,40,30,0.35)_55%,rgba(15,40,30,0.05)_100%)]"
             aria-hidden="true"
           />
-          <div className="relative mx-auto w-full max-w-[1100px]">
+          <div className="wadah relative !px-0">
             <p className="mb-2 animate-fade-up text-sm font-medium uppercase tracking-[0.2em] text-white/90">Welcome to</p>
             <h1
               className="mb-3 animate-fade-up font-judul text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.1] text-white drop-shadow"
@@ -191,7 +191,7 @@ The only tree house cafe in Batam, Back to nature, elevated with elegance, Stunn
         </section>
 
         {/* Kartu aksi */}
-        <section className="mx-auto grid max-w-[1100px] grid-cols-1 gap-4 p-4 sm:p-6 md:grid-cols-3 md:gap-5">
+        <section className="wadah grid grid-cols-1 gap-4 py-4 sm:py-6 md:grid-cols-3 md:gap-5">
           <Kartu
             href="/menu"
             ikon={<IkonMenu />}

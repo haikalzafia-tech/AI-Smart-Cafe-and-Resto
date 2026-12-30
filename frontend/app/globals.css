@@ -313,6 +313,72 @@
       0 5px 0 var(--color-garis-muda);
   }
 
+  /* ---------- Wadah halaman: lebar penuh di laptop besar, tetap nyaman dibaca ---------- */
+  .wadah {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1680px;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .wadah {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .wadah {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* ---------- Baris geser (carousel & chip): tanpa scrollbar kasar, tepi memudar ---------- */
+  .geser {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--geser-pad, 0px);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .geser::-webkit-scrollbar {
+    display: none;
+  }
+  .geser[data-kanan="1"] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  }
+  .geser[data-kiri="1"] {
+    mask-image: linear-gradient(to right, transparent, #000 56px);
+  }
+  .geser[data-kiri="1"][data-kanan="1"] {
+    mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  }
+  .tombol-geser {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    display: none;
+    height: 44px;
+    width: 44px;
+    translate: 0 -50%;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-garis-muda);
+    background: #fff;
+    color: var(--color-secondary);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+    cursor: pointer;
+    transition: transform 150ms ease-out, border-color 150ms ease-out;
+  }
+  .tombol-geser:hover {
+    border-color: var(--color-primary);
+    transform: scale(1.06);
+  }
+  @media (hover: hover) and (min-width: 48rem) {
+    .tombol-geser {
+      display: grid;
+    }
+  }
+
   /* ---------- Chip filter (bulat penuh, beda dari tombol aksi) ---------- */
   .chip {
     display: inline-flex;

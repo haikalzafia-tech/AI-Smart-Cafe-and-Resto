@@ -23,12 +23,12 @@ export default function PilihAlergi({ tersembunyi }: { tersembunyi: number }) {
     simpanAlergi(alergi.includes(id) ? alergi.filter((a) => a !== id) : [...alergi, id]);
 
   return (
-    <div>
+    <div className="relative shrink-0">
       <button type="button" className="chip" aria-expanded={buka} aria-pressed={alergi.length > 0} onClick={() => setBuka((b) => !b)}>
         {alergi.length ? `Alergi: ${alergi.map(labelAlergen).join(", ")}` : "Punya alergi?"}
       </button>
       {buka && (
-        <div className="mt-2 animate-fade-up rounded-kartu border border-garis-muda bg-white p-3">
+        <div className="absolute right-0 top-full z-40 mt-2 w-[min(calc(100vw-2rem),380px)] animate-fade-up rounded-kartu border border-garis-muda bg-white p-3 shadow-lg">
           <p className="text-sm font-medium text-teks">Sembunyikan menu yang mengandung:</p>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Pilih alergi">
             {ALERGEN.map((a) => (

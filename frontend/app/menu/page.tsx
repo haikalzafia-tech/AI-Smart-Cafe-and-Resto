@@ -5,6 +5,7 @@ import Link from "next/link";
 import HeaderPelanggan from "../components/HeaderPelanggan";
 import { Kilau, useKartu3D } from "../components/Kartu3D";
 import PilihAlergi, { useAlergi } from "../components/Alergi";
+import Geser from "../components/Geser";
 import { API } from "../lib/api";
 import { useMeja } from "../components/WajibScan";
 import { useKeranjang } from "../components/Keranjang";
@@ -67,6 +68,13 @@ export default function HalamanMenu() {
   const [dibukaId, setDibukaId] = useState<number | null>(null);
   const [pesan, setPesan] = useState("");
   const [harga, setHarga] = useState("semua");
+  // HP: baris filter harga disembunyikan saat menggulir ke bawah supaya header tidak memakan layar
+  const [ringkas, setRingkas] = useState(false);
+  useEffect(() => {
+    const cek = () => setRingkas((r) => (r ? window.scrollY > 40 : window.scrollY > 140));
+    window.addEventListener("scroll", cek, { passive: true });
+    return () => window.removeEventListener("scroll", cek);
+  }, []);
   const [rek, setRek] = useState<Rekomendasi | null>(null);
   const [personal, setPersonal] = useState<HasilPersonal | null>(null);
   const kodeMeja = sesi?.kode ?? "";
@@ -229,50 +237,55 @@ export default function HalamanMenu() {
   return (
     <div className="min-h-screen bg-krem text-teks">
       <HeaderPelanggan judul="Menu" kembali={{ href: "/", label: "Beranda" }}>
-        <div className="mx-auto max-w-[1100px] space-y-2 px-4 pb-3 sm:px-6">
-          <input
-            type="search"
-            value={cari}
-            onChange={(e) => setCari(e.target.value)}
-            placeholder="Cari: pedas, seafood, matcha, kopi..."
-            aria-label="Cari menu"
-            className="input"
-          />
-          {!cari && (
-            <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 py-0.5" aria-label="Kategori menu">
-              {kategoriAda.map((k) => (
-                <button key={k.id} onClick={() => setKategori(k.id)} aria-pressed={kategori === k.id} className="chip">
-                  {k.label}
+        <div className="wadah space-y-2 pb-3">
+          <div className="flex items-center gap-2">
+            <input
+              type="search"
+              value={cari}
+              onChange={(e) => setCari(e.target.value)}
+              placeholder="Cari: pedas, seafood, matcha, kopi..."
+              aria-label="Cari menu"
+              className="input min-w-0 flex-1 md:max-w-xl"
+            />
+            <PilihAlergi tersembunyi={tersembunyi} />
+          </div>
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
+            {!cari && (
+              <Geser label="Kategori menu" luar="md:shrink-0 md:max-w-[50%]" className="gap-2 py-0.5" panah={false}>
+                {kategoriAda.map((k) => (
+                  <button key={k.id} onClick={() => setKategori(k.id)} aria-pressed={kategori === k.id} className="chip">
+                    {k.label}
+                  </button>
+                ))}
+              </Geser>
+            )}
+            {!cari && <span className="hidden h-7 w-px shrink-0 bg-garis-muda md:block" aria-hidden="true" />}
+            <Geser label="Filter harga" luar={`md:flex-1 ${ringkas ? "max-md:hidden" : ""}`} className="gap-2 py-0.5" panah={false}>
+              {RENTANG_HARGA.map((r) => (
+                <button key={r.id} onClick={() => setHarga(r.id)} aria-pressed={harga === r.id} className="chip">
+                  {r.label}
                 </button>
               ))}
-            </nav>
-          )}
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 py-0.5" role="group" aria-label="Filter harga">
-            {RENTANG_HARGA.map((r) => (
-              <button key={r.id} onClick={() => setHarga(r.id)} aria-pressed={harga === r.id} className="chip">
-                {r.label}
-              </button>
-            ))}
+            </Geser>
           </div>
-          <PilihAlergi tersembunyi={tersembunyi} />
         </div>
       </HeaderPelanggan>
 
-      <main className="mx-auto max-w-[1100px] px-4 pb-32 pt-6 sm:px-6">
+      <main className="wadah pb-32 pt-6">
         {memuat && <p className="py-10 text-center text-sm text-teks-lemah" aria-busy="true">Memuat menu...</p>}
         {error && <p className="pesan-error" role="alert">{error}</p>}
 
         {!cari && rek && rekMenu.length > 0 && (
-          <section className="mb-10 rounded-kartu bg-secondary px-4 pb-2 pt-5 text-white sm:px-6" aria-labelledby="judul-rekomendasi">
+          <section className="mb-10 rounded-kartu bg-secondary px-4 pb-3 pt-5 text-white sm:px-6 lg:px-8 lg:pt-7" aria-labelledby="judul-rekomendasi">
             <p className="text-sm text-white/85">
               {rek.cuaca.ok
                 ? `${rek.cuaca.lokasi}, ${rek.cuaca.deskripsi.toLowerCase()} ${rek.cuaca.suhu}°C`
                 : `${rek.label_waktu} hari di ${rek.cuaca.lokasi}`}
             </p>
             <h2 id="judul-rekomendasi" className="mb-4 font-judul text-2xl font-bold leading-tight text-white sm:text-3xl">{rek.judul}</h2>
-            <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-5 pt-1 sm:-mx-6 sm:px-6">
+            <Geser label="rekomendasi cuaca" pad={16} luar="-mx-4 sm:-mx-6 lg:-mx-8" className="gap-4 px-4 pb-5 pt-1 sm:gap-5 sm:px-6 lg:px-8">
               {rekMenu.map(({ m, alasan, kecocokan }) => (
-                <div key={m.id} className="flex w-[220px] shrink-0 snap-start flex-col gap-2 text-teks">
+                <div key={m.id} className="flex w-[200px] shrink-0 snap-start flex-col gap-2 text-teks sm:w-[232px]">
                   <div className="min-h-[3.6em]">
                     <p className="text-sm leading-snug text-white/85">{alasan}</p>
                     {kecocokan !== undefined && kecocokan > 0 && (
@@ -284,7 +297,7 @@ export default function HalamanMenu() {
                   <KartuMenu m={m} {...propsKartu} />
                 </div>
               ))}
-            </div>
+            </Geser>
           </section>
         )}
 
@@ -292,14 +305,14 @@ export default function HalamanMenu() {
           <section className="mb-10">
             <h2 className="judul-bagian mb-1">Mungkin kamu suka</h2>
             <p className="mb-4 text-sm text-teks-lemah">Dipilih dari menu yang kamu sukai dan isi keranjangmu.</p>
-            <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 pt-1 sm:-mx-6 sm:px-6">
+            <Geser label="menu pilihan untukmu" pad={16} luar="-mx-4 sm:-mx-6 lg:-mx-8" className="gap-4 px-4 pb-4 pt-1 sm:gap-5 sm:px-6 lg:px-8">
               {personalMenu.map(({ m, alasan }) => (
-                <div key={m.id} className="flex w-[220px] shrink-0 snap-start flex-col gap-2">
+                <div key={m.id} className="flex w-[200px] shrink-0 snap-start flex-col gap-2 sm:w-[232px]">
                   <p className="min-h-[2.5em] text-sm leading-snug text-teks-lemah">{alasan}</p>
                   <KartuMenu m={m} {...propsKartu} />
                 </div>
               ))}
-            </div>
+            </Geser>
           </section>
         )}
 
@@ -313,13 +326,13 @@ export default function HalamanMenu() {
           <section className="mb-10">
             <h2 className="judul-bagian mb-1">Paling disukai pengunjung</h2>
             <p className="mb-4 text-sm text-teks-lemah">Dari jempol tamu-tamu Treehouse.</p>
-            <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 pt-1 sm:-mx-6 sm:px-6">
+            <Geser label="menu favorit pengunjung" pad={16} luar="-mx-4 sm:-mx-6 lg:-mx-8" className="gap-4 px-4 pb-4 pt-1 sm:gap-5 sm:px-6 lg:px-8">
               {favorit.map((m) => (
-                <div key={m.id} className="w-[220px] shrink-0 snap-start">
+                <div key={m.id} className="w-[200px] shrink-0 snap-start sm:w-[232px]">
                   <KartuMenu m={m} {...propsKartu} />
                 </div>
               ))}
-            </div>
+            </Geser>
           </section>
         )}
 
@@ -336,7 +349,7 @@ export default function HalamanMenu() {
             <h2 className="judul-bagian mb-4 border-b border-garis-muda pb-2">
               {sub}
             </h2>
-            <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
               {daftar.map((m) => (
                 <KartuMenu key={m.id} m={m} {...propsKartu} />
               ))}
